@@ -1,14 +1,11 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, Subscription } from 'rxjs';
-import { flatMap } from "rxjs/operators";
+import { Subscription } from 'rxjs';
 
 import { Dataset, Distribution } from 'app/schema';
 
 import { CatalogService } from 'app/services/catalog.service';
-import { DistributionCardComponent } from 'app/components/distribution-card/distribution-card.component';
-import { HttpClient } from '@angular/common/http';
-import { ConfigService } from 'app/services/config.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
 
 
@@ -83,7 +80,7 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
         dataset = await this.catalog.getDataset(iri);
       }
       catch (err) {
-        if (err.status === 404) {
+        if (err instanceof HttpErrorResponse && err.status === 404) {
           if (request === this.request) this.router.navigate(["/not-found"], { skipLocationChange: true });
           return;
         }

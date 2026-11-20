@@ -31,34 +31,31 @@ import { SkeletonListComponent } from './components/skeleton-list/skeleton-list.
 import { PrettyBytesPipe } from './pipes/pretty-bytes.pipe';
 
 @NgModule({
-  declarations: [
-    AppComponent,
-
-    DatasetListComponent,
-    DatasetViewComponent,
-    NotFoundComponent,
-    DistributionCardComponent,
-
-    PrettyBytesPipe,
-    NavFilterComponent,
-    DatasetCardComponent,
-    DataPreviewCodeComponent,
-    DatasetMetadataComponent,
-    DistributionMetadataComponent,
-    DistributionLicenseComponent,
-    IconComponent,
-    MessageComponent,
-    SkeletonListComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-  ],
-  providers: [
-    { provide: LocationStrategy, useClass: HashLocationStrategy },
-    { provide: ErrorHandler, useClass: GlobalErrorHandler }
-  ],
-  entryComponents: [AppComponent]
+    declarations: [
+        AppComponent,
+        DatasetListComponent,
+        DatasetViewComponent,
+        NotFoundComponent,
+        DistributionCardComponent,
+        PrettyBytesPipe,
+        NavFilterComponent,
+        DatasetCardComponent,
+        DataPreviewCodeComponent,
+        DatasetMetadataComponent,
+        DistributionMetadataComponent,
+        DistributionLicenseComponent,
+        IconComponent,
+        MessageComponent,
+        SkeletonListComponent,
+    ],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+    ],
+    providers: [
+        { provide: LocationStrategy, useClass: HashLocationStrategy },
+        { provide: ErrorHandler, useClass: GlobalErrorHandler }
+    ]
 })
 export class AppModule implements DoBootstrap {
 
