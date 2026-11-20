@@ -1,8 +1,7 @@
-import { NgModule, APP_INITIALIZER } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { ConfigService } from "./services/config.service";
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 import { DatasetListComponent } from './pages/dataset-list/dataset-list.component';
 import { DatasetViewComponent } from './pages/dataset-view/dataset-view.component';
@@ -25,11 +24,8 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forRoot(routes),
-    HttpClientModule
-  ],
+  imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule],
-  providers: []
+  providers: [provideHttpClient(withInterceptorsFromDi())],
 })
 export class AppRoutingModule { }
