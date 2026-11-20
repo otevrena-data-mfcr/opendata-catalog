@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { timeout } from 'rxjs/operators';
 
 import { ConfigService } from './config.service';
@@ -61,9 +62,10 @@ export class SparqlService {
       },
     });
 
-    return this.http
-      .post<SparqlResult<T>>(this.configService.config.endpoint, body, { headers })
-      .pipe(timeout(SPARQL_TIMEOUT_MS))
-      .toPromise();
+    return firstValueFrom(
+      this.http
+        .post<SparqlResult<T>>(this.configService.config.endpoint, body, { headers })
+        .pipe(timeout(SPARQL_TIMEOUT_MS))
+    );
   }
 }

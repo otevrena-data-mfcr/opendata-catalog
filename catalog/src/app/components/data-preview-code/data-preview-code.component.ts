@@ -1,3 +1,4 @@
+import { firstValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { ConfigService } from 'app/services/config.service';
@@ -47,7 +48,7 @@ export class DataPreviewCodeComponent implements OnInit, OnChanges {
 
     if(this.configService.config.corsGateway) url = this.configService.config.corsGateway + url;
 
-    this.data = await this.http.get(url, { headers, responseType: "text" }).toPromise();
+    this.data = await firstValueFrom(this.http.get(url, { headers, responseType: "text" }));
 
   }
 

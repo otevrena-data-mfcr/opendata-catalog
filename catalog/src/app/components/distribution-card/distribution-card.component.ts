@@ -1,3 +1,4 @@
+import { firstValueFrom } from 'rxjs';
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Distribution, DistributionService } from 'app/schema';
 import { HttpClient } from '@angular/common/http';
@@ -97,7 +98,7 @@ export class DistributionCardComponent implements OnInit, OnChanges {
       'Expires': '0',
     };
     try {
-      const response = await this.http.head(url, { observe: "response", headers: headers, }).toPromise();
+      const response = await firstValueFrom(this.http.head(url, { observe: "response", headers: headers, }));
 
       return {
         lastModified: response.headers.get("last-modified"),

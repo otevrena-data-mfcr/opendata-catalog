@@ -98,7 +98,6 @@
       }
     }
   },
-  "defaultProject": "opendata-catalog",
   "cli": {
     "analytics": "9ca32815-289e-470b-9841-4913c8d1d04c"
   }
