@@ -1,12 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
 import { CatalogService } from 'app/services/catalog.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class IdentifierGuard implements CanActivate {
+export class IdentifierGuard {
 
   constructor(
     private catalog: CatalogService,
