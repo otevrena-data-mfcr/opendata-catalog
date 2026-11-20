@@ -2,7 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import * as prettyBytes from 'pretty-bytes';
 
 @Pipe({
-  name: 'prettyBytes'
+    name: 'prettyBytes',
+    standalone: false
 })
 export class PrettyBytesPipe implements PipeTransform {
 

@@ -2,9 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Dataset } from 'app/schema';
 
 @Component({
-  selector: 'app-dataset-metadata',
-  templateUrl: './dataset-metadata.component.html',
-  styleUrls: ['./dataset-metadata.component.scss']
+    selector: 'app-dataset-metadata',
+    templateUrl: './dataset-metadata.component.html',
+    styleUrls: ['./dataset-metadata.component.scss'],
+    standalone: false
 })
 export class DatasetMetadataComponent implements OnInit {
 

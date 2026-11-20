@@ -7,12 +7,13 @@ import { ConfigService } from 'app/services/config.service';
 import { CatalogService } from 'app/services/catalog.service';
 
 @Component({
-  selector: 'app-distribution-card',
-  templateUrl: './distribution-card.component.html',
-  styleUrls: ['./distribution-card.component.scss'],
-  host: {
-    "class": "d-block p-3"
-  }
+    selector: 'app-distribution-card',
+    templateUrl: './distribution-card.component.html',
+    styleUrls: ['./distribution-card.component.scss'],
+    host: {
+        "class": "d-block p-3"
+    },
+    standalone: false
 })
 export class DistributionCardComponent implements OnInit, OnChanges {
 

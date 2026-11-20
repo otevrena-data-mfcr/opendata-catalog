@@ -3,9 +3,10 @@ import { DistributionLicence } from 'app/schema';
 import { CatalogService } from 'app/services/catalog.service';
 
 @Component({
-  selector: 'app-distribution-license',
-  templateUrl: './distribution-license.component.html',
-  styleUrls: ['./distribution-license.component.scss']
+    selector: 'app-distribution-license',
+    templateUrl: './distribution-license.component.html',
+    styleUrls: ['./distribution-license.component.scss'],
+    standalone: false
 })
 export class DistributionLicenseComponent implements OnInit {
 

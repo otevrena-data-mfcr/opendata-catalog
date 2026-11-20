@@ -4,9 +4,10 @@ import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import { ConfigService } from 'app/services/config.service';
 
 @Component({
-  selector: 'app-data-preview-code',
-  templateUrl: './data-preview-code.component.html',
-  styleUrls: ['./data-preview-code.component.scss']
+    selector: 'app-data-preview-code',
+    templateUrl: './data-preview-code.component.html',
+    styleUrls: ['./data-preview-code.component.scss'],
+    standalone: false
 })
 export class DataPreviewCodeComponent implements OnInit, OnChanges {
 

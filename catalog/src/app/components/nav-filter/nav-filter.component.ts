@@ -3,9 +3,10 @@ import { Component, OnInit, forwardRef, Input, EventEmitter, Output } from '@ang
 export type NavFilterOption = { label: string, count: string, value: string };
 
 @Component({
-  selector: 'app-nav-filter',
-  templateUrl: './nav-filter.component.html',
-  styleUrls: ['./nav-filter.component.scss'],
+    selector: 'app-nav-filter',
+    templateUrl: './nav-filter.component.html',
+    styleUrls: ['./nav-filter.component.scss'],
+    standalone: false
 })
 export class NavFilterComponent implements OnInit {
 

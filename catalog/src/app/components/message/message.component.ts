@@ -14,9 +14,10 @@ export type MessageType = "info" | "success" | "warning" | "error" | "neutral";
  * Set role on the element: "status" for loading, "alert" for errors that appear after an action.
  */
 @Component({
-  selector: 'app-message',
-  templateUrl: './message.component.html',
-  styleUrls: ['./message.component.scss'],
+    selector: 'app-message',
+    templateUrl: './message.component.html',
+    styleUrls: ['./message.component.scss'],
+    standalone: false
 })
 export class MessageComponent {
 

@@ -7,12 +7,13 @@ import { ConfigService } from 'app/services/config.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
 
 @Component({
-  selector: 'app-dataset-list',
-  templateUrl: './dataset-list.component.html',
-  styleUrls: ['./dataset-list.component.scss'],
-  host: {
-    "class": "d-block py-3"
-  }
+    selector: 'app-dataset-list',
+    templateUrl: './dataset-list.component.html',
+    styleUrls: ['./dataset-list.component.scss'],
+    host: {
+        "class": "d-block py-3"
+    },
+    standalone: false
 })
 export class DatasetListComponent implements OnInit {
 

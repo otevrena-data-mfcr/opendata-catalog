@@ -1,8 +1,9 @@
+@use "styles/tokens" as *;
+
 @import url("https://rsms.me/inter/inter.css");
 
 @import "bootstrap/scss/bootstrap-grid";
 @import "bootstrap/scss/bootstrap-reboot";
-@import "styles/tokens";
 
 * {
   box-sizing: border-box;

@@ -10,10 +10,11 @@ import packageJSON from "../../../package.json";
 export const SLOW_AFTER_MS = 5000;
 
 @Component({
-  selector: 'opendata-catalog',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  encapsulation: ViewEncapsulation.ShadowDom
+    selector: 'opendata-catalog',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    encapsulation: ViewEncapsulation.ShadowDom,
+    standalone: false
 })
 export class AppComponent implements OnInit {
 

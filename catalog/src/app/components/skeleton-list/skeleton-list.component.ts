@@ -9,10 +9,11 @@ import { Component, Input } from '@angular/core';
  *   <app-skeleton-list [count]="3"></app-skeleton-list>
  */
 @Component({
-  selector: 'app-skeleton-list',
-  templateUrl: './skeleton-list.component.html',
-  styleUrls: ['./skeleton-list.component.scss'],
-  host: { "aria-hidden": "true" },
+    selector: 'app-skeleton-list',
+    templateUrl: './skeleton-list.component.html',
+    styleUrls: ['./skeleton-list.component.scss'],
+    host: { "aria-hidden": "true" },
+    standalone: false
 })
 export class SkeletonListComponent {
 

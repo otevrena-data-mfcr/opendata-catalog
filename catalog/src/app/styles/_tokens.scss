@@ -5,6 +5,11 @@
 // the light-mode value when the page doesn't define it (other organizations embed the catalog
 // without the portal's tokens). Dark mode comes from the page: the portal redefines the tokens
 // under .dark / [data-theme="dark"].
+//
+//   @use "../../styles/tokens" as *;
+//   color: token("color-link");
+
+@use "sass:map";
 
 $token-defaults: (
   "color-bg": #ffffff,
@@ -33,8 +38,8 @@ $token-defaults: (
 );
 
 @function token($name) {
-  @if not map-has-key($token-defaults, $name) {
+  @if not map.has-key($token-defaults, $name) {
     @error "Unknown token `#{$name}`. Add it to $token-defaults in _tokens.scss.";
   }
-  @return var(--#{$name}, map-get($token-defaults, $name));
+  @return var(--#{$name}, map.get($token-defaults, $name));
 }

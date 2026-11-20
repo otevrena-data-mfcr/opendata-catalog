@@ -9,13 +9,14 @@ import { IconName, ICONS } from './icons';
  *   <app-icon name="arrow-repeat"></app-icon>
  */
 @Component({
-  selector: 'app-icon',
-  template: `<svg [attr.viewBox]="icon.viewBox" fill="currentColor" focusable="false"><path [attr.d]="icon.path"></path></svg>`,
-  styles: [`
+    selector: 'app-icon',
+    template: `<svg [attr.viewBox]="icon.viewBox" fill="currentColor" focusable="false"><path [attr.d]="icon.path"></path></svg>`,
+    styles: [`
     :host { display: inline-flex; flex: none; width: 1em; height: 1em; }
     svg { width: 100%; height: 100%; }
   `],
-  host: { "aria-hidden": "true" },
+    host: { "aria-hidden": "true" },
+    standalone: false
 })
 export class IconComponent {
 

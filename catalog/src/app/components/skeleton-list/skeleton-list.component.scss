@@ -1,5 +1,5 @@
 // Same as the portal's .skeleton / .skeleton-card (opendata-portal/_sass/components/loading.scss)
-@import "../../styles/tokens";
+@use "../../styles/tokens" as *;
 
 :host {
   display: block;

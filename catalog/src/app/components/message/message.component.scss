@@ -1,6 +1,6 @@
 // Same geometry as the portal's .message (opendata-portal/_sass/components/message.scss):
 // padding 16 px, 4 px stripe, 18 px icon centered on the first 24 px line, text at 46 px.
-@import "../../styles/tokens";
+@use "../../styles/tokens" as *;
 
 :host {
   display: block;
