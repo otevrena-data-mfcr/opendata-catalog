@@ -1,0 +1,126 @@
+// Same geometry as the portal's .message (opendata-portal/_sass/components/message.scss):
+// padding 16 px, 4 px stripe, 18 px icon centered on the first 24 px line, text at 46 px.
+@import "../../styles/tokens";
+
+:host {
+  display: block;
+}
+
+@keyframes catalog-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.message {
+  --message-bg-current: #{token("message-info-bg")};
+  --message-accent-current: #{token("message-info-accent")};
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  overflow: hidden;
+  font-size: 16px; // portal type role body-medium; the font family comes from the page
+  font-weight: 400;
+  line-height: 1.5;
+  color: token("color-text");
+  text-align: left;
+  background: var(--message-bg-current);
+  border-radius: token("radius-message");
+
+  // Stripe at the start
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    content: "";
+    background: var(--message-accent-current);
+  }
+}
+
+.message__icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--message-accent-current);
+}
+
+.message__content {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  ::ng-deep {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    p {
+      margin: 0 0 8px;
+      text-align: left;
+    }
+
+    // Links in the text color (gov-message)
+    a:not(.button) {
+      color: inherit;
+      font-weight: 500;
+      text-decoration: underline;
+
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+}
+
+// Loading: the spinner takes the icon's place, the text is centered with it
+.message--loading {
+  align-items: center;
+
+  .message__icon {
+    margin-top: 0;
+  }
+}
+
+.message__spinner {
+  animation: catalog-spin 4s linear infinite;
+}
+
+.message--info {
+  --message-bg-current: #{token("message-info-bg")};
+  --message-accent-current: #{token("message-info-accent")};
+}
+
+.message--success {
+  --message-bg-current: #{token("message-success-bg")};
+  --message-accent-current: #{token("message-success-accent")};
+}
+
+.message--warning {
+  --message-bg-current: #{token("message-warning-bg")};
+  --message-accent-current: #{token("message-warning-accent")};
+}
+
+.message--error {
+  --message-bg-current: #{token("message-error-bg")};
+  --message-accent-current: #{token("message-error-accent")};
+}
+
+.message--neutral {
+  --message-bg-current: #{token("message-neutral-bg")};
+  --message-accent-current: #{token("message-neutral-accent")};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message__spinner {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import { Dataset } from 'app/schema';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NavFilterOption } from 'app/components/nav-filter/nav-filter.component';
 import { ConfigService } from 'app/services/config.service';
+import { SLOW_AFTER_MS } from 'app/app.component';
 
 @Component({
   selector: 'app-dataset-list',
@@ -28,6 +29,17 @@ export class DatasetListComponent implements OnInit {
   limit = 20;
 
   loading: boolean = false;
+
+  /** Loading the next page ("Načíst další"), the loaded datasets stay visible */
+  loadingMore = false;
+
+  /** The loading takes longer than SLOW_AFTER_MS */
+  slow = false;
+
+  error = false;
+
+  /** Number of the latest request; answers to older requests (previous filter) are ignored */
+  private request = 0;
 
   constructor(
     public catalog: CatalogService,
@@ -70,7 +82,14 @@ export class DatasetListComponent implements OnInit {
 
   async loadDatasets(more = false) {
 
+    const request = ++this.request;
+
     this.loading = true;
+    this.loadingMore = more;
+    this.error = false;
+    this.slow = false;
+    const slowTimer = setTimeout(() => this.slow = true, SLOW_AFTER_MS);
+
     if (!more) {
       this.datasets = [];
       this.count = 0;
@@ -83,15 +102,26 @@ export class DatasetListComponent implements OnInit {
       order: "title",
     };
 
-    const result = await this.catalog.findDatasets(query);
+    try {
+      const result = await this.catalog.findDatasets(query);
 
-    if (more) this.datasets.push(...result.datasets);
-    else {
-      this.datasets = result.datasets;
-      this.count = result.count;
+      if (request !== this.request) return; // the filter changed meanwhile, a newer request is running
+
+      if (more) this.datasets.push(...result.datasets);
+      else {
+        this.datasets = result.datasets;
+        this.count = result.count;
+      }
     }
-
-    this.loading = false;
+    catch (err) {
+      if (request !== this.request) return;
+      console.error("Opendata Catalog: loading datasets failed", err);
+      this.error = true;
+    }
+    finally {
+      clearTimeout(slowTimer);
+      if (request === this.request) this.loading = false;
+    }
   }
 
   getFilterLink(updateFilter: Partial<DatasetQueryOptions["filter"]> = {}, replace = false): any[] {

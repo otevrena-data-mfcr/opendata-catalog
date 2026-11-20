@@ -1,0 +1,67 @@
+// Same as the portal's .skeleton / .skeleton-card (opendata-portal/_sass/components/loading.scss)
+@import "../../styles/tokens";
+
+:host {
+  display: block;
+}
+
+@keyframes catalog-pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Same size and frame as the portal's result cards, so the page doesn't jump when data arrives
+.skeleton-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  height: 156px;
+  padding: 20px 24px;
+  border: 1px solid token("color-border");
+  border-radius: token("radius-card");
+
+  @media (max-width: 760px) {
+    padding: 16px;
+  }
+}
+
+.skeleton {
+  display: block;
+  height: 14px;
+  background: token("color-border");
+  border-radius: token("radius-tag");
+  animation: catalog-pulse 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 0.5s;
+}
+
+.skeleton--small {
+  height: 12px;
+}
+
+.skeleton--title {
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

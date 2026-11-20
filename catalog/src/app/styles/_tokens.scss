@@ -1,0 +1,40 @@
+// Design tokens of the MF open data portal (proposal/design/shared/tokens.css).
+//
+// The catalog renders in a Shadow DOM, so the portal's CSS doesn't reach it, but CSS custom
+// properties do (they inherit). token("color-link") reads the portal's token and falls back to
+// the light-mode value when the page doesn't define it (other organizations embed the catalog
+// without the portal's tokens). Dark mode comes from the page: the portal redefines the tokens
+// under .dark / [data-theme="dark"].
+
+$token-defaults: (
+  "color-bg": #ffffff,
+  "color-link": #00469b,
+  "color-text": #262626,
+  "color-text-muted": #4f4f4f,
+  "color-border": #e7e7e7,
+  "color-focus": #007bff,
+  "color-outline-hover": #e2eef8,
+
+  "message-info-bg": #e2eef8,
+  "message-info-accent": #00469b,
+  "message-success-bg": #e2f6e3,
+  "message-success-accent": #2e7d32,
+  "message-warning-bg": #fef7c3,
+  "message-warning-accent": #e49400,
+  "message-error-bg": #fae3de,
+  "message-error-accent": #d70c0f,
+  "message-neutral-bg": #e7e7e7,
+  "message-neutral-accent": #3b3b3b,
+
+  "radius-card": 16px,
+  "radius-button": 6px,
+  "radius-tag": 4px,
+  "radius-message": 8px,
+);
+
+@function token($name) {
+  @if not map-has-key($token-defaults, $name) {
+    @error "Unknown token `#{$name}`. Add it to $token-defaults in _tokens.scss.";
+  }
+  @return var(--#{$name}, map-get($token-defaults, $name));
+}

@@ -1,10 +1,13 @@
-import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
 import { CatalogService } from './services/catalog.service';
 import { Config, ConfigService } from './services/config.service';
 import { ErrorService } from './services/error.service';
 
 import * as packageJSON from "../../../package.json";
+
+/** After this time the loading message says the catalog responds slower than usual (as on the portal) */
+export const SLOW_AFTER_MS = 5000;
 
 @Component({
   selector: 'opendata-catalog',
@@ -48,6 +51,13 @@ export class AppComponent implements OnInit {
    */
   @Input("themes-prefix") themesPrefix?: string;
 
+  state: "loading" | "ready" | "error" = "loading";
+
+  /** The loading takes longer than SLOW_AFTER_MS */
+  slow = false;
+
+  private navigated = false;
+
   constructor(
     private router: Router,
     private configService: ConfigService,
@@ -81,8 +91,35 @@ Configuration: ${JSON.stringify(config, undefined, 2)}`, "font-weight:bold", "fo
 
     this.configService.setConfig(config);
 
-    await this.catalogService.loadFilters();
+    await this.load();
+  }
 
-    this.router.initialNavigation();
+  /**
+   * Loads the filters (themes, keywords, formats, publishers) the dataset list needs, then
+   * starts routing. Until then the catalog shows a loading message, on failure a warning with
+   * a retry button.
+   */
+  async load() {
+    this.state = "loading";
+    this.slow = false;
+    const slowTimer = setTimeout(() => this.slow = true, SLOW_AFTER_MS);
+
+    try {
+      await this.catalogService.loadFilters();
+      this.state = "ready";
+    }
+    catch (err) {
+      console.error("Opendata Catalog: loading the catalog failed", err);
+      this.state = "error";
+      return;
+    }
+    finally {
+      clearTimeout(slowTimer);
+    }
+
+    if (!this.navigated) {
+      this.navigated = true;
+      this.router.initialNavigation();
+    }
   }
 }

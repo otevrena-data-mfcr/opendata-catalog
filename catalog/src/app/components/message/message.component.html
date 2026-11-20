@@ -1,0 +1,4 @@
+<div class="message message--{{ variant }}" [class.message--loading]="isLoading">
+  <app-icon class="message__icon" [class.message__spinner]="isLoading" [name]="icon"></app-icon>
+  <div class="message__content"><ng-content></ng-content></div>
+</div>

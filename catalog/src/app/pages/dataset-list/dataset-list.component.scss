@@ -4,3 +4,10 @@ menu {
 .pager {
   text-align: center;
 }
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+}

@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { timeout } from 'rxjs/operators';
 
 import { ConfigService } from './config.service';
 
@@ -24,6 +25,12 @@ export interface DocumentFields {
   field: string;
   value: any;
 }
+
+/**
+ * Requests to the SPARQL endpoint fail after this time, so a hanging endpoint doesn't leave the
+ * catalog loading forever (the portal uses the same limit, PortalLoading.fetch).
+ */
+export const SPARQL_TIMEOUT_MS = 20000;
 
 @Injectable({
   providedIn: 'root',
@@ -54,6 +61,9 @@ export class SparqlService {
       },
     });
 
-    return this.http.post<SparqlResult<T>>(this.configService.config.endpoint, body, { headers }).toPromise();
+    return this.http
+      .post<SparqlResult<T>>(this.configService.config.endpoint, body, { headers })
+      .pipe(timeout(SPARQL_TIMEOUT_MS))
+      .toPromise();
   }
 }

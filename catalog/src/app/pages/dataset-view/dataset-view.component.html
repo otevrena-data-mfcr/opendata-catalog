@@ -1,3 +1,23 @@
+<div *ngIf="loading" class="status">
+  <app-message loading role="status">
+    <ng-container *ngIf="!slow">Načítáme datovou sadu…</ng-container>
+    <ng-container *ngIf="slow">Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…</ng-container>
+  </app-message>
+  <app-skeleton-list [count]="2"></app-skeleton-list>
+</div>
+
+<div *ngIf="error" class="status">
+  <app-message type="warning" role="alert">
+    <p>Datovou sadu se teď nepodařilo načíst. Zkuste to prosím později nebo se vraťte do <a routerLink="/">katalogu datových sad</a>.</p>
+    <button type="button" class="button button--outline" (click)="retry()">
+      <app-icon class="icon" name="arrow-repeat"></app-icon>
+      Zkusit znovu
+    </button>
+  </app-message>
+</div>
+
+<ng-container *ngIf="dataset">
+
 <div class="breadcrumbs">
   <a routerLink="/">Katalog datových sad</a>
   <span class="item d-block d-lg-inline" *ngFor="let parentDataset of parentDatasets">
@@ -35,3 +55,5 @@
   <h3>Metadata</h3>
   <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
 </div>
+
+</ng-container>

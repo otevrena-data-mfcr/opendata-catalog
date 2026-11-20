@@ -13,3 +13,10 @@
   background-color: #000;
   border-radius: 2px;
 }
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+}

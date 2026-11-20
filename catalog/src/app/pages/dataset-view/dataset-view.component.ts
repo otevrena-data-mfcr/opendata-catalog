@@ -9,6 +9,7 @@ import { CatalogService } from 'app/services/catalog.service';
 import { DistributionCardComponent } from 'app/components/distribution-card/distribution-card.component';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from 'app/services/config.service';
+import { SLOW_AFTER_MS } from 'app/app.component';
 
 
 interface DistributionInfo {
@@ -35,6 +36,18 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
   childDatasets: Pick<Dataset, "iri" | "title" | "description">[] = [];
   parentDatasets: Pick<Dataset, "iri" | "title">[] = [];
 
+  loading = false;
+
+  /** The loading takes longer than SLOW_AFTER_MS */
+  slow = false;
+
+  error = false;
+
+  private iri?: string;
+
+  /** Number of the latest request; answers for a previously opened dataset are ignored */
+  private request = 0;
+
   private paramsSubscription = this.route.params.subscribe(params => this.loadDataset(params["iri"]));
 
   constructor(
@@ -52,25 +65,59 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
 
   async loadDataset(iri: string) {
 
+    const request = ++this.request;
+
+    this.iri = iri;
     this.dataset = undefined;
     this.childDatasets = [];
     this.parentDatasets = [];
+    this.loading = true;
+    this.error = false;
+    this.slow = false;
+    const slowTimer = setTimeout(() => this.slow = true, SLOW_AFTER_MS);
 
-    // LOAD DATASET
     try {
-      this.dataset = await this.catalog.getDataset(iri);
+      // LOAD DATASET
+      let dataset: Dataset;
+      try {
+        dataset = await this.catalog.getDataset(iri);
+      }
+      catch (err) {
+        if (err.status === 404) {
+          if (request === this.request) this.router.navigate(["/not-found"], { skipLocationChange: true });
+          return;
+        }
+        throw err;
+      }
+      if (request !== this.request) return; // another dataset was opened meanwhile
+
+      // LOAD CHILD DATASETS
+      const childDatasets = await this.catalog.findChildDatasets(iri);
+      childDatasets.sort((a, b) => a.title.localeCompare(b.title));
+
+      // LOAD PARENT DATASETS
+      const parentDatasets = await this.loadParentDatasets(dataset);
+
+      if (request !== this.request) return;
+
+      // Show the page at once, so it doesn't build up piece by piece
+      this.dataset = dataset;
+      this.childDatasets = childDatasets;
+      this.parentDatasets = parentDatasets;
     }
     catch (err) {
-      if (err.status === 404) return this.router.navigate(["/not-found"], { skipLocationChange: true });
-      else throw err;
+      if (request !== this.request) return;
+      console.error("Opendata Catalog: loading the dataset failed", err);
+      this.error = true;
     }
+    finally {
+      clearTimeout(slowTimer);
+      if (request === this.request) this.loading = false;
+    }
+  }
 
-    // LOAD CHILD DATASETS
-    this.childDatasets = await this.catalog.findChildDatasets(iri);
-    this.childDatasets.sort((a, b) => a.title.localeCompare(b.title));
-
-    // LOAD PARENT DATASETS
-    this.parentDatasets = await this.loadParentDatasets(this.dataset)
+  retry() {
+    if (this.iri) this.loadDataset(this.iri);
   }
 
   async loadParentDatasets(dataset: Dataset) {

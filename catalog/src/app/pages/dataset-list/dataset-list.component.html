@@ -26,12 +26,11 @@
   <main class="col-md-8">
 
     <div class="info">
-      <p *ngIf="!loading">
+      <p *ngIf="!loading && !error">
         Nalezeno {{count}} datových sad.
         <ng-container *ngIf="filter.hideChild">Podřízené datové sady jsou skryté. <a [routerLink]="getFilterLink({hideChild:false})" replaceUrl>Zobrazit</a></ng-container>
         <ng-container *ngIf="!filter.hideChild"><a [routerLink]="getFilterLink({hideChild:true})" replaceUrl>Skrýt podřízené datové sady.</a></ng-container>
       </p>
-      <p *ngIf="loading">Načítám...</p>
     </div>
 
     <div class="datasets">
@@ -41,8 +40,26 @@
       </div>
     </div>
 
+    <div *ngIf="loading" class="status">
+      <app-message loading role="status">
+        <ng-container *ngIf="!slow">{{ loadingMore ? "Načítáme další datové sady…" : "Načítáme datové sady…" }}</ng-container>
+        <ng-container *ngIf="slow">Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…</ng-container>
+      </app-message>
+      <app-skeleton-list *ngIf="!loadingMore" [count]="3"></app-skeleton-list>
+    </div>
+
+    <div *ngIf="error" class="status">
+      <app-message type="warning" role="alert">
+        <p>{{ datasets.length ? "Další datové sady" : "Datové sady" }} se teď nepodařilo načíst. Zkuste to prosím později.</p>
+        <button type="button" class="button button--outline" (click)="loadDatasets(datasets.length > 0)">
+          <app-icon class="icon" name="arrow-repeat"></app-icon>
+          Zkusit znovu
+        </button>
+      </app-message>
+    </div>
+
     <div class="pager">
-      <a *ngIf="datasets.length < count" (click)="loadDatasets(true)" class="btn secondary">Načíst dalších {{limit}}</a>
+      <a *ngIf="!loading && !error && datasets.length < count" (click)="loadDatasets(true)" class="btn secondary">Načíst dalších {{limit}}</a>
     </div>
 
   </main>
