@@ -4,7 +4,7 @@ import { CatalogService } from './services/catalog.service';
 import { Config, ConfigService } from './services/config.service';
 import { ErrorService } from './services/error.service';
 
-import * as packageJSON from "../../../package.json";
+import packageJSON from "../../../package.json";
 
 /** After this time the loading message says the catalog responds slower than usual (as on the portal) */
 export const SLOW_AFTER_MS = 5000;
