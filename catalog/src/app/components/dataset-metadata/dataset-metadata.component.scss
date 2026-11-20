@@ -1,3 +1,5 @@
+@use "../../styles/tokens" as *;
+
 :host {
   display: block;
   overflow-x: auto;
@@ -12,6 +14,6 @@ table {
 .keyword {
   display: inline-block;
   padding: 0.2em 0.5em;
-  background-color: var(--bg-light, #eee);
-  border-radius: var(--border-radius, 0);
+  background-color: token("color-bg-tint");
+  border-radius: token("radius-tag");
 }

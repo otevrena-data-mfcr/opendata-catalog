@@ -1,6 +1,6 @@
 <nav>
   @for (option of options | slice:0:currentLimit; track option) {
-    <a class="btn" [class.active]="isSelected(option)" (click)="select(option)" [class.disabled]="disabled">{{option.label}} ({{option.count}})</a>
+    <a [class.active]="isSelected(option)" (click)="select(option)" [class.disabled]="disabled">{{option.label}} ({{option.count}})</a>
   }
 
   @if (currentLimit < options.length && currentLimit < maxLimit) {

@@ -1,24 +1,97 @@
+// Global styles of the catalog. The root component renders in a Shadow DOM, so these rules
+// apply to the whole catalog and nothing outside it. Colors, type and shapes come from the
+// portal's tokens (styles/_tokens.scss), so the catalog looks like the portal around it and
+// follows its dark mode.
+
 @use "styles/tokens" as *;
 
-@import url("https://rsms.me/inter/inter.css");
-
+// Layout classes (row, col-*, d-*, m*/p*) until the redesigned pages replace them
 @import "bootstrap/scss/bootstrap-grid";
-@import "bootstrap/scss/bootstrap-reboot";
 
-* {
+/* BASE (instead of Bootstrap's reboot) */
+:host {
+  display: block;
+  @include type(body-medium);
+  color: token("color-text");
+  text-align: left;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.5em;
+  color: token("color-heading");
+}
+
+h1 {
+  @include type(headline-large);
+}
+h2 {
+  @include type(headline-medium);
+}
+h3 {
+  @include type(headline-small);
+}
+h4 {
+  @include type(title-large);
+}
+h5 {
+  @include type(title-medium);
+}
+h6 {
+  @include type(title-small);
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1em;
+}
+
 p {
-  text-align: justify;
+  text-align: justify; // as on the portal
+}
+
+small,
+.small {
+  @include type(body-small);
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+menu {
+  margin: 0;
+  padding: 0;
 }
 
 table {
   border-collapse: collapse;
-  font-size: 0.9em;
+  @include type(body-small);
 }
 tr:not(:last-child) {
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid token("color-border");
 }
 td,
 th {
@@ -26,57 +99,44 @@ th {
   vertical-align: top;
 }
 th {
-  text-align: left;
   padding-left: 0.3em;
+  text-align: left;
+  font-weight: 500;
 }
 
-/* BUTTONS */
-.btn {
-  display: inline-block;
-  padding: 0.6em 1em;
-  border-radius: var(--border-radius, 2px);
-}
-.btn.small {
-  padding: 0.4em 0.6em;
-}
-a.btn {
-  color: inherit;
-}
-a.btn:hover {
-  text-decoration: none;
-}
-
-a.btn.primary {
-  background-color: var(--primary, #0087c8);
-  color: #fff;
-}
-
-a.btn.secondary {
-  background-color: var(--secondary, #00a5a5);
-  color: #fff;
+pre,
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* LINKS */
 a {
+  color: token("color-link");
   text-decoration: none;
-  color: var(--link-color, #093d93);
   cursor: pointer;
+
+  &:hover {
+    color: token("color-link");
+    text-decoration: underline;
+  }
 }
-a:hover {
-  text-decoration: underline;
-}
+
 a.disabled {
   pointer-events: none;
   opacity: 0.8;
 }
 
-small,
-.small {
-  font-size: 0.8em;
+/* FOCUS: 2 px ring, only for keyboard focus (as on the portal) */
+:focus-visible {
+  outline: 2px solid token("color-focus");
+  outline-offset: 2px;
 }
 
-/* BUTTONS after the portal (opendata-portal/_sass/components/button.scss). Named .button so
-   they don't clash with .btn above; .btn goes away with the redesign. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* BUTTONS after the portal (opendata-portal/_sass/components/button.scss). Work on <a> and <button>. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -85,10 +145,8 @@ small,
   min-height: 44px; // touch target
   margin: 0;
   padding: 0 20px;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.25;
+  @include type(label-large);
+  text-align: center;
   text-decoration: none;
   border: 2px solid transparent;
   border-radius: token("radius-button");
@@ -99,19 +157,22 @@ small,
     text-decoration: none;
   }
 
-  &:focus {
-    outline: none;
-  }
-
-  &:focus-visible {
-    outline: 2px solid token("color-focus");
-    outline-offset: 2px;
-  }
-
   .icon {
     flex: none;
     width: 22px;
     height: 22px;
+  }
+}
+
+.button--primary {
+  color: token("color-on-primary");
+  background: token("color-primary");
+  border-color: token("color-primary");
+
+  &:hover {
+    color: token("color-on-primary");
+    background: token("color-primary-hover");
+    border-color: token("color-primary-hover");
   }
 }
 
@@ -124,6 +185,11 @@ small,
     color: token("color-link");
     background: token("color-outline-hover");
   }
+}
+
+.button--block {
+  display: flex;
+  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

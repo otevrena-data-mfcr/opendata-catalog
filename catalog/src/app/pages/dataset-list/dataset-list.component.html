@@ -80,7 +80,7 @@
 
     <div class="pager">
       @if (!loading && !error && datasets.length < count) {
-        <a (click)="loadDatasets(true)" class="btn secondary">Načíst dalších {{limit}}</a>
+        <button type="button" (click)="loadDatasets(true)" class="button button--outline">Načíst dalších {{limit}}</button>
       }
     </div>
 

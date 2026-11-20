@@ -12,16 +12,33 @@ Kód pro vložení do webu si vygenerujte na https://otevrena-data-mfcr.github.i
  
 #### Stylování
 
-Stylovat komponentu katalogu lze následujícími CSS proměnnými:
+Katalog používá vzhled [Portálu otevřených dat MF](https://data.mf.gov.cz) podle [designového systému gov.cz](https://designsystem.gov.cz). Bez jakéhokoli nastavení má barvy MF a písmo převezme ze stránky, do které je vložený.
+
+Vzhled lze upravit CSS proměnnými (design tokeny). Stačí je nastavit na prvku `opendata-catalog` nebo na `:root`, katalog je přebírá i přes Shadow DOM. Nejčastěji používané:
 
 ```css
 opendata-catalog {
-  --primary: #0087c8; /* barva pro primární tlačítka */
-  --link-color: #0087c8; /* barva pro odkazy */
-  --border-radius: 0; /* poloměr zaoblení rohů u tlačítek a dalších prvků */
-  --bg-light: #eee; /* pozadí karet distribuce a datové sady a klíčových slov */
+  --font-family: Roboto, Arial, sans-serif; /* písmo (výchozí: písmo stránky) */
+  --color-text: #262626;           /* základní text */
+  --color-heading: #0c1838;        /* nadpisy */
+  --color-heading-alt: #0e3578;    /* názvy karet */
+  --color-link: #00469b;           /* odkazy */
+  --color-primary: #00469b;        /* primární tlačítka */
+  --color-primary-hover: #0e3578;  /* primární tlačítka po najetí myší */
+  --color-on-primary: #ffffff;     /* text na primárních tlačítkách */
+  --color-bg: #ffffff;             /* pozadí */
+  --color-bg-tint: #f2f6fc;        /* pozadí karet a štítků */
+  --color-border: #e7e7e7;         /* rámečky a oddělovače */
+  --color-focus: #007bff;          /* obrys prvku při ovládání klávesnicí */
+  --radius-button: 6px;            /* zaoblení tlačítek */
 }
 ```
+
+Úplný seznam tokenů (barvy, typografie, zaoblení, hlášky) je v [`proposal/design/shared/tokens.css`](proposal/design/shared/tokens.css). Výchozí hodnoty pro katalog jsou v [`catalog/src/app/styles/_tokens.scss`](catalog/src/app/styles/_tokens.scss).
+
+**Tmavý režim:** katalog nemá vlastní přepínač, řídí se stránkou. Pro tmavý režim stránka nastaví tokeny na tmavé hodnoty (portál MF to dělá třídou `dark` na `<html>`, hodnoty jsou ve stejném souboru `tokens.css`).
+
+**Proměnné z verze 1.x** (`--primary`, `--link-color`, `--border-radius`, `--bg-light`) stále fungují, pokud stránka nenastaví odpovídající nový token (`--color-primary`, `--color-link`, `--radius-button`, `--color-bg-tint`). Do budoucna doporučujeme přejít na nové názvy.
 
 ## Kde je implementováno
 
@@ -47,6 +64,8 @@ npm install
 ```sh
 npm run dev
 ```
+
+Vývojová stránka (`catalog/src/index.html`) napodobuje stránku katalogu na portálu: písmo Roboto, tokeny portálu a přepínač tmavého režimu. Tokeny se před spuštěním zkopírují z `proposal/design/shared/tokens.css` (složka sdílená s projektem portálu).
 
 #### Sestavení balíčku
 

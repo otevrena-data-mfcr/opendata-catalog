@@ -1,15 +1,22 @@
+@use "../../styles/tokens" as *;
+
 nav {
   padding: 0;
 
   a {
     display: block;
-    list-style: none;
-    padding: 0.667em;
     margin: 0 1em;
-    border-radius: var(--border-radius, 2px);
+    padding: 0.5em 0.667em;
+    border-radius: token("radius-button");
+
+    &:hover {
+      background: token("color-hover-bg");
+      text-decoration: none;
+    }
   }
+
   a.active {
-    color: #fff;
-    background: var(--primary, #0087c8);
+    color: token("color-on-primary");
+    background: token("color-primary");
   }
 }

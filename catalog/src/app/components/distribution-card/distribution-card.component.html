@@ -37,17 +37,17 @@
 
     <div class="buttons mb-3">
       @if (distributionService && distributionService?.endpointDescription) {
-        <a [href]="distributionService?.endpointDescription" target="_blank" class="btn primary">
+        <a [href]="distributionService?.endpointDescription" target="_blank" class="button button--primary button--block">
           Popis služby
         </a>
       }
       @if (distributionService && !distributionService?.endpointDescription && url) {
-        <a [href]="url" target="_blank" class="btn primary">
+        <a [href]="url" target="_blank" class="button button--primary button--block">
           URL služby
         </a>
       }
       @if (!distributionService && url) {
-        <a [href]="url" class="btn primary">
+        <a [href]="url" class="button button--primary button--block">
           Stáhnout @if (headers?.contentLength) {
           {{headers?.contentLength | prettyBytes}}
         }

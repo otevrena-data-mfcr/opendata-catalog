@@ -1,3 +1,5 @@
 /.angular/cache
 dist
 node_modules
+# Copied from proposal/design/shared by npm run dev (predev)
+/src/dev

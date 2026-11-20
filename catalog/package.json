@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "predev": "node -e \"const fs=require('fs');fs.mkdirSync('src/dev',{recursive:true});fs.copyFileSync('../proposal/design/shared/tokens.css','src/dev/tokens.css')\"",
     "build": "ng build --configuration production --output-hashing=none",
     "dev": "ng serve"
   },

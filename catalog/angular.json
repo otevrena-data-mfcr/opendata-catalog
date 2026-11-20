@@ -22,7 +22,13 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "assets": [],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "src/dev",
+                "output": "dev"
+              }
+            ],
             "styles": [],
             "scripts": [],
             "vendorChunk": true,

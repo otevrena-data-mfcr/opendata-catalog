@@ -8,17 +8,33 @@
 //
 //   @use "../../styles/tokens" as *;
 //   color: token("color-link");
+//   @include type(title-large);
 
 @use "sass:map";
+@use "sass:list";
 
+// Light-mode values from tokens.css
 $token-defaults: (
   "color-bg": #ffffff,
+  "color-bg-subtle": #f6f6f6,
+  "color-bg-tint": #f2f6fc,
+  "color-bg-accent-soft": #e2eef8,
+  "color-card": #ffffff,
+  "color-primary": #00469b,
+  "color-primary-hover": #0e3578,
+  "color-on-primary": #ffffff,
+  "color-outline-hover": #e2eef8,
   "color-link": #00469b,
+  "color-heading": #0c1838,
+  "color-heading-alt": #0e3578,
   "color-text": #262626,
   "color-text-muted": #4f4f4f,
+  "color-text-subtle": #6d6d6d,
   "color-border": #e7e7e7,
+  "color-border-strong": #6d6d6d,
+  "color-border-soft": #cee3f4,
+  "color-hover-bg": #f2f6fc,
   "color-focus": #007bff,
-  "color-outline-hover": #e2eef8,
 
   "message-info-bg": #e2eef8,
   "message-info-accent": #00469b,
@@ -32,14 +48,67 @@ $token-defaults: (
   "message-neutral-accent": #3b3b3b,
 
   "radius-card": 16px,
+  "radius-box": 12px,
   "radius-button": 6px,
   "radius-tag": 4px,
+  "radius-pill": 999px,
   "radius-message": 8px,
+);
+
+// CSS variables of catalog 1.x (documented in README), still honored when the page sets them
+// and doesn't define the portal token: --link-color, --primary, --border-radius, --bg-light.
+$token-legacy: (
+  "color-link": "link-color",
+  "color-primary": "primary",
+  "radius-button": "border-radius",
+  "color-bg-tint": "bg-light",
 );
 
 @function token($name) {
   @if not map.has-key($token-defaults, $name) {
     @error "Unknown token `#{$name}`. Add it to $token-defaults in _tokens.scss.";
   }
-  @return var(--#{$name}, map.get($token-defaults, $name));
+  $fallback: map.get($token-defaults, $name);
+  @if map.has-key($token-legacy, $name) {
+    $fallback: var(--#{map.get($token-legacy, $name)}, #{$fallback});
+  }
+  @return var(--#{$name}, #{$fallback});
+}
+
+// Typography roles from tokens.css (--type-*): weight, size, line height, size under 760 px.
+// The role describes the look, not the document structure: an <h2> can use title-large.
+$type-roles: (
+  "headline-large": (700, 40px, 1.15, 32px),
+  "headline-medium": (700, 32px, 1.2, 24px),
+  "headline-small": (500, 24px, 1.4, null),
+  "title-large": (500, 20px, 1.3, null),
+  "title-medium": (500, 18px, 1.3, null),
+  "title-small": (500, 16px, 1.3, null),
+  "body-large": (400, 18px, 1.5, null),
+  "body-medium": (400, 16px, 1.5, null),
+  "body-small": (400, 14px, 1.5, null),
+  "label-large": (500, 16px, 1.25, null),
+  "label-medium": (500, 14px, 1.25, null),
+  "label-small": (500, 12px, 1.25, null),
+);
+
+@mixin _type-font($role, $size) {
+  $t: map.get($type-roles, $role);
+  // The portal's --type-* token (incl. its mobile sizes), else the values above
+  font: var(--type-#{$role}, #{list.nth($t, 1)} #{$size}/#{list.nth($t, 3)} sans-serif);
+  // The portal's font (Roboto), else the font of the page the catalog is embedded in
+  font-family: var(--font-family, inherit);
+}
+
+@mixin type($role) {
+  @if not map.has-key($type-roles, $role) {
+    @error "Unknown typography role `#{$role}`. Use one of: #{map.keys($type-roles)}";
+  }
+  $t: map.get($type-roles, $role);
+  @include _type-font($role, list.nth($t, 2));
+  @if list.nth($t, 4) {
+    @media (max-width: 760px) {
+      @include _type-font($role, list.nth($t, 4));
+    }
+  }
 }

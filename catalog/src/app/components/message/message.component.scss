@@ -23,9 +23,7 @@
   margin: 0;
   padding: 16px;
   overflow: hidden;
-  font-size: 16px; // portal type role body-medium; the font family comes from the page
-  font-weight: 400;
-  line-height: 1.5;
+  @include type(body-medium);
   color: token("color-text");
   text-align: left;
   background: var(--message-bg-current);
