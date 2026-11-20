@@ -1,0 +1,8 @@
+name: opendata-catalog
+
+services:
+  devcontainer:
+    build: .
+    command: sleep infinity
+    volumes:
+      - ..:/workspace:cached

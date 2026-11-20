@@ -1,2 +1,4 @@
 node_modules
 package
+.DS_Store
+docker/docker-compose.override.yml
