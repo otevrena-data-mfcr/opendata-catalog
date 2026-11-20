@@ -1,10 +1,12 @@
 <div class="row">
   <menu class="col-md-4">
 
-    <div *ngIf="publishers.length > 1" class="mb-5">
-      <h3>Poskytovatel</h3>
-      <app-nav-filter [options]="publishers" [(selected)]="filter.publisher" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+    @if (publishers.length > 1) {
+      <div class="mb-5">
+        <h3>Poskytovatel</h3>
+        <app-nav-filter [options]="publishers" [(selected)]="filter.publisher" (selectedChange)="updateFilter()"></app-nav-filter>
+      </div>
+    }
 
     <div class="mb-5">
       <h3>Téma</h3>
@@ -26,40 +28,60 @@
   <main class="col-md-8">
 
     <div class="info">
-      <p *ngIf="!loading && !error">
-        Nalezeno {{count}} datových sad.
-        <ng-container *ngIf="filter.hideChild">Podřízené datové sady jsou skryté. <a [routerLink]="getFilterLink({hideChild:false})" replaceUrl>Zobrazit</a></ng-container>
-        <ng-container *ngIf="!filter.hideChild"><a [routerLink]="getFilterLink({hideChild:true})" replaceUrl>Skrýt podřízené datové sady.</a></ng-container>
-      </p>
+      @if (!loading && !error) {
+        <p>
+          Nalezeno {{count}} datových sad.
+          @if (filter.hideChild) {
+            Podřízené datové sady jsou skryté. <a [routerLink]="getFilterLink({hideChild:false})" replaceUrl>Zobrazit</a>
+          }
+          @if (!filter.hideChild) {
+            <a [routerLink]="getFilterLink({hideChild:true})" replaceUrl>Skrýt podřízené datové sady.</a>
+          }
+        </p>
+      }
     </div>
 
     <div class="datasets">
-      <div *ngFor="let dataset of datasets" class="dataset">
-        <h4><a [routerLink]="['/datasets',dataset.iri]">{{ dataset.title }}</a></h4>
-        <p>{{dataset.description}}&nbsp;</p>
+      @for (dataset of datasets; track dataset) {
+        <div class="dataset">
+          <h4><a [routerLink]="['/datasets',dataset.iri]">{{ dataset.title }}</a></h4>
+          <p>{{dataset.description}}&nbsp;</p>
+        </div>
+      }
+    </div>
+
+    @if (loading) {
+      <div class="status">
+        <app-message loading role="status">
+          @if (!slow) {
+            {{ loadingMore ? "Načítáme další datové sady…" : "Načítáme datové sady…" }}
+          }
+          @if (slow) {
+            Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
+          }
+        </app-message>
+        @if (!loadingMore) {
+          <app-skeleton-list [count]="3"></app-skeleton-list>
+        }
       </div>
-    </div>
+    }
 
-    <div *ngIf="loading" class="status">
-      <app-message loading role="status">
-        <ng-container *ngIf="!slow">{{ loadingMore ? "Načítáme další datové sady…" : "Načítáme datové sady…" }}</ng-container>
-        <ng-container *ngIf="slow">Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…</ng-container>
-      </app-message>
-      <app-skeleton-list *ngIf="!loadingMore" [count]="3"></app-skeleton-list>
-    </div>
-
-    <div *ngIf="error" class="status">
-      <app-message type="warning" role="alert">
-        <p>{{ datasets.length ? "Další datové sady" : "Datové sady" }} se teď nepodařilo načíst. Zkuste to prosím později.</p>
-        <button type="button" class="button button--outline" (click)="loadDatasets(datasets.length > 0)">
-          <app-icon class="icon" name="arrow-repeat"></app-icon>
-          Zkusit znovu
-        </button>
-      </app-message>
-    </div>
+    @if (error) {
+      <div class="status">
+        <app-message type="warning" role="alert">
+          <p>{{ datasets.length ? "Další datové sady" : "Datové sady" }} se teď nepodařilo načíst. Zkuste to prosím později.</p>
+          <button type="button" class="button button--outline" (click)="loadDatasets(datasets.length > 0)">
+            <app-icon class="icon" name="arrow-repeat"></app-icon>
+            Zkusit znovu
+          </button>
+        </app-message>
+      </div>
+    }
 
     <div class="pager">
-      <a *ngIf="!loading && !error && datasets.length < count" (click)="loadDatasets(true)" class="btn secondary">Načíst dalších {{limit}}</a>
+      @if (!loading && !error && datasets.length < count) {
+        <a (click)="loadDatasets(true)" class="btn secondary">Načíst dalších {{limit}}</a>
+      }
     </div>
 
   </main>

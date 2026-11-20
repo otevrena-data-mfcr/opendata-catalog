@@ -1,27 +1,35 @@
-<ng-container [ngSwitch]="state">
 
-  <div *ngSwitchCase="'loading'" class="catalog-status">
-    <app-message loading role="status">
-      <ng-container *ngIf="!slow">Načítáme katalog datových sad…</ng-container>
-      <ng-container *ngIf="slow">Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…</ng-container>
-    </app-message>
-    <app-skeleton-list [count]="3"></app-skeleton-list>
-  </div>
-
-  <div *ngSwitchCase="'error'" class="catalog-status">
-    <app-message type="warning" role="alert">
-      <p>Katalog datových sad se teď nepodařilo načíst. Zkuste to prosím později.</p>
-      <button type="button" class="button button--outline" (click)="load()">
-        <app-icon class="icon" name="arrow-repeat"></app-icon>
-        Zkusit znovu
-      </button>
-    </app-message>
-  </div>
-
-</ng-container>
+@switch (state) {
+  @case ('loading') {
+    <div class="catalog-status">
+      <app-message loading role="status">
+        @if (!slow) {
+          Načítáme katalog datových sad…
+        }
+        @if (slow) {
+          Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
+        }
+      </app-message>
+      <app-skeleton-list [count]="3"></app-skeleton-list>
+    </div>
+  }
+  @case ('error') {
+    <div class="catalog-status">
+      <app-message type="warning" role="alert">
+        <p>Katalog datových sad se teď nepodařilo načíst. Zkuste to prosím později.</p>
+        <button type="button" class="button button--outline" (click)="load()">
+          <app-icon class="icon" name="arrow-repeat"></app-icon>
+          Zkusit znovu
+        </button>
+      </app-message>
+    </div>
+  }
+}
 
 <router-outlet></router-outlet>
 
-<app-message *ngIf="errorService.errors.length" type="error" role="alert" class="catalog-error">
-  Při zobrazení katalogu došlo k chybě. Zkuste prosím stránku načíst znovu.
-</app-message>
+@if (errorService.errors.length) {
+  <app-message type="error" role="alert" class="catalog-error">
+    Při zobrazení katalogu došlo k chybě. Zkuste prosím stránku načíst znovu.
+  </app-message>
+}

@@ -6,26 +6,36 @@
       <td>{{distribution?.iri}}</td>
     </tr>
 
-    <ng-container *ngIf="!distributionService">
-      <tr *ngIf="distribution?.title">
-        <th>Název:</th>
-        <td>{{distribution?.title}}</td>
-      </tr>
-      <tr *ngIf="!distribution?.downloadUrl || distribution?.downloadUrl !== distribution?.accessUrl">
-        <th>Přístupové URL:</th>
-        <td><a [href]="distribution?.accessUrl" target="_blank">{{distribution?.accessUrl}}</a></td>
-      </tr>
-      <tr *ngIf="distribution?.downloadUrl">
-        <th>URL pro stažení:</th>
-        <td><a [href]="distribution?.downloadUrl" target="_blank">{{distribution?.downloadUrl}}</a></td>
-      </tr>
-      <tr *ngIf="distribution?.conformsTo">
-        <th>Odkaz na specifikaci:</th>
-        <td><a [href]="distribution?.conformsTo" target="_blank">{{distribution?.conformsTo}}</a></td>
-      </tr>
+    @if (!distributionService) {
+      @if (distribution?.title) {
+        <tr>
+          <th>Název:</th>
+          <td>{{distribution?.title}}</td>
+        </tr>
+      }
+      @if (!distribution?.downloadUrl || distribution?.downloadUrl !== distribution?.accessUrl) {
+        <tr>
+          <th>Přístupové URL:</th>
+          <td><a [href]="distribution?.accessUrl" target="_blank">{{distribution?.accessUrl}}</a></td>
+        </tr>
+      }
+      @if (distribution?.downloadUrl) {
+        <tr>
+          <th>URL pro stažení:</th>
+          <td><a [href]="distribution?.downloadUrl" target="_blank">{{distribution?.downloadUrl}}</a></td>
+        </tr>
+      }
+      @if (distribution?.conformsTo) {
+        <tr>
+          <th>Odkaz na specifikaci:</th>
+          <td><a [href]="distribution?.conformsTo" target="_blank">{{distribution?.conformsTo}}</a></td>
+        </tr>
+      }
       <tr>
         <th>Formát:</th>
-        <td><a *ngIf="distribution?.format" [routerLink]="['/datasets',{format:distribution.formatIri}]">{{distribution?.format}}</a></td>
+        <td>@if (distribution?.format) {
+          <a [routerLink]="['/datasets',{format:distribution.formatIri}]">{{distribution?.format}}</a>
+        }</td>
       </tr>
       <tr>
         <th>MIME typ:</th>
@@ -39,21 +49,25 @@
         <th>Typ balíčku:</th>
         <td>{{distribution?.packageFormat || "žádný"}}</td>
       </tr>
-    </ng-container>
+    }
 
-    <ng-container *ngIf="distributionService">
+    @if (distributionService) {
       <tr>
         <th>Název služby:</th>
         <td>{{distributionService?.title}}</td>
       </tr>
-      <tr *ngIf="!distributionService?.endpointURL || distributionService?.endpointURL !== distribution?.accessUrl">
-        <th>Přístupové URL:</th>
-        <td><a [href]="distribution?.accessUrl" target="_blank">{{distribution?.accessUrl}}</a></td>
-      </tr>
-      <tr *ngIf="distribution?.conformsTo">
-        <th>Schéma:</th>
-        <td><a [href]="distribution?.conformsTo" target="_blank">{{distribution?.conformsTo}}</a></td>
-      </tr>
+      @if (!distributionService?.endpointURL || distributionService?.endpointURL !== distribution?.accessUrl) {
+        <tr>
+          <th>Přístupové URL:</th>
+          <td><a [href]="distribution?.accessUrl" target="_blank">{{distribution?.accessUrl}}</a></td>
+        </tr>
+      }
+      @if (distribution?.conformsTo) {
+        <tr>
+          <th>Schéma:</th>
+          <td><a [href]="distribution?.conformsTo" target="_blank">{{distribution?.conformsTo}}</a></td>
+        </tr>
+      }
       <tr>
         <th>Přístupový bod:</th>
         <td>{{distributionService?.endpointURL}}</td>
@@ -62,7 +76,7 @@
         <th>Popis služby:</th>
         <td><a [href]="distributionService?.endpointDescription" target="_blank">{{distributionService?.endpointDescription}}</a></td>
       </tr>
-    </ng-container>
+    }
 
 
   </table>

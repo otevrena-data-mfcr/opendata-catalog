@@ -1,7 +1,13 @@
 <nav>
-  <a *ngFor="let option of options | slice:0:currentLimit" class="btn" [class.active]="isSelected(option)" (click)="select(option)" [class.disabled]="disabled">{{option.label}} ({{option.count}})</a>
+  @for (option of options | slice:0:currentLimit; track option) {
+    <a class="btn" [class.active]="isSelected(option)" (click)="select(option)" [class.disabled]="disabled">{{option.label}} ({{option.count}})</a>
+  }
 
-  <a *ngIf="currentLimit < options.length && currentLimit < maxLimit" (click)="currentLimit = maxLimit">více</a>
+  @if (currentLimit < options.length && currentLimit < maxLimit) {
+    <a (click)="currentLimit = maxLimit">více</a>
+  }
 
-  <a *ngIf="currentLimit >= maxLimit" (click)="currentLimit = defaultLimit">méně</a>
+  @if (currentLimit >= maxLimit) {
+    <a (click)="currentLimit = defaultLimit">méně</a>
+  }
 </nav>

@@ -1,8 +1,10 @@
 <ul class="skeleton-list">
-  <li *ngFor="let i of items" class="skeleton-card">
-    <span class="skeleton skeleton--small" style="width: 40%"></span>
-    <span class="skeleton skeleton--title" [style.width]="titleWidths[i % 3]"></span>
-    <span class="skeleton" style="width: 95%"></span>
-    <span class="skeleton" style="width: 80%"></span>
-  </li>
+  @for (i of items; track i) {
+    <li class="skeleton-card">
+      <span class="skeleton skeleton--small" style="width: 40%"></span>
+      <span class="skeleton skeleton--title" [style.width]="titleWidths[i % 3]"></span>
+      <span class="skeleton" style="width: 95%"></span>
+      <span class="skeleton" style="width: 80%"></span>
+    </li>
+  }
 </ul>

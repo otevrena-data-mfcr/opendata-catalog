@@ -1,22 +1,34 @@
 <div class="row">
   <div class="col-md-8 col-xl-9">
-    <h3 *ngIf="distributionService">
-      {{distributionService?.title}}
-    </h3>
-    <h3 *ngIf="!distributionService">
-      {{distribution?.format}}
-    </h3>
+    @if (distributionService) {
+      <h3>
+        {{distributionService?.title}}
+      </h3>
+    }
+    @if (!distributionService) {
+      <h3>
+        {{distribution?.format}}
+      </h3>
+    }
 
     <div class="tabs">
       <h4 class="d-inline-block"><a class="small mr-3" [class.active]="tab === 'license'" (click)="tab = 'license'">Podmínky užití</a></h4>
-      <h4 class="d-inline-block"><a *ngIf="showPreview.code" class="small mr-3" [class.active]="tab === 'code'" (click)="tab = 'code'">Ukázka dat</a></h4>
+      <h4 class="d-inline-block">@if (showPreview.code) {
+        <a class="small mr-3" [class.active]="tab === 'code'" (click)="tab = 'code'">Ukázka dat</a>
+      }</h4>
       <h4 class="d-inline-block"><a class="small mr-3" [class.active]="tab === 'metadata'" (click)="tab = 'metadata'">Metadata</a></h4>
     </div>
 
     <div class="previews my-3">
-      <app-distribution-license *ngIf="tab == 'license'" [iri]="distribution?.iri"></app-distribution-license>
-      <app-distribution-metadata *ngIf="tab == 'metadata'" [distribution]="distribution" [distributionService]="distributionService"></app-distribution-metadata>
-      <app-data-preview-code *ngIf="tab == 'code'" [mime]="distribution?.mediaType" [url]="distribution?.downloadUrl"></app-data-preview-code>
+      @if (tab == 'license') {
+        <app-distribution-license [iri]="distribution?.iri"></app-distribution-license>
+      }
+      @if (tab == 'metadata') {
+        <app-distribution-metadata [distribution]="distribution" [distributionService]="distributionService"></app-distribution-metadata>
+      }
+      @if (tab == 'code') {
+        <app-data-preview-code [mime]="distribution?.mediaType" [url]="distribution?.downloadUrl"></app-data-preview-code>
+      }
     </div>
 
   </div>
@@ -24,17 +36,27 @@
   <div class="col-md-4 col-xl-3">
 
     <div class="buttons mb-3">
-      <a *ngIf="distributionService && distributionService?.endpointDescription" [href]="distributionService?.endpointDescription" target="_blank" class="btn primary">
-        Popis služby
+      @if (distributionService && distributionService?.endpointDescription) {
+        <a [href]="distributionService?.endpointDescription" target="_blank" class="btn primary">
+          Popis služby
+        </a>
+      }
+      @if (distributionService && !distributionService?.endpointDescription && url) {
+        <a [href]="url" target="_blank" class="btn primary">
+          URL služby
+        </a>
+      }
+      @if (!distributionService && url) {
+        <a [href]="url" class="btn primary">
+          Stáhnout @if (headers?.contentLength) {
+          {{headers?.contentLength | prettyBytes}}
+        }
       </a>
-      <a *ngIf="distributionService && !distributionService?.endpointDescription && url" [href]="url" target="_blank" class="btn primary">
-        URL služby
-      </a>
-      <a *ngIf="!distributionService && url" [href]="url" class="btn primary">
-        Stáhnout <ng-container *ngIf="headers?.contentLength">{{headers?.contentLength | prettyBytes}}</ng-container>
-      </a>
-      <small class="last-modified" *ngIf="headers?.lastModified">Poslední změna {{headers?.lastModified | date:"d. M. y H:mm"}}</small>
-    </div>
-
+    }
+    @if (headers?.lastModified) {
+      <small class="last-modified">Poslední změna {{headers?.lastModified | date:"d. M. y H:mm"}}</small>
+    }
   </div>
+
+</div>
 </div>

@@ -1,59 +1,72 @@
-<div *ngIf="loading" class="status">
-  <app-message loading role="status">
-    <ng-container *ngIf="!slow">Načítáme datovou sadu…</ng-container>
-    <ng-container *ngIf="slow">Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…</ng-container>
-  </app-message>
-  <app-skeleton-list [count]="2"></app-skeleton-list>
-</div>
+@if (loading) {
+  <div class="status">
+    <app-message loading role="status">
+      @if (!slow) {
+        Načítáme datovou sadu…
+      }
+      @if (slow) {
+        Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
+      }
+    </app-message>
+    <app-skeleton-list [count]="2"></app-skeleton-list>
+  </div>
+}
 
-<div *ngIf="error" class="status">
-  <app-message type="warning" role="alert">
-    <p>Datovou sadu se teď nepodařilo načíst. Zkuste to prosím později nebo se vraťte do <a routerLink="/">katalogu datových sad</a>.</p>
-    <button type="button" class="button button--outline" (click)="retry()">
-      <app-icon class="icon" name="arrow-repeat"></app-icon>
-      Zkusit znovu
-    </button>
-  </app-message>
-</div>
+@if (error) {
+  <div class="status">
+    <app-message type="warning" role="alert">
+      <p>Datovou sadu se teď nepodařilo načíst. Zkuste to prosím později nebo se vraťte do <a routerLink="/">katalogu datových sad</a>.</p>
+      <button type="button" class="button button--outline" (click)="retry()">
+        <app-icon class="icon" name="arrow-repeat"></app-icon>
+        Zkusit znovu
+      </button>
+    </app-message>
+  </div>
+}
 
-<ng-container *ngIf="dataset">
-
-<div class="breadcrumbs">
-  <a routerLink="/">Katalog datových sad</a>
-  <span class="item d-block d-lg-inline" *ngFor="let parentDataset of parentDatasets">
-    <span class="d-none d-lg-inline"> / </span>
-    <span class="d-inline d-lg-none"> '- </span>
-    <a [routerLink]="['/datasets',parentDataset.iri]">{{parentDataset.title}}</a>
-  </span>
-  <span class="item d-block d-lg-inline">
-    <span class="d-none d-lg-inline"> / </span>
-    <span class="d-inline d-lg-none"> '- </span>
-    <a>{{dataset?.title}}</a>
-  </span>
-</div>
-
-<div class="description my-4">
-  <h2 class="mb-3">{{dataset?.title}}</h2>
-  <p>{{dataset?.description}}</p>
-</div>
-
-<div *ngIf="dataset?.documentation" class="documentation mb-5">
-  <a class="btn primary" [href]="dataset?.documentation">Otevřít dokumentaci</a>
-</div>
-
-<div *ngIf="childDatasets.length" class="childDatasets mb-5">
-  <h3>Podřízené datové sady</h3>
-  <app-dataset-card *ngFor="let childDataset of childDatasets" [dataset]="childDataset" class="mb-3"></app-dataset-card>
-</div>
-
-<div *ngIf="dataset?.distributions?.length" class="distributions mb-5">
-  <h3>Datové soubory</h3>
-  <app-distribution-card *ngFor="let distribution of dataset!.distributions" [iri]="distribution" class="mb-3"></app-distribution-card>
-</div>
-
-<div class="metadata mb-5">
-  <h3>Metadata</h3>
-  <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
-</div>
-
-</ng-container>
+@if (dataset) {
+  <div class="breadcrumbs">
+    <a routerLink="/">Katalog datových sad</a>
+    @for (parentDataset of parentDatasets; track parentDataset) {
+      <span class="item d-block d-lg-inline">
+        <span class="d-none d-lg-inline"> / </span>
+        <span class="d-inline d-lg-none"> '- </span>
+        <a [routerLink]="['/datasets',parentDataset.iri]">{{parentDataset.title}}</a>
+      </span>
+    }
+    <span class="item d-block d-lg-inline">
+      <span class="d-none d-lg-inline"> / </span>
+      <span class="d-inline d-lg-none"> '- </span>
+      <a>{{dataset?.title}}</a>
+    </span>
+  </div>
+  <div class="description my-4">
+    <h2 class="mb-3">{{dataset?.title}}</h2>
+    <p>{{dataset?.description}}</p>
+  </div>
+  @if (dataset?.documentation) {
+    <div class="documentation mb-5">
+      <a class="btn primary" [href]="dataset?.documentation">Otevřít dokumentaci</a>
+    </div>
+  }
+  @if (childDatasets.length) {
+    <div class="childDatasets mb-5">
+      <h3>Podřízené datové sady</h3>
+      @for (childDataset of childDatasets; track childDataset) {
+        <app-dataset-card [dataset]="childDataset" class="mb-3"></app-dataset-card>
+      }
+    </div>
+  }
+  @if (dataset?.distributions?.length) {
+    <div class="distributions mb-5">
+      <h3>Datové soubory</h3>
+      @for (distribution of dataset!.distributions; track distribution) {
+        <app-distribution-card [iri]="distribution" class="mb-3"></app-distribution-card>
+      }
+    </div>
+  }
+  <div class="metadata mb-5">
+    <h3>Metadata</h3>
+    <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
+  </div>
+}
