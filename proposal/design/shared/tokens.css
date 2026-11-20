@@ -1,0 +1,152 @@
+/* Design tokeny – Portál otevřených dat MF (shodné pro portál i katalog) */
+/* Světlý režim je výchozí; tmavý režim zapíná třída .dark nebo [data-theme="dark"] na <html>. */
+
+:root {
+  --color-bg: #ffffff; /* pozadí stránky (--bg-ffffff) */
+  --color-bg-subtle: #f6f6f6; /* šedé sekce, např. Průvodce daty (--bg-f6f6f6) */
+  --color-bg-tint: #f2f6fc; /* světle modré pruhy záhlaví stránek, filtry, boxy (--bg-f2f6fc) */
+  --color-bg-accent-soft: #e2eef8; /* štítky řady, počty v záložkách (--bg-e2eef8) */
+  --color-bg-success-soft: #e2f6e3; /* zelené štítky (--bg-e2f6e3) */
+  --color-bg-footer: #0c1838; /* patička (--bg-0c1838) */
+  --color-card: #ffffff; /* karty na šedém pozadí (v tmavém režimu přebíjeno) */
+  --color-primary: #00469b; /* primární tlačítka (--bg-00469b) */
+  --color-primary-hover: #0e3578; /* hover primárního tlačítka (--btn-hover) */
+  --color-outline-hover: #e2eef8; /* hover obrysového tlačítka (--btn-out-hover) */
+  --color-link: #00469b; /* odkazy, ikony (--fg-00469b) */
+  --color-heading: #0c1838; /* nadpisy H1/H2 (--fg-0c1838) */
+  --color-heading-alt: #0e3578; /* názvy karet (--fg-0e3578) */
+  --color-text: #262626; /* základní text (--fg-262626) */
+  --color-text-muted: #4f4f4f; /* popisy (--fg-4f4f4f) */
+  --color-text-subtle: #6d6d6d; /* metadata, data (--fg-6d6d6d) */
+  --color-success: #2a6b2d; /* zelený text, fajfky (--fg-2a6b2d) */
+  --color-border: #e7e7e7; /* rámečky karet (--bd-e7e7e7) */
+  --color-border-strong: #6d6d6d; /* rámeček vstupních polí (--bd-6d6d6d) */
+  --color-border-input-hover: #262626; /* hover vstupního pole */
+  --color-border-soft: #cee3f4; /* jemné linky v modrých boxech (--line-soft) */
+  --color-hover-bg: #f2f6fc; /* hover pozadí řádků a položek menu (--hover-bg) */
+  --color-hover-line: #cee3f4; /* hover podtržení v navigaci (--hover-line) */
+  --color-focus: #007bff; /* focus obrys 2 px, offset 2 px (--focus) */
+
+  /* Štítky formátů dat (skupiny: tabulky / strojově čitelné / dokumenty a ostatní) */
+  --fmt-table-bg: #e2f6e3; --fmt-table-fg: #2a6b2d;   /* CSV, XLSX, XLS */
+  --fmt-machine-bg: #f2f6fc; --fmt-machine-fg: #0e3578; /* JSON, XML, RDF, JSON-LD */
+  --fmt-doc-bg: #e7e7e7; --fmt-doc-fg: #4f4f4f;   /* HTML, PDF, DOCX, BIN */
+
+  /* Stavy */
+  --status-ok-bg: #e2f6e3; --status-ok-fg: #2a6b2d;
+  --status-warn-bg: #fff4cc; --status-warn-fg: #6b4f00;
+  --status-error-bg: #fde8ea; --status-error-fg: #8f1d29; --status-error-border: #c52a3a;
+
+  /* Typografie */
+  --font-family: Roboto, Arial, sans-serif; /* 400, 500, 700 */
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-18: 18px; --fs-20: 20px; --fs-24: 24px; --fs-28: 28px; --fs-32: 32px; --fs-40: 40px; --fs-48: 48px;
+  --lh-body: 1.5; --lh-heading: 1.2;
+
+  /* Tvary a rozměry */
+  --radius-card: 16px; --radius-box: 12px; --radius-button: 6px; --radius-tag: 4px; --radius-pill: 999px;
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --container-max: 1232px; /* včetně 24px vnitřního okraje vlevo i vpravo */
+  --section-pad-y: 72px; --section-pad-y-mobile: 48px; --gap: 24px;
+  --breakpoint-mobile: 760px; /* pod touto šířkou mobilní rozložení */
+}
+
+.dark, [data-theme="dark"] {
+  --color-bg: #091129;
+  --color-bg-subtle: #060b1b;
+  --color-bg-tint: #0c1838;
+  --color-bg-accent-soft: #0e3578;
+  --color-bg-success-soft: #0d260f;
+  --color-bg-footer: #060b1b;
+  --color-card: #102657;
+  --color-primary: #3771b8;
+  --color-primary-hover: #00469b;
+  --color-outline-hover: #102657;
+  --color-link: #9ec8e9;
+  --color-heading: #ffffff;
+  --color-heading-alt: #cee3f4;
+  --color-text: #e7e7e7;
+  --color-text-muted: #d1d1d1;
+  --color-text-subtle: #b0b0b0;
+  --color-success: #9bda9e;
+  --color-border: #102657;
+  --color-border-strong: #888888;
+  --color-border-input-hover: #e7e7e7;
+  --color-border-soft: #102657;
+  --color-hover-bg: #102657;
+  --color-hover-line: #3771b8;
+  --color-focus: #9ec8e9;
+  --fmt-table-bg: #0d260f; --fmt-table-fg: #9bda9e;
+  --fmt-machine-bg: #0c1838; --fmt-machine-fg: #cee3f4;
+  --fmt-doc-bg: #1b2440; --fmt-doc-fg: #d1d1d1;
+  --status-ok-bg: #0d260f; --status-ok-fg: #9bda9e;
+  --status-warn-bg: #3a2e05; --status-warn-fg: #ffd970;
+  --status-error-bg: #3d0f15; --status-error-fg: #f6a5ae;
+}
+
+/* Kompatibilita s návrhem: proměnné tak, jak se jmenují v souborech .dc.html */
+:root {
+  --bd-00469b: #00469b;
+  --bd-102657: #102657;
+  --bd-6d6d6d: #6d6d6d;
+  --bd-d1d1d1: #d1d1d1;
+  --bd-e2eef8: #e2eef8;
+  --bd-e7e7e7: #e7e7e7;
+  --bd-f6f6f6: #f6f6f6;
+  --bg-00469b: #00469b;
+  --bg-0c1838: #0c1838;
+  --bg-d1d1d1: #d1d1d1;
+  --bg-e2eef8: #e2eef8;
+  --bg-e2f6e3: #e2f6e3;
+  --bg-f2f6fc: #f2f6fc;
+  --bg-f6f6f6: #f6f6f6;
+  --bg-ffffff: #ffffff;
+  --btn-hover: #0e3578;
+  --btn-out-hover: #e2eef8;
+  --fg-00469b: #00469b;
+  --fg-0c1838: #0c1838;
+  --fg-0e3578: #0e3578;
+  --fg-262626: #262626;
+  --fg-2a6b2d: #2a6b2d;
+  --fg-3b3b3b: #3b3b3b;
+  --fg-4f4f4f: #4f4f4f;
+  --fg-6d6d6d: #6d6d6d;
+  --fg-cee3f4: #cee3f4;
+  --fg-ffffff: #ffffff;
+  --focus: #007bff;
+  --hover-bg: #f2f6fc;
+  --hover-line: #cee3f4;
+  --line-soft: #cee3f4;
+}
+.dark, [data-theme="dark"] {
+  --bd-00469b: #9ec8e9;
+  --bd-102657: #0e3578;
+  --bd-6d6d6d: #888888;
+  --bd-d1d1d1: #0e3578;
+  --bd-e2eef8: #102657;
+  --bd-e7e7e7: #102657;
+  --bd-f6f6f6: #102657;
+  --bg-00469b: #3771b8;
+  --bg-0c1838: #060b1b;
+  --bg-d1d1d1: #0e3578;
+  --bg-e2eef8: #0e3578;
+  --bg-e2f6e3: #0d260f;
+  --bg-f2f6fc: #0c1838;
+  --bg-f6f6f6: #060b1b;
+  --bg-ffffff: #091129;
+  --btn-hover: #00469b;
+  --btn-out-hover: #102657;
+  --fg-00469b: #9ec8e9;
+  --fg-0c1838: #ffffff;
+  --fg-0e3578: #cee3f4;
+  --fg-262626: #e7e7e7;
+  --fg-2a6b2d: #9bda9e;
+  --fg-3b3b3b: #d1d1d1;
+  --fg-4f4f4f: #d1d1d1;
+  --fg-6d6d6d: #b0b0b0;
+  --fg-cee3f4: #cee3f4;
+  --fg-ffffff: #ffffff;
+  --focus: #9ec8e9;
+  --hover-bg: #102657;
+  --hover-line: #3771b8;
+  --line-soft: #102657;
+}
