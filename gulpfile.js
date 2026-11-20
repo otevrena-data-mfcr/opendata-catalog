@@ -1,17 +1,18 @@
 
-const { src, dest, series, parallel } = require("gulp");
+const { src, dest, series } = require("gulp");
 const concat = require("gulp-concat");
 
-const { rmdirSync, mkdirSync } = require("fs");
+const { rmSync, mkdirSync } = require("fs");
 
 function clearPackageDir(cb) {
-  rmdirSync("./package/", { recursive: true });
+  rmSync("./package/", { recursive: true, force: true });
   mkdirSync("./package/");
   cb();
 }
 
+// One script for the <script> tag: the webpack runtime, polyfills (zone.js) and the app
 function concatJs() {
-  return src(["./catalog/dist/*.js"])
+  return src(["./catalog/dist/runtime.js", "./catalog/dist/polyfills.js", "./catalog/dist/main.js"], { allowEmpty: false })
     .pipe(concat("catalog.js"))
     .pipe(dest("./package/"));
 }

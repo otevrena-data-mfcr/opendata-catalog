@@ -2,7 +2,6 @@ import { firstValueFrom } from 'rxjs';
 import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Distribution, DistributionService } from 'app/schema';
 import { HttpClient } from '@angular/common/http';
-import * as prettyBytes from "pretty-bytes";
 import { ConfigService } from 'app/services/config.service';
 import { CatalogService } from 'app/services/catalog.service';
 

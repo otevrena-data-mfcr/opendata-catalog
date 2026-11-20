@@ -31,8 +31,8 @@ opendata-catalog {
 
 #### Prerekvizity
   - Znalost TypeScript, HTML, SCSS
-  - Znalost Angular 10 (pro drobné opravy netřeba)
-  - Nainstalovaný NodeJS
+  - Znalost Angular 21 (pro drobné opravy netřeba)
+  - Node.js 22.12+ nebo 24 (s nvm stačí `nvm use`, verze je v `.nvmrc`)
 
 #### Spuštění
 
@@ -46,4 +46,13 @@ npm install
 ##### Spuštění vývojového serveru na http://localhost:4200
 ```sh
 npm run dev
+```
+
+#### Sestavení balíčku
+
+V kořeni projektu (výsledek je `package/catalog.js`, jeden skript pro vložení do stránky):
+```sh
+npm install
+npm run build:catalog
+npm run package
 ```
