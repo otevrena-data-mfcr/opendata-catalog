@@ -26,8 +26,8 @@
   }
 }
 
-@if (state === 'ready' && showBreadcrumbs && breadcrumbsService.items().length) {
-  <app-breadcrumbs [items]="breadcrumbsService.items()"></app-breadcrumbs>
+@if (state === 'ready' && showPageHeader) {
+  <app-page-header [header]="pageHeaderService.header()"></app-page-header>
 }
 
 <router-outlet></router-outlet>

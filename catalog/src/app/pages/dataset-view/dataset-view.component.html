@@ -25,10 +25,7 @@
 }
 
 @if (dataset) {
-  <div class="description my-4">
-    <h2 class="mb-3">{{dataset?.title}}</h2>
-    <p>{{dataset?.description}}</p>
-  </div>
+  <!-- Title and description are in the page header (PageHeaderService) -->
   @if (dataset?.documentation) {
     <div class="documentation mb-5">
       <a class="button button--primary" [href]="dataset?.documentation">Otevřít dokumentaci</a>

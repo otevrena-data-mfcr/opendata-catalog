@@ -4,7 +4,7 @@ import { Dataset } from 'app/schema';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NavFilterOption } from 'app/components/nav-filter/nav-filter.component';
 import { ConfigService } from 'app/services/config.service';
-import { BreadcrumbsService } from 'app/services/breadcrumbs.service';
+import { CATALOG_PEREX, CATALOG_TITLE, PageHeaderService } from 'app/services/page-header.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
 
 @Component({
@@ -12,7 +12,7 @@ import { SLOW_AFTER_MS } from 'app/app.component';
     templateUrl: './dataset-list.component.html',
     styleUrls: ['./dataset-list.component.scss'],
     host: {
-        "class": "d-block py-3"
+        "class": "d-block"
     },
     standalone: false
 })
@@ -48,9 +48,9 @@ export class DatasetListComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private config: ConfigService,
-    breadcrumbs: BreadcrumbsService,
+    pageHeader: PageHeaderService,
   ) {
-    breadcrumbs.set([]);
+    pageHeader.set({ title: CATALOG_TITLE, perex: CATALOG_PEREX, breadcrumbs: [] });
 
     this.publishers = this.catalog.publishers.map(item => ({ ...item, value: item.iri }));
     this.themes = this.catalog.themes.map(item => ({ ...item, value: item.iri }));

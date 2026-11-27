@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { BreadcrumbsService } from 'app/services/breadcrumbs.service';
+import { PageHeaderService } from 'app/services/page-header.service';
 
 @Component({
     selector: 'app-not-found',
@@ -9,8 +9,12 @@ import { BreadcrumbsService } from 'app/services/breadcrumbs.service';
 })
 export class NotFoundComponent {
 
-  constructor(breadcrumbs: BreadcrumbsService) {
-    breadcrumbs.set([{ title: "Stránka nebyla nalezena" }]);
+  constructor(pageHeader: PageHeaderService) {
+    pageHeader.set({
+      title: "Stránka nebyla nalezena",
+      perex: "Litujeme, ale požadovaná adresa nebyla v katalogu otevřených dat nalezena.",
+      breadcrumbs: [{ title: "Stránka nebyla nalezena" }],
+    });
   }
 
 }

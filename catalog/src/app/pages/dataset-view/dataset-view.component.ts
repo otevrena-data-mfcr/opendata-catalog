@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 
 import { Dataset, Distribution } from 'app/schema';
 
-import { BreadcrumbsService } from 'app/services/breadcrumbs.service';
+import { PageHeaderService } from 'app/services/page-header.service';
 import { CatalogService } from 'app/services/catalog.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
 
@@ -53,7 +53,7 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private catalog: CatalogService,
-    private breadcrumbs: BreadcrumbsService,
+    private pageHeader: PageHeaderService,
   ) { }
 
   ngOnInit(): void {
@@ -68,7 +68,7 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
     const request = ++this.request;
 
     this.iri = iri;
-    this.breadcrumbs.set([]);
+    this.pageHeader.reset();
     this.dataset = undefined;
     this.childDatasets = [];
     this.parentDatasets = [];
@@ -105,10 +105,15 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
       this.dataset = dataset;
       this.childDatasets = childDatasets;
       this.parentDatasets = parentDatasets;
-      this.breadcrumbs.set([
-        ...parentDatasets.map(parent => ({ title: parent.title, link: ["/datasets", parent.iri] })),
-        { title: dataset.title },
-      ]);
+      this.pageHeader.set({
+        title: dataset.title,
+        // The description as perex, unless it only repeats the title (HANDOFF.md, section 5)
+        perex: dataset.description && dataset.description.trim() !== dataset.title.trim() ? dataset.description : null,
+        breadcrumbs: [
+          ...parentDatasets.map(parent => ({ title: parent.title, link: ["/datasets", parent.iri] })),
+          { title: dataset.title },
+        ],
+      });
     }
     catch (err) {
       if (request !== this.request) return;

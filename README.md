@@ -22,45 +22,55 @@ Katalog se nastavuje atributy prvku `<opendata-catalog>`:
 | `cors-gateway` | žádná | Brána pro soubory bez CORS (datum změny, velikost, náhled), např. `https://example.com/gateway/`. |
 | `hide-child` | `false` | `true` skryje ve výpisu podřízené datové sady. |
 | `themes-prefix` | všechna témata | Zobrazí jen témata, jejichž IRI začíná touto adresou. |
-| `breadcrumbs` | `true` | `false` skryje drobečkovou navigaci katalogu, když ji zobrazuje váš web (viz [Drobečková navigace](#drobečková-navigace)). Od verze 2.0. |
+| `page-header` | `true` | `false` skryje záhlaví katalogu (drobečkovou navigaci, nadpis a perex), když ho zobrazuje váš web (viz [Záhlaví stránky](#záhlaví-stránky)). Od verze 2.0. |
 
-#### Drobečková navigace
+#### Záhlaví stránky
 
-Drobečková navigace je řádek odkazů nad obsahem, který ukazuje, kde se návštěvník nachází, např. „Katalog datových sad › MONITOR Státní pokladny › Příloha“. Od verze 2.0 ji katalog umí. Máte dvě možnosti:
+Záhlaví je horní část stránky katalogu: drobečková navigace (řádek odkazů, který ukazuje, kde se návštěvník nachází), nadpis a perex (krátký úvodní text). Mění se podle toho, co návštěvník v katalogu právě prohlíží:
 
-**A) Drobečkovou navigaci zobrazuje katalog** (výchozí stav)
+| Stránka katalogu | Drobečková navigace | Nadpis | Perex |
+| --- | --- | --- | --- |
+| Výpis datových sad | (žádná) | Katalog datových sad | obecný úvodní text |
+| Datová sada | Katalog datových sad › nadřazené datové sady › datová sada | název datové sady | popis datové sady |
+| Neexistující adresa | Katalog datových sad › Stránka nebyla nalezena | Stránka nebyla nalezena | vysvětlení |
 
-Nemusíte nic nastavovat. Katalog zobrazí drobečkovou navigaci sám, nad obsahem:
+Od verze 2.0 máte dvě možnosti:
 
-> Katalog datových sad › MONITOR Státní pokladny › Příloha
+**A) Záhlaví zobrazuje katalog** (výchozí stav)
 
-**B) Drobečkovou navigaci zobrazuje váš web**
+Nemusíte nic nastavovat. Katalog zobrazí drobečkovou navigaci, nadpis i perex sám, nad svým obsahem.
 
-Hodí se, když má váš web vlastní drobečkovou navigaci a chcete, aby na ni katalog navazoval:
+**B) Záhlaví zobrazuje váš web**
 
-> Úvod › Katalog datových sad › MONITOR Státní pokladny › Příloha
+Hodí se, když má váš web vlastní záhlaví stránky (drobečkovou navigaci, nadpis) a chcete, aby ho katalog vyplňoval. Například na datové sadě:
+
+> Úvod › Katalog datových sad › MONITOR Státní pokladny › Příloha<br>
+> **Příloha – období 12/2016**<br>
+> Účetní výkazy: Příloha
 
 Postup:
 
-1. Do prvku `<opendata-catalog>` přidejte `breadcrumbs="false"`. Katalog pak svou drobečkovou navigaci nezobrazí.
+1. Do prvku `<opendata-catalog>` přidejte `page-header="false"`. Katalog pak drobečkovou navigaci, nadpis ani perex nezobrazí.
 
    ```html
-   <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" breadcrumbs="false"></opendata-catalog>
+   <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" page-header="false"></opendata-catalog>
    ```
 
-2. Do stránky vložte skript, který při každém přechodu v katalogu doplní drobečkovou navigaci vašeho webu. Vložte ho **před** skript katalogu. Upravte v něm `id` seznamu a odkaz na úvodní stránku podle svého webu:
+2. Do stránky vložte skript, který při každém přechodu v katalogu vyplní záhlaví vašeho webu. Vložte ho **před** skript katalogu. Upravte v něm `id` prvků a odkaz na úvodní stránku podle svého webu:
 
    ```html
    <nav aria-label="Drobečková navigace">
      <ol id="breadcrumbs"></ol>
    </nav>
+   <h1 id="page-title">Katalog datových sad</h1>
+   <p id="page-perex"></p>
 
-   <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" breadcrumbs="false"></opendata-catalog>
+   <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" page-header="false"></opendata-catalog>
 
    <script>
-     document.querySelector("opendata-catalog").addEventListener("breadcrumbs-change", function (event) {
+     document.querySelector("opendata-catalog").addEventListener("page-header-change", function (event) {
+       var header = event.detail;
        var list = document.getElementById("breadcrumbs");
-       var items = event.detail.items;
 
        function addItem(title, url) {
          var li = document.createElement("li");
@@ -76,27 +86,34 @@ Postup:
          list.appendChild(li);
        }
 
+       // Drobečková navigace: Úvod › Katalog datových sad › část z katalogu
        list.textContent = "";
        addItem("Úvod", "/");
-       addItem("Katalog datových sad", items.length ? "#/" : null);
-       items.forEach(function (item) { addItem(item.title, item.url); });
+       addItem("Katalog datových sad", header.breadcrumbs.length ? "#/" : null);
+       header.breadcrumbs.forEach(function (item) { addItem(item.title, item.url); });
+
+       // Nadpis a perex
+       document.getElementById("page-title").textContent = header.title;
+       document.getElementById("page-perex").textContent = header.perex || "";
      });
    </script>
    <script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@2/package/catalog.js"></script>
    ```
 
-Funkční ukázku obou variant najdete na vývojové stránce [`catalog/src/index.html`](catalog/src/index.html) (tlačítko „Drobečky v portálu“ mezi nimi přepíná). Portál MF používá variantu B.
+Funkční ukázku obou variant najdete na vývojové stránce [`catalog/src/index.html`](catalog/src/index.html) (tlačítko „Záhlaví v portálu“ mezi nimi přepíná). Portál MF používá variantu B.
 
 <details>
 <summary>Technické podrobnosti pro vývojáře</summary>
 
-- Katalog při každé změně stránky vyšle na prvku `<opendata-catalog>` událost `breadcrumbs-change`. Událost probublává, lze ji tedy poslouchat i na `document`.
-- `event.detail.items` je seznam `{ title, url }` s částí cesty **pod** „Katalogem datových sad“. Úvod webu ani samotný katalog v něm nejsou, ty si doplňuje web.
-  - Ve výpisu datových sad je seznam prázdný.
-  - Na detailu obsahuje nadřazené datové sady a nakonec aktuální datovou sadu.
-  - `url` je odkaz v rámci stránky (např. `#/datasets/…`), u aktuální stránky je `null`.
-- Názvy pocházejí z dat endpointu. Do stránky je vkládejte jako text (`textContent`), ne jako HTML.
+- Katalog při každé změně stránky vyšle na prvku `<opendata-catalog>` událost `page-header-change`. Událost probublává, lze ji tedy poslouchat i na `document`.
+- `event.detail` obsahuje:
+  - `title`: nadpis stránky (např. název datové sady),
+  - `perex`: úvodní text, nebo `null` (u datové sady se vynechá, pokud popis jen opakuje název),
+  - `breadcrumbs`: seznam `{ title, url }` s částí cesty **pod** „Katalogem datových sad“. Úvod webu ani samotný katalog v něm nejsou, ty si doplňuje web. Ve výpisu datových sad je seznam prázdný. `url` je odkaz v rámci stránky (např. `#/datasets/…`), u aktuální stránky `null`.
+- Než se datová sada načte, přijde záhlaví katalogu („Katalog datových sad“, bez perexu a drobečků).
+- Texty pocházejí z dat endpointu. Do stránky je vkládejte jako text (`textContent`), ne jako HTML.
 - První událost přijde, až katalog načte data. Posluchač stačí zaregistrovat před načtením skriptu katalogu nebo hned po něm.
+- Tip: podle `event.detail.title` můžete měnit i titulek stránky v prohlížeči (`document.title`), jako to dělá portál MF.
 
 </details>
 

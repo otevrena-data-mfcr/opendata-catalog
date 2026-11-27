@@ -74,15 +74,36 @@
       gap: 8px;
     }
 
-    /* The portal's page header with breadcrumbs (opendata-portal/_sass/components/page-header.scss) */
+    /* The portal's page header: breadcrumbs, title, perex (opendata-portal/_sass/components/page-header.scss) */
     .page-header {
       background: var(--color-bg-tint);
       border-bottom: 1px solid var(--color-border-soft);
     }
 
     .page-header .container {
-      padding-top: 24px;
-      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    .page-header__title {
+      max-width: 960px;
+      margin: 0;
+      font: var(--type-headline-large);
+      color: var(--color-heading);
+    }
+
+    .page-header__perex {
+      max-width: 760px;
+      margin: 0;
+      font: var(--type-body-large);
+      color: var(--color-text-muted);
+    }
+
+    .page-header__perex:empty {
+      display: none;
     }
 
     .page-header[hidden] {
@@ -134,23 +155,25 @@
     <div class="container">
       <p>Vývojová stránka katalogu – na portálu dodává hlavičku a patičku portál.</p>
       <div class="dev-bar__buttons">
-        <button type="button" role="switch" aria-checked="true" id="breadcrumbs-switch">Drobečky v portálu</button>
+        <button type="button" role="switch" aria-checked="true" id="page-header-switch">Záhlaví v portálu</button>
         <button type="button" role="switch" aria-checked="false" id="theme-switch">Tmavý režim</button>
       </div>
     </div>
   </div>
 
-  <!-- As on the portal: the page shows the breadcrumbs, the catalog only sends its part of the trail -->
+  <!-- As on the portal: the page shows the page header, the catalog only sends its content -->
   <section class="page-header" id="page-header">
     <div class="container">
       <nav aria-label="Drobečková navigace">
         <ol class="breadcrumbs__list" id="breadcrumbs"></ol>
       </nav>
+      <h1 class="page-header__title" id="page-title">Katalog datových sad</h1>
+      <p class="page-header__perex" id="page-perex"></p>
     </div>
   </section>
 
   <main class="container">
-    <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" ordering="arq_collation" themes-prefix="https://data.mf.gov.cz/topics/" breadcrumbs="false"></opendata-catalog>
+    <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" ordering="arq_collation" themes-prefix="https://data.mf.gov.cz/topics/" page-header="false"></opendata-catalog>
     <!-- National catalog (all publishers; slow): -->
     <!-- <opendata-catalog endpoint="https://data.gov.cz/sparql"></opendata-catalog> -->
   </main>
@@ -168,8 +191,9 @@
       apply();
     })();
 
-    // Breadcrumbs in the page, from the catalog's "breadcrumbs-change" event (what the portal does):
-    // Úvod > Katalog datových sad > the catalog's trail. Listening before catalog.js loads.
+    // Page header in the page, from the catalog's "page-header-change" event (what the portal does):
+    // breadcrumbs Úvod > Katalog datových sad > the catalog's trail, title and perex.
+    // Listening before catalog.js loads.
     (function () {
       var catalog = document.querySelector("opendata-catalog");
       var list = document.getElementById("breadcrumbs");
@@ -194,22 +218,24 @@
         return li;
       }
 
-      catalog.addEventListener("breadcrumbs-change", function (event) {
-        var items = event.detail.items;
+      catalog.addEventListener("page-header-change", function (event) {
+        var header = event.detail;
         list.replaceChildren(
           crumb("Úvod", "/"),
-          crumb("Katalog datových sad", "#/", items.length === 0)
+          crumb("Katalog datových sad", "#/", header.breadcrumbs.length === 0)
         );
-        items.forEach(function (item) {
+        header.breadcrumbs.forEach(function (item) {
           list.appendChild(crumb(item.title, item.url, item.url === null));
         });
+        document.getElementById("page-title").textContent = header.title;
+        document.getElementById("page-perex").textContent = header.perex || "";
       });
 
-      // Dev only: switch between the page's breadcrumbs and the catalog's own
-      var button = document.getElementById("breadcrumbs-switch");
+      // Dev only: switch between the page's header and the catalog's own
+      var button = document.getElementById("page-header-switch");
       button.addEventListener("click", function () {
-        var inPage = catalog.getAttribute("breadcrumbs") === "false";
-        catalog.setAttribute("breadcrumbs", inPage ? "true" : "false");
+        var inPage = catalog.getAttribute("page-header") === "false";
+        catalog.setAttribute("page-header", inPage ? "true" : "false");
         document.getElementById("page-header").hidden = inPage;
         button.setAttribute("aria-checked", String(!inPage));
       });
