@@ -4,6 +4,7 @@ import { Dataset } from 'app/schema';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NavFilterOption } from 'app/components/nav-filter/nav-filter.component';
 import { ConfigService } from 'app/services/config.service';
+import { BreadcrumbsService } from 'app/services/breadcrumbs.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
 
 @Component({
@@ -46,8 +47,11 @@ export class DatasetListComponent implements OnInit {
     public catalog: CatalogService,
     private route: ActivatedRoute,
     private router: Router,
-    private config: ConfigService
+    private config: ConfigService,
+    breadcrumbs: BreadcrumbsService,
   ) {
+    breadcrumbs.set([]);
+
     this.publishers = this.catalog.publishers.map(item => ({ ...item, value: item.iri }));
     this.themes = this.catalog.themes.map(item => ({ ...item, value: item.iri }));
     this.keywords = this.catalog.keywords.map(item => ({ ...item, value: item.label }));

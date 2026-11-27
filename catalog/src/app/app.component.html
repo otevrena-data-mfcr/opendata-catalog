@@ -26,6 +26,10 @@
   }
 }
 
+@if (state === 'ready' && showBreadcrumbs && breadcrumbsService.items().length) {
+  <app-breadcrumbs [items]="breadcrumbsService.items()"></app-breadcrumbs>
+}
+
 <router-outlet></router-outlet>
 
 @if (errorService.errors.length) {

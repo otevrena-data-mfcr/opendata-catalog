@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { BreadcrumbsService } from 'app/services/breadcrumbs.service';
 
 @Component({
     selector: 'app-not-found',
@@ -6,11 +7,10 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./not-found.component.scss'],
     standalone: false
 })
-export class NotFoundComponent implements OnInit {
+export class NotFoundComponent {
 
-  constructor() { }
-
-  ngOnInit(): void {
+  constructor(breadcrumbs: BreadcrumbsService) {
+    breadcrumbs.set([{ title: "Stránka nebyla nalezena" }]);
   }
 
 }

@@ -23,6 +23,7 @@ import { DatasetMetadataComponent } from './components/dataset-metadata/dataset-
 import { DistributionMetadataComponent } from './components/distribution-metadata/distribution-metadata.component';
 import { DistributionLicenseComponent } from './components/distribution-license/distribution-license.component';
 import { DatasetCardComponent } from './components/dataset-card/dataset-card.component';
+import { BreadcrumbsComponent } from './components/breadcrumbs/breadcrumbs.component';
 import { IconComponent } from './components/icon/icon.component';
 import { MessageComponent } from './components/message/message.component';
 import { SkeletonListComponent } from './components/skeleton-list/skeleton-list.component';
@@ -44,7 +45,8 @@ import { PrettyBytesPipe } from './pipes/pretty-bytes.pipe';
         DatasetMetadataComponent,
         DistributionMetadataComponent,
         DistributionLicenseComponent,
-        IconComponent,
+        BreadcrumbsComponent,
+    IconComponent,
         MessageComponent,
         SkeletonListComponent,
     ],

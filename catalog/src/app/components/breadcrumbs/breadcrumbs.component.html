@@ -1,0 +1,18 @@
+<nav class="breadcrumbs" aria-label="Drobečková navigace">
+  <ol class="breadcrumbs__list">
+    <li class="breadcrumbs__item">
+      <a routerLink="/" class="breadcrumbs__link">Katalog datových sad</a>
+      <app-icon class="icon" name="chevron-right"></app-icon>
+    </li>
+    @for (crumb of items; track $index; let last = $last) {
+      @if (last) {
+        <li class="breadcrumbs__item" aria-current="page">{{ crumb.title }}</li>
+      } @else {
+        <li class="breadcrumbs__item">
+          <a [routerLink]="crumb.link" class="breadcrumbs__link">{{ crumb.title }}</a>
+          <app-icon class="icon" name="chevron-right"></app-icon>
+        </li>
+      }
+    }
+  </ol>
+</nav>

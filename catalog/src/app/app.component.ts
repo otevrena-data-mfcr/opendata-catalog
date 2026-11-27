@@ -1,5 +1,6 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, effect, ElementRef, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
+import { BreadcrumbsService } from './services/breadcrumbs.service';
 import { CatalogService } from './services/catalog.service';
 import { Config, ConfigService } from './services/config.service';
 import { ErrorService } from './services/error.service';
@@ -8,6 +9,15 @@ import packageJSON from "../../../package.json";
 
 /** After this time the loading message says the catalog responds slower than usual (as on the portal) */
 export const SLOW_AFTER_MS = 5000;
+
+/**
+ * Detail of the "breadcrumbs-change" event: the trail below the catalog's root
+ * ("Katalog datových sad"); url is relative to the page (e.g. "#/datasets/…"), null for the
+ * current page. Empty on the dataset list.
+ */
+export interface BreadcrumbsChangeDetail {
+  items: { title: string; url: string | null }[];
+}
 
 @Component({
     selector: 'opendata-catalog',
@@ -52,6 +62,14 @@ export class AppComponent implements OnInit {
    */
   @Input("themes-prefix") themesPrefix?: string;
 
+  /**
+   * "false" hides the catalog's own breadcrumbs, for a website that shows the trail in its own
+   * breadcrumbs (from the "breadcrumbs-change" event)
+   */
+  @Input() breadcrumbs: string = "true";
+
+  get showBreadcrumbs() { return this.breadcrumbs !== "false"; }
+
   state: "loading" | "ready" | "error" = "loading";
 
   /** The loading takes longer than SLOW_AFTER_MS */
@@ -63,8 +81,28 @@ export class AppComponent implements OnInit {
     private router: Router,
     private configService: ConfigService,
     private catalogService: CatalogService,
-    public errorService: ErrorService
-  ) { }
+    public errorService: ErrorService,
+    public breadcrumbsService: BreadcrumbsService,
+    private element: ElementRef<HTMLElement>,
+  ) {
+    // Tell the page where the catalog is, on every change of the trail
+    effect(() => this.emitBreadcrumbs(this.breadcrumbsService.items()));
+  }
+
+  /**
+   * Dispatches "breadcrumbs-change" on <opendata-catalog>. It bubbles, so the page can listen on
+   * the element or on document. Listen before catalog.js loads, or right after it: the first
+   * event comes after the catalog loads its data.
+   */
+  private emitBreadcrumbs(items: { title: string; link?: any[] }[]) {
+    const detail: BreadcrumbsChangeDetail = {
+      items: items.map((item, i) => ({
+        title: item.title,
+        url: item.link && i < items.length - 1 ? "#" + this.router.serializeUrl(this.router.createUrlTree(item.link)) : null,
+      })),
+    };
+    this.element.nativeElement.dispatchEvent(new CustomEvent("breadcrumbs-change", { detail, bubbles: true }));
+  }
 
   ngOnInit(): void {
 

@@ -68,6 +68,57 @@
       padding-top: 32px;
       padding-bottom: 72px;
     }
+
+    .dev-bar__buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* The portal's page header with breadcrumbs (opendata-portal/_sass/components/page-header.scss) */
+    .page-header {
+      background: var(--color-bg-tint);
+      border-bottom: 1px solid var(--color-border-soft);
+    }
+
+    .page-header .container {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+
+    .page-header[hidden] {
+      display: none;
+    }
+
+    .breadcrumbs__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      font: var(--type-body-small);
+      list-style: none;
+    }
+
+    .breadcrumbs__item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumbs__item[aria-current="page"] {
+      color: var(--color-text-muted);
+    }
+
+    .breadcrumbs__item:not(:last-child)::after {
+      content: "›";
+      color: var(--color-text-subtle);
+    }
+
+    .breadcrumbs__link {
+      color: var(--color-link);
+      text-decoration: underline;
+    }
   </style>
 </head>
 
@@ -76,12 +127,24 @@
   <div class="dev-bar">
     <div class="container">
       <p>Vývojová stránka katalogu – na portálu dodává hlavičku a patičku portál.</p>
-      <button type="button" role="switch" aria-checked="false" id="theme-switch">Tmavý režim</button>
+      <div class="dev-bar__buttons">
+        <button type="button" role="switch" aria-checked="true" id="breadcrumbs-switch">Drobečky v portálu</button>
+        <button type="button" role="switch" aria-checked="false" id="theme-switch">Tmavý režim</button>
+      </div>
     </div>
   </div>
 
+  <!-- As on the portal: the page shows the breadcrumbs, the catalog only sends its part of the trail -->
+  <section class="page-header" id="page-header">
+    <div class="container">
+      <nav aria-label="Drobečková navigace">
+        <ol class="breadcrumbs__list" id="breadcrumbs"></ol>
+      </nav>
+    </div>
+  </section>
+
   <main class="container">
-    <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" ordering="arq_collation" themes-prefix="https://data.mf.gov.cz/topics/"></opendata-catalog>
+    <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" ordering="arq_collation" themes-prefix="https://data.mf.gov.cz/topics/" breadcrumbs="false"></opendata-catalog>
     <!-- National catalog (all publishers; slow): -->
     <!-- <opendata-catalog endpoint="https://data.gov.cz/sparql"></opendata-catalog> -->
   </main>
@@ -97,6 +160,49 @@
       }
       button.addEventListener("click", function () { dark = !dark; apply(); });
       apply();
+    })();
+
+    // Breadcrumbs in the page, from the catalog's "breadcrumbs-change" event (what the portal does):
+    // Úvod > Katalog datových sad > the catalog's trail. Listening before catalog.js loads.
+    (function () {
+      var catalog = document.querySelector("opendata-catalog");
+      var list = document.getElementById("breadcrumbs");
+
+      function crumb(title, url, current) {
+        var li = document.createElement("li");
+        li.className = "breadcrumbs__item";
+        if (current) {
+          li.setAttribute("aria-current", "page");
+          li.textContent = title;
+        } else {
+          var a = document.createElement("a");
+          a.className = "breadcrumbs__link";
+          a.href = url;
+          a.textContent = title;
+          li.appendChild(a);
+        }
+        return li;
+      }
+
+      catalog.addEventListener("breadcrumbs-change", function (event) {
+        var items = event.detail.items;
+        list.replaceChildren(
+          crumb("Úvod", "/"),
+          crumb("Katalog datových sad", "#/", items.length === 0)
+        );
+        items.forEach(function (item) {
+          list.appendChild(crumb(item.title, item.url, item.url === null));
+        });
+      });
+
+      // Dev only: switch between the page's breadcrumbs and the catalog's own
+      var button = document.getElementById("breadcrumbs-switch");
+      button.addEventListener("click", function () {
+        var inPage = catalog.getAttribute("breadcrumbs") === "false";
+        catalog.setAttribute("breadcrumbs", inPage ? "true" : "false");
+        document.getElementById("page-header").hidden = inPage;
+        button.setAttribute("aria-checked", String(!inPage));
+      });
     })();
   </script>
 

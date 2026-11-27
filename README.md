@@ -9,7 +9,62 @@ Pro instalaci stačí do HTML stránky vložit HTML tag a skript.
 #### Kód pro vložení do webu
  
 Kód pro vložení do webu si vygenerujte na https://otevrena-data-mfcr.github.io/opendata-catalog/.
- 
+
+#### Konfigurace
+
+Katalog se nastavuje atributy prvku `<opendata-catalog>`:
+
+| Atribut | Výchozí hodnota | Popis |
+| --- | --- | --- |
+| `endpoint` | (povinný) | Adresa SPARQL endpointu, ze kterého katalog čte data. |
+| `publishers` | všichni | IRI poskytovatelů oddělená čárkou; katalog zobrazí jen jejich datové sady. |
+| `ordering` | `generic` | Řazení podle názvu: `generic`, nebo `arq_collation` (české řazení, jen pro Apache Jena Fuseki). |
+| `cors-gateway` | žádná | Brána pro soubory bez CORS (datum změny, velikost, náhled), např. `https://example.com/gateway/`. |
+| `hide-child` | `false` | `true` skryje ve výpisu podřízené datové sady. |
+| `themes-prefix` | všechna témata | Zobrazí jen témata, jejichž IRI začíná touto adresou. |
+| `breadcrumbs` | `true` | `false` skryje drobečkovou navigaci katalogu, např. když ji zobrazuje web (viz níže). Od verze 2.0. |
+
+#### Drobečková navigace ve vlastním webu
+
+Od verze 2.0 má katalog vlastní drobečkovou navigaci („Katalog datových sad › nadřazené datové sady › datová sada“). Pokud ji chcete mít v drobečkové navigaci svého webu (např. „Úvod › Katalog datových sad › …“), nastavte `breadcrumbs="false"` a poslouchejte událost `breadcrumbs-change`. Katalog ji pošle při každé změně stránky.
+
+V `event.detail.items` je část cesty pod úvodem katalogu: seznam `{ title, url }`, kde `url` je odkaz v rámci stránky (např. `#/datasets/…`) a u aktuální stránky `null`. Ve výpisu datových sad je seznam prázdný. Událost probublává, lze ji tedy poslouchat i na `document`. Posluchač zaregistrujte před načtením skriptu katalogu nebo hned po něm.
+
+```html
+<nav aria-label="Drobečková navigace">
+  <ol id="breadcrumbs"></ol>
+</nav>
+
+<opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" breadcrumbs="false"></opendata-catalog>
+
+<script>
+  document.querySelector("opendata-catalog").addEventListener("breadcrumbs-change", function (event) {
+    var items = event.detail.items;
+    var html = '<li><a href="/">Úvod</a></li>';
+    html += items.length
+      ? '<li><a href="#/">Katalog datových sad</a></li>'
+      : '<li aria-current="page">Katalog datových sad</li>';
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      if (item.url) {
+        var a = document.createElement("a");
+        a.href = item.url;
+        a.textContent = item.title;
+        li.appendChild(a);
+      } else {
+        li.setAttribute("aria-current", "page");
+        li.textContent = item.title;
+      }
+      html += li.outerHTML; // textContent ošetří názvy z dat (žádné HTML z endpointu)
+    });
+    document.getElementById("breadcrumbs").innerHTML = html;
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@latest/package/catalog.js"></script>
+```
+
+Celý příklad včetně stylů je na vývojové stránce [`catalog/src/index.html`](catalog/src/index.html).
+
 #### Stylování
 
 Katalog používá vzhled [Portálu otevřených dat MF](https://data.mf.gov.cz) podle [designového systému gov.cz](https://designsystem.gov.cz). Bez jakéhokoli nastavení má barvy MF a písmo převezme ze stránky, do které je vložený.
