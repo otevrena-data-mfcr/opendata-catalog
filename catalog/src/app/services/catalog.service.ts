@@ -5,6 +5,7 @@ import { DocumentFields, SparqlService } from "app/services/sparql.service";
 import { Dataset, Distribution } from 'app/schema';
 
 import { buildQuery, QueryDefinition } from "app/lib/sparql-builder";
+import { searchCondition, searchStems } from "app/lib/search";
 import { HttpErrorResponse } from '@angular/common/http';
 
 export interface DatasetQueryOptions {
@@ -17,6 +18,8 @@ export interface DatasetQueryOptions {
     keyword?: string,
     format?: string,
     hideChild?: boolean,
+    /** Full-text query: every word in the title or description (app/lib/search.ts) */
+    search?: string,
   };
 }
 
@@ -70,6 +73,9 @@ export class CatalogService {
       filter: [`LANG(?title) = '${this.lang}'`],
     };
 
+    const stems = options?.filter?.search ? searchStems(options.filter.search) : [];
+    if (stems.length) query.filter!.push(searchCondition(stems, ["?title", "?description"]));
+
     if (options?.filter?.hideChild) query.filter!.push({ ne: true, condition: "{ ?iri dct:isPartOf ?isPart }" });
 
     if (options?.filter?.theme) query.where!.push({ s: "?iri", p: "dcat:theme", o: `<${options.filter.theme}>` });
@@ -107,6 +113,11 @@ export class CatalogService {
     if (options?.order && ["title"].indexOf(options.order) !== -1) {
       if (this.configService.config.ordering === "arq_collation") datasetsQuery.order = `<http://jena.apache.org/ARQ/function#collation>('${this.lang}', ?title)`;
       else datasetsQuery.order = `ASC(?${options.order})`;
+    }
+
+    // Searching: datasets with all the words in the title first (as in the portal's search)
+    if (stems.length) {
+      datasetsQuery.order = `DESC(${searchCondition(stems, ["?title"])})` + (datasetsQuery.order ? " " + datasetsQuery.order : "");
     }
 
     const datasets = await this.sparql.query<Pick<Dataset, "iri" | "title" | "description">>(buildQuery(datasetsQuery));

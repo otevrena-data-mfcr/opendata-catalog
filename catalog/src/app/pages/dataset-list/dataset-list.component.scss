@@ -1,3 +1,5 @@
+@use "../../styles/tokens" as *;
+
 menu {
   margin: 0;
 }
@@ -10,4 +12,106 @@ menu {
   flex-direction: column;
   gap: 16px;
   margin: 16px 0;
+}
+
+// Search form, as on the portal's search page (opendata-portal/_sass/components/site-search.scss)
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 920px;
+  margin: 0 0 32px;
+}
+
+.search-form__label {
+  @include type(title-small);
+  color: token("color-heading");
+}
+
+.search-form__row {
+  display: flex;
+  height: 56px;
+}
+
+.search-form__field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+
+  > .icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    color: token("color-text-subtle");
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  margin: 0;
+  padding: 0 16px 0 48px;
+  @include type(body-large);
+  color: token("color-text");
+  background: token("color-bg");
+  border: 1px solid token("color-border-strong");
+  border-right: 0;
+  border-radius: token("radius-button") 0 0 token("radius-button");
+
+  &::placeholder {
+    color: token("color-text-subtle");
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: token("color-border-input-hover");
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: token("color-link");
+    outline: none;
+    box-shadow: inset 0 0 0 1px token("color-link");
+  }
+
+  // Native clear button, recolored with the gov-icons x-lg icon (as on the portal)
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: auto 2px auto 10px;
+    align-self: center;
+    cursor: pointer;
+    background-color: token("color-link");
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22currentColor%22%3E%3Cpath d=%22M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z%22/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22currentColor%22%3E%3Cpath d=%22M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z%22/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  }
+}
+
+.search-form__button {
+  flex: none;
+  height: 56px;
+  margin: 0;
+  padding: 0 28px;
+  @include type(title-medium);
+  color: token("color-on-primary");
+  background: token("color-primary");
+  border: 0;
+  border-radius: 0 token("radius-button") token("radius-button") 0;
+  cursor: pointer;
+
+  &:hover {
+    background: token("color-primary-hover");
+  }
+
+  @media (max-width: 760px) {
+    padding: 0 18px;
+  }
 }

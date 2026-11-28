@@ -1,3 +1,15 @@
+<form role="search" class="search-form" (submit)="$event.preventDefault(); search(searchInput.value)">
+  <label for="catalog-search" class="search-form__label">Hledat v katalogu datových sad</label>
+  <div class="search-form__row">
+    <span class="search-form__field">
+      <app-icon class="icon" name="search"></app-icon>
+      <input #searchInput id="catalog-search" type="search" class="search-form__input" [value]="filter.search ?? ''"
+        placeholder="Název nebo popis datové sady" autocomplete="off" (search)="searchCleared(searchInput.value)">
+    </span>
+    <button type="submit" class="search-form__button">Hledat</button>
+  </div>
+</form>
+
 <div class="row">
   <menu class="col-md-4">
 
@@ -28,9 +40,9 @@
   <main class="col-md-8">
 
     <div class="info">
-      @if (!loading && !error) {
-        <p>
-          Nalezeno {{count}} datových sad.
+      @if (!loading && !error && count > 0) {
+        <p role="status">
+          Nalezeno {{count}} {{ datasetsLabel(count) }}@if (filter.search) { pro „{{ filter.search }}“}.
           @if (filter.hideChild) {
             Podřízené datové sady jsou skryté. <a [routerLink]="getFilterLink({hideChild:false})" replaceUrl>Zobrazit</a>
           }
@@ -40,6 +52,18 @@
         </p>
       }
     </div>
+
+    @if (!loading && !error && count == 0) {
+      <div class="status">
+        <app-message type="info" role="status">
+          <p><strong>Žádná datová sada neodpovídá zadání.</strong></p>
+          <p>Zkuste obecnější hledaný text, zkontrolujte překlepy nebo odeberte některý z filtrů.</p>
+          @if (hasFilters) {
+            <a class="button button--outline" [routerLink]="resetLink">Zrušit hledání a filtry</a>
+          }
+        </app-message>
+      </div>
+    }
 
     <div class="datasets">
       @for (dataset of datasets; track dataset) {

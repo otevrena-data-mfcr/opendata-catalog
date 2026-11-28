@@ -74,6 +74,7 @@ export class DatasetListComponent implements OnInit {
       this.filter.keyword = <string>params["keyword"];
       this.filter.format = <string>params["format"];
       this.filter.publisher = <string>params["publisher"];
+      this.filter.search = <string>params["search"] || undefined;
 
       if (params["hideChild"] !== undefined) this.filter.hideChild = (<string>params["hideChild"] === "true" || params["hideChild"] === true);
 
@@ -136,6 +137,35 @@ export class DatasetListComponent implements OnInit {
 
   updateFilter() {
     this.router.navigate(this.getFilterLink(), { replaceUrl: true });
+  }
+
+  /** Search form: a new history entry, so the back button returns to the previous results */
+  search(query: string) {
+    const search = query.trim() || undefined;
+    if (search === this.filter.search) return;
+    this.router.navigate(this.getFilterLink({ search }));
+  }
+
+  /** Native clear button (×) of the search field: an empty field cancels the search */
+  searchCleared(query: string) {
+    if (!query.trim() && this.filter.search) this.search("");
+  }
+
+  /** Link that cancels the search and all filters (empty result) */
+  get resetLink(): any[] {
+    return ["./", JSON.parse(JSON.stringify({ hideChild: this.filter.hideChild }))];
+  }
+
+  get hasFilters() {
+    return !!(this.filter.search || this.filter.theme || this.filter.keyword || this.filter.format || this.filter.publisher);
+  }
+
+  /** "1 datová sada", "2 datové sady", "5 datových sad" */
+  datasetsLabel(count: number) {
+    const n = Number(count);
+    if (n === 1) return "datová sada";
+    if (n >= 2 && n <= 4) return "datové sady";
+    return "datových sad";
   }
 
 }
