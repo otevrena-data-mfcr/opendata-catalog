@@ -1,6 +1,142 @@
+// Dataset page after the design (proposal/design/navrh/Detail.dc.html): files on the left,
+// "Metadata datové sady" in a 400 px column on the right; one column below 760 px
+@use "../../styles/tokens" as *;
+
 .status {
   display: flex;
   flex-direction: column;
   gap: 16px;
   margin: 16px 0;
+}
+
+// --- Summary: the rest of the design's page header ---------------------------------------
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 40px;
+}
+
+.summary__part-of {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 4px 14px;
+  @include type(label-medium);
+  font-size: 15px;
+  color: token("color-heading-alt");
+  text-decoration: none;
+  background: token("color-bg-accent-soft");
+  border-radius: token("radius-pill");
+
+  &:hover {
+    color: token("color-heading-alt");
+    text-decoration: none;
+    background: token("color-outline-hover");
+  }
+}
+
+.summary__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  @include type(body-medium);
+  color: token("color-text-muted");
+
+  .button .icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.summary__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary__icon {
+  width: 16px;
+  height: 16px;
+}
+
+// --- Files and metadata ------------------------------------------------------------------
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.detail__main {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.detail__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail__title {
+  margin: 0;
+  @include type(headline-medium);
+  font-size: 28px;
+}
+
+.detail__children {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail__aside {
+  flex: 0 0 400px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px;
+  background: token("color-bg-tint");
+  border-radius: token("radius-card");
+}
+
+.detail__aside-title {
+  margin: 0 0 4px;
+  @include type(headline-small);
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .detail {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .detail__aside {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .summary__meta {
+    @include type(body-small);
+    font-size: 15px;
+
+    .button {
+      width: 100%;
+    }
+  }
+
+  .detail__title {
+    font-size: 24px;
+  }
 }

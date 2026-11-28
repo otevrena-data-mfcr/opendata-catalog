@@ -3,16 +3,15 @@
 :host {
   display: block;
   width: 100%;
+}
+
+pre {
   max-height: 20vh;
-  overflow: auto;
+  margin: 0;
   padding: 1em;
+  overflow: auto;
   color: token("color-text");
   background-color: token("color-bg-subtle");
   border: 1px solid token("color-border");
   border-radius: token("radius-tag");
-
-  pre {
-    margin: 0;
-    overflow: visible;
-  }
 }

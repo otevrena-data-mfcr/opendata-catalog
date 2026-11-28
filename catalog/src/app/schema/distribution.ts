@@ -3,6 +3,9 @@ export interface Distribution {
   iri: string;
   title?: string;
   format?: string;
+  formatIri?: string;
+  /** Code of the EU file-type IRI (CSV, XLSX, JSON_LD…), for the format tag */
+  formatCode?: string;
   mediaType?: string;
   downloadUrl?: string;
   accessUrl?: string;

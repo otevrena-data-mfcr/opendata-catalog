@@ -190,7 +190,7 @@ export class CatalogService {
   }
 
   /** Formats (a series: of its parts), parent title and number of parts of the given datasets */
-  private async getDatasetCards(iris: string[]): Promise<Map<string, Pick<DatasetListItem, "formats" | "parentTitle" | "parts">>> {
+  async getDatasetCards(iris: string[]): Promise<Map<string, Pick<DatasetListItem, "formats" | "parentTitle" | "parts">>> {
     if (!iris.length) return new Map();
 
     const query = `${this.createPrefixes(["dct", "dcat"])}
@@ -277,7 +277,8 @@ export class CatalogService {
   async getDataset(iri: string) {
 
     const datasetQuery = `${this.createPrefixes(["dct", "foaf", "rpp", "skos", "dcat"])}
-      SELECT ?title ?description ?publisher ?publisherIri ?documentation ?accrualPeriodicity ?temporalFrom ?temporalTo ?temporalResolution ?contactPoint
+      SELECT ?title ?description ?publisher ?publisherIri ?documentation ?accrualPeriodicity ?temporalFrom ?temporalTo ?temporalResolution ?contactPoint ?conformsTo
+        (GROUP_CONCAT(DISTINCT STR(?euroVoc); separator=" ") AS ?koncept_eurovoc)
       WHERE {
         <${iri}> dct:title ?title .
         FILTER(LANG(?title) = '${this.lang}') .
@@ -297,8 +298,10 @@ export class CatalogService {
         OPTIONAL { <${iri}> dct:temporal [ dcat:startDate ?temporalFrom ; dcat:endDate ?temporalTo ] . }
         OPTIONAL { <${iri}> dcat:temporalResolution ?temporalResolution . }
         OPTIONAL { <${iri}> dcat:contactPoint ?contactPoint . }
-        
-      }`;
+        OPTIONAL { <${iri}> dct:conformsTo ?conformsTo . }
+        OPTIONAL { <${iri}> dcat:theme ?euroVoc FILTER(STRSTARTS(STR(?euroVoc), "http://eurovoc.europa.eu/")) }
+      }
+      GROUP BY ?title ?description ?publisher ?publisherIri ?documentation ?accrualPeriodicity ?temporalFrom ?temporalTo ?temporalResolution ?contactPoint ?conformsTo`;
 
     const dataset = await this.sparql.query<{
       "title": string,
@@ -358,7 +361,7 @@ export class CatalogService {
   async getDistribution(iri: string) {
 
     const query = `${this.createPrefixes(["dct", "dcat", "skos"])}
-      SELECT ?name ?format ?formatIri ?mediaType ?downloadUrl ?accessUrl ?compressFormat ?packageFormat ?accessService ?conformsTo
+      SELECT ?name ?format ?formatIri (STRAFTER(STR(?formatIri), "file-type/") AS ?formatCode) ?mediaType ?downloadUrl ?accessUrl ?compressFormat ?packageFormat ?accessService ?conformsTo
       WHERE {       
         OPTIONAL {
           <${iri}> dct:title ?title .
@@ -383,6 +386,7 @@ export class CatalogService {
       "title"?: string,
       "format"?: string,
       "formatIri"?: string,
+      "formatCode"?: string,
       "mediaType"?: string,
       "downloadUrl"?: string,
       "accessUrl"?: string,
@@ -397,6 +401,7 @@ export class CatalogService {
       title: metadata.title,
       format: metadata.format,
       formatIri: metadata.formatIri,
+      formatCode: metadata.formatCode || undefined,
       mediaType: metadata.mediaType?.replace(Prefix.iana, ""),
       downloadUrl: metadata.downloadUrl,
       accessUrl: metadata.accessUrl,

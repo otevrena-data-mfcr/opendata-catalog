@@ -6,22 +6,10 @@ import { Subscription } from 'rxjs';
 import { Dataset, Distribution } from 'app/schema';
 
 import { PageHeaderService } from 'app/services/page-header.service';
-import { CatalogService } from 'app/services/catalog.service';
+import { CatalogService, DatasetListItem } from 'app/services/catalog.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
 
 
-interface DistributionInfo {
-  iri: string;
-  url?: string;
-  metadata?: Distribution;
-  headers?: {
-    lastModified: string | null;
-    contentType: string | null;
-    contentLength: number | null;
-    acceptRanges: string | null;
-  };
-  preview?: string;
-}
 
 @Component({
     selector: 'app-dataset-view',
@@ -32,7 +20,8 @@ interface DistributionInfo {
 export class DatasetViewComponent implements OnInit, OnDestroy {
 
   dataset?: Dataset;
-  childDatasets: Pick<Dataset, "iri" | "title" | "description">[] = [];
+  /** Parts of this dataset (a series), as cards of the list */
+  childDatasets: DatasetListItem[] = [];
   parentDatasets: Pick<Dataset, "iri" | "title">[] = [];
 
   loading = false;
@@ -93,8 +82,10 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
       if (request !== this.request) return; // another dataset was opened meanwhile
 
       // LOAD CHILD DATASETS
-      const childDatasets = await this.catalog.findChildDatasets(iri);
-      childDatasets.sort((a, b) => a.title.localeCompare(b.title));
+      const children = await this.catalog.findChildDatasets(iri);
+      children.sort((a, b) => a.title.localeCompare(b.title, "cs"));
+      const cards = await this.catalog.getDatasetCards(children.map(child => child.iri));
+      const childDatasets: DatasetListItem[] = children.map(child => ({ formats: [], parts: 0, ...child, ...cards.get(child.iri), parentTitle: undefined }));
 
       // LOAD PARENT DATASETS
       const parentDatasets = await this.loadParentDatasets(dataset);
@@ -124,6 +115,18 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
       clearTimeout(slowTimer);
       if (request === this.request) this.loading = false;
     }
+  }
+
+  /** The series this dataset belongs to (the closest parent), for "Součást: …" */
+  get parent() {
+    return this.parentDatasets[this.parentDatasets.length - 1];
+  }
+
+  /** "3 datové soubory" */
+  filesLabel(count: number) {
+    if (count === 1) return "1 datový soubor";
+    if (count >= 2 && count <= 4) return `${count} datové soubory`;
+    return `${count} datových souborů`;
   }
 
   retry() {

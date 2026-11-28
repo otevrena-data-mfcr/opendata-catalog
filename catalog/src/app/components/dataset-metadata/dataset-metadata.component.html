@@ -1,87 +1,30 @@
-<table class="small">
-  <tbody>
-    <tr>
-      <th>IRI:</th>
-      <td>{{ dataset?.iri }}</td>
-    </tr>
-    <tr>
-      <th>Název:</th>
-      <td>{{ dataset?.title }}</td>
-    </tr>
-    <tr>
-      <th>Poskytovatel:</th>
-      <td>
-        <a [routerLink]="['/datasets', { publisher: dataset?.publisherIri }]">{{ dataset?.publisher }}</a>
-      </td>
-    </tr>
-    <tr>
-      <th>Dokumentace:</th>
-      <td>
-        @if (dataset?.documentation) {
-          <a [href]="dataset?.documentation" target="_blank">{{
-            dataset?.documentation
-          }}</a>
+<dl class="kv">
+  @for (row of rows; track row.label) {
+    <div class="kv__row">
+      <dt>{{ row.label }}</dt>
+      <dd [class.kv__empty]="isEmpty(row)">
+        @if (isEmpty(row)) {
+          neuvedeno
+        } @else if (row.copy) {
+          <span class="kv__iri">
+            <span>{{ row.text }}</span>
+            <button type="button" class="kv__copy" (click)="copyIri()" [attr.aria-label]="copied ? 'IRI zkopírováno' : 'Kopírovat IRI'"
+              [title]="copied ? 'IRI zkopírováno' : 'Kopírovat IRI'">
+              <app-icon class="kv__copy-icon" [name]="copied ? 'check-circle-fill' : 'copy'"></app-icon>
+            </button>
+          </span>
+        } @else if (row.links?.length) {
+          <span [class.kv__tags]="row.tags" [class.kv__list]="!row.tags">
+            @for (item of row.links; track item.text) {
+              <a [routerLink]="item.link" [class.kv__tag]="row.tags">{{ item.text }}</a>
+            }
+          </span>
+        } @else if (row.href) {
+          <a [href]="row.href" target="_blank" rel="noopener">{{ row.text }}</a>
+        } @else {
+          {{ row.text }}
         }
-      </td>
-    </tr>
-    <tr>
-      <th>Kontaktní bod:</th>
-      <td [innerHTML]="parseContact(dataset?.contactPoint)"></td>
-    </tr>
-    <tr>
-      <th>Klíčová slova:</th>
-      <td>
-        @for (keyword of dataset?.keywords; track keyword) {
-          <a
-            [routerLink]="['/datasets', { keyword: keyword }]"
-            class="keyword mr-1"
-            >{{ keyword }}</a
-            >
-          }
-        </td>
-      </tr>
-      <tr>
-        <th>Témata:</th>
-        <td class="list">
-          @for (theme of dataset?.themes; track theme) {
-            <a [routerLink]="['/datasets', { theme: theme.iri }]">{{
-              theme.title
-            }}</a>
-          }
-        </td>
-      </tr>
-      <tr>
-        <th>Frekvence aktualizace:</th>
-        <td>{{ dataset?.accrualPeriodicity }}</td>
-      </tr>
-      <tr>
-        <th>Časové pokrytí:</th>
-        <td>
-          {{ dataset?.temporalFrom | date : "d. M. y"
-          }}@if (dataset?.temporalFrom && dataset?.temporalTo) {
-          -
-          }{{ dataset?.temporalTo | date : "d. M. y" }}
-        </td>
-      </tr>
-      <tr>
-        <th>Časové rozlišení:</th>
-        <td>{{ parseDuration(dataset?.temporalResolution) }}</td>
-      </tr>
-      <tr>
-        <th>Související území:</th>
-        <td>
-          @for (url of dataset?.spatial; track url) {
-            <a [href]="dataset?.spatial" target="_blank">{{ url }}</a>
-          }
-        </td>
-      </tr>
-      <tr>
-        <th>Specifikace</th>
-        <td>{{ dataset?.conformsTo }}</td>
-      </tr>
-      <tr>
-        <th>Klasifikace dle EuroVoc</th>
-        <td>{{ dataset?.koncept_eurovoc }}</td>
-      </tr>
-    </tbody>
-  </table>
+      </dd>
+    </div>
+  }
+</dl>

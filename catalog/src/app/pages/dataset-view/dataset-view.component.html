@@ -19,30 +19,65 @@
 }
 
 @if (dataset) {
-  <!-- Title and description are in the page header (PageHeaderService) -->
-  @if (dataset?.documentation) {
-    <div class="documentation mb-5">
-      <a class="button button--primary" [href]="dataset?.documentation">Otevřít dokumentaci</a>
-    </div>
-  }
-  @if (childDatasets.length) {
-    <div class="childDatasets mb-5">
-      <h3>Podřízené datové sady</h3>
-      @for (childDataset of childDatasets; track childDataset) {
-        <app-dataset-card [dataset]="childDataset" class="mb-3"></app-dataset-card>
+  <!-- Title and description are in the page header (PageHeaderService); the rest of the
+       design's header follows: "Součást", documentation, update frequency, number of files -->
+  <div class="summary">
+    @if (parent) {
+      <a class="summary__part-of" [routerLink]="['/datasets', parent.iri]">
+        <app-icon class="summary__icon" name="folder2-open"></app-icon>
+        Součást: {{ parent.title }}
+      </a>
+    }
+    <div class="summary__meta">
+      @if (dataset.documentation) {
+        <a class="button button--outline" [href]="dataset.documentation" target="_blank" rel="noopener">
+          Otevřít dokumentaci
+          <app-icon class="icon" name="box-arrow-up-right"></app-icon>
+        </a>
+      }
+      @if (dataset.accrualPeriodicity) {
+        <span class="summary__item">
+          <app-icon class="summary__icon" name="clock"></app-icon>
+          Frekvence aktualizace: {{ dataset.accrualPeriodicity }}
+        </span>
+      }
+      @if (dataset.distributions?.length) {
+        <span class="summary__item">
+          <app-icon class="summary__icon" name="file-earmark-text"></app-icon>
+          {{ filesLabel(dataset.distributions!.length) }}
+        </span>
       }
     </div>
-  }
-  @if (dataset?.distributions?.length) {
-    <div class="distributions mb-5">
-      <h3>Datové soubory</h3>
-      @for (distribution of dataset!.distributions; track distribution) {
-        <app-distribution-card [iri]="distribution" class="mb-3"></app-distribution-card>
+  </div>
+
+  <div class="detail">
+    <div class="detail__main">
+
+      @if (dataset.distributions?.length) {
+        <section class="detail__section" aria-labelledby="detail-files">
+          <h2 id="detail-files" class="detail__title">Datové soubory</h2>
+          @for (distribution of dataset.distributions; track distribution) {
+            <app-distribution-file [iri]="distribution"></app-distribution-file>
+          }
+        </section>
       }
+
+      @if (childDatasets.length) {
+        <section class="detail__section" aria-labelledby="detail-children">
+          <h2 id="detail-children" class="detail__title">Podřízené datové sady</h2>
+          <ul class="detail__children">
+            @for (child of childDatasets; track child.iri) {
+              <li><app-dataset-result [dataset]="child"></app-dataset-result></li>
+            }
+          </ul>
+        </section>
+      }
+
     </div>
-  }
-  <div class="metadata mb-5">
-    <h3>Metadata</h3>
-    <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
+
+    <aside class="detail__aside" aria-labelledby="detail-metadata">
+      <h2 id="detail-metadata" class="detail__aside-title">Metadata datové sady</h2>
+      <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
+    </aside>
   </div>
 }

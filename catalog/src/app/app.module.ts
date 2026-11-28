@@ -18,20 +18,15 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
 /* COMPONENTS */
 import { DatasetResultComponent } from './components/dataset-result/dataset-result.component';
 import { FilterPanelComponent } from './components/filter-panel/filter-panel.component';
-import { DistributionCardComponent } from './components/distribution-card/distribution-card.component';
+import { DistributionFileComponent } from './components/distribution-file/distribution-file.component';
 import { DataPreviewCodeComponent } from './components/data-preview-code/data-preview-code.component';
 import { DatasetMetadataComponent } from './components/dataset-metadata/dataset-metadata.component';
-import { DistributionMetadataComponent } from './components/distribution-metadata/distribution-metadata.component';
-import { DistributionLicenseComponent } from './components/distribution-license/distribution-license.component';
-import { DatasetCardComponent } from './components/dataset-card/dataset-card.component';
 import { PageHeaderComponent } from './components/page-header/page-header.component';
 import { IconComponent } from './components/icon/icon.component';
 import { LoadErrorComponent } from './components/load-error/load-error.component';
 import { MessageComponent } from './components/message/message.component';
 import { SkeletonListComponent } from './components/skeleton-list/skeleton-list.component';
 
-/* PIPES */
-import { PrettyBytesPipe } from './pipes/pretty-bytes.pipe';
 
 @NgModule({
     declarations: [
@@ -39,15 +34,11 @@ import { PrettyBytesPipe } from './pipes/pretty-bytes.pipe';
         DatasetListComponent,
         DatasetViewComponent,
         NotFoundComponent,
-        DistributionCardComponent,
-        PrettyBytesPipe,
+        DistributionFileComponent,
         DatasetResultComponent,
         FilterPanelComponent,
-        DatasetCardComponent,
         DataPreviewCodeComponent,
         DatasetMetadataComponent,
-        DistributionMetadataComponent,
-        DistributionLicenseComponent,
         PageHeaderComponent,
         IconComponent,
         LoadErrorComponent,

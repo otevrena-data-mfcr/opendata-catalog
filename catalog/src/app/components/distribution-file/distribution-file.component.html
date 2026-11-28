@@ -1,0 +1,105 @@
+<article class="file">
+  <div class="file__top">
+    <h3 class="visually-hidden">{{ heading }}</h3>
+    <span class="file__format format-tag--{{ tag.group }}" aria-hidden="true">{{ tag.label }}</span>
+
+    @if (!loaded) {
+      <div class="file__mid">
+        <span class="skeleton skeleton--title" aria-hidden="true"></span>
+        <span class="skeleton" aria-hidden="true"></span>
+      </div>
+    } @else if (service) {
+      <div class="file__mid">
+        <span class="file__name">{{ heading }}</span>
+        <span class="file__changed">Datová služba (API)</span>
+      </div>
+      @if (service.endpointDescription || url) {
+        <a class="button button--primary file__button" [href]="service.endpointDescription || url" target="_blank" rel="noopener">
+          {{ service.endpointDescription ? "Popis služby" : "Otevřít službu" }}
+          <app-icon class="icon" name="box-arrow-up-right"></app-icon>
+          <span class="visually-hidden"> {{ heading }}</span>
+        </a>
+      }
+    } @else {
+      <div class="file__mid">
+        <span class="file__size" [class.file__empty]="!size">{{ size || "velikost neuvedena" }}</span>
+        <span class="file__changed">
+          @if (lastModified) {
+            Poslední změna {{ lastModified | date: "d. M. y H:mm" }}
+          } @else {
+            Datum poslední změny neuvedeno
+          }
+        </span>
+      </div>
+      @if (url) {
+        <a class="button button--primary file__button" [href]="url">
+          <app-icon class="icon" name="download"></app-icon>
+          Stáhnout<span class="visually-hidden"> {{ heading }}</span>
+        </a>
+      }
+    }
+  </div>
+
+  @if (loaded) {
+    <div class="file__license">
+      @if (terms) {
+        <ul class="terms" aria-label="Podmínky užití">
+          @for (term of terms; track term.text) {
+            <li class="terms__item">
+              <app-icon class="terms__icon" [class.terms__icon--ok]="term.ok" [class.terms__icon--warning]="!term.ok"
+                [name]="term.ok ? 'check-circle-fill' : 'exclamation-triangle-fill'"></app-icon>
+              <span>
+                {{ term.text }}
+                @if (term.ok) {
+                  <a class="terms__info" [href]="term.href" target="_blank" rel="noopener" [attr.aria-label]="'Co to znamená: ' + term.text">
+                    <app-icon class="terms__info-icon" name="info-circle"></app-icon>
+                  </a>
+                } @else {
+                  <a [href]="term.href" target="_blank" rel="noopener">{{ term.linkText }}</a>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="terms__none">
+          <app-icon class="terms__icon" name="exclamation-circle"></app-icon>
+          Podmínky užití nejsou specifikovány.
+        </p>
+      }
+    </div>
+
+    <details class="file__more">
+      <summary><app-icon class="file__chevron" name="chevron-down"></app-icon>Metadata distribuce</summary>
+      <dl class="kv">
+        @for (row of metadata; track row.label) {
+          <div class="kv__row">
+            <dt>{{ row.label }}</dt>
+            <dd [class.kv__empty]="!row.value">
+              @if (!row.value) {
+                neuvedeno
+              } @else if (row.link) {
+                <a [routerLink]="row.link">{{ row.value }}</a>
+              } @else if (row.href) {
+                <a [href]="row.href" target="_blank" rel="noopener">{{ row.value }}</a>
+              } @else {
+                {{ row.value }}
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </details>
+
+    @if (previewable) {
+      <details class="file__more" (toggle)="previewToggle($event)">
+        <summary><app-icon class="file__chevron" name="chevron-down"></app-icon>Ukázka dat</summary>
+        <div class="file__preview">
+          @if (previewOpen) {
+            <app-data-preview-code [mime]="distribution?.mediaType || 'text/plain'" [url]="distribution?.downloadUrl"></app-data-preview-code>
+          }
+        </div>
+      </details>
+    }
+  }
+</article>

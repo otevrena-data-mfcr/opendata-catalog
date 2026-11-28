@@ -1,19 +1,98 @@
+// "Metadata datové sady" (design: Detail.dc.html, .kv-side): label above the value, soft lines
 @use "../../styles/tokens" as *;
 
 :host {
   display: block;
-  overflow-x: auto;
-}
-table {
-  width: 100%;
-}
-.list a {
-  display: block;
 }
 
-.keyword {
-  display: inline-block;
-  padding: 0.2em 0.5em;
-  background-color: token("color-bg-tint");
-  border-radius: token("radius-tag");
+.kv {
+  margin: 0;
+  @include type(body-medium);
+  font-size: 15px;
+}
+
+.kv__row {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid token("color-border-soft");
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  dt {
+    @include type(label-medium);
+    color: token("color-text-muted");
+  }
+
+  dd {
+    margin: 0;
+    color: token("color-text");
+    overflow-wrap: anywhere;
+  }
+}
+
+.kv__empty {
+  font-style: italic;
+  color: token("color-text-subtle") !important;
+}
+
+.kv__iri {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  > span {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.kv__copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -6px;
+  color: token("color-link");
+  background: transparent;
+  border: 0;
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover {
+    background: token("color-hover-bg");
+  }
+}
+
+.kv__copy-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.kv__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.kv__tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kv__tag {
+  padding: 2px 10px;
+  @include type(body-small);
+  color: token("color-heading-alt");
+  text-decoration: none;
+  background: token("color-bg");
+  border-radius: token("radius-pill");
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
