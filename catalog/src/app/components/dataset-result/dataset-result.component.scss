@@ -1,0 +1,183 @@
+// Dataset card after the design (proposal/design/navrh/Katalog.dc.html) and the portal's search
+// results (opendata-portal/_sass/components/site-search.scss, .result-card).
+// The design has fixed heights (156 px, a series 186 px; mobile 216 / 246 px) that include the row
+// "Aktualizováno …". The data has no dates yet, so the height comes from the content: the same
+// 20 px padding as the design, the title on one line and the description on two, so cards of the
+// same kind are equally high and the list doesn't jump.
+@use "../../styles/tokens" as *;
+
+:host {
+  display: block;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  color: token("color-text");
+  text-decoration: none;
+  background: token("color-bg");
+  border: 1px solid token("color-border");
+  border-radius: token("radius-card");
+  transition: box-shadow 0.15s, border-color 0.15s;
+
+  &:hover {
+    color: token("color-text");
+    text-decoration: none;
+    // The border shows the hover in dark mode too, where the shadow is hardly visible
+    border-color: token("color-hover-line");
+    box-shadow: token("shadow-card-hover");
+  }
+
+  &:focus-visible {
+    border-radius: token("radius-card");
+  }
+}
+
+.card__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.card__series {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  @include type(label-medium);
+  color: token("color-heading-alt");
+  background: token("color-bg-accent-soft");
+  border-radius: token("radius-pill");
+}
+
+.card__series-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.card__title {
+  overflow: hidden;
+  @include type(title-large);
+  line-height: 27px;
+  color: token("color-heading-alt");
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.card__desc {
+  display: -webkit-box;
+  height: 48px;
+  overflow: hidden;
+  @include type(body-medium);
+  line-height: 24px;
+  color: token("color-text-muted");
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card__meta {
+  min-height: 24px;
+  margin-top: 4px;
+  overflow: hidden;
+  @include type(body-small);
+  line-height: 24px;
+  color: token("color-text-subtle");
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  strong {
+    font-weight: 500;
+    color: token("color-text");
+  }
+}
+
+.card__side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 184px;
+}
+
+.card__arrow {
+  width: 18px;
+  height: 18px;
+  color: token("color-link");
+}
+
+// Format tags (tokens README "Štítky formátů dat", portal: _sass/components/format-tag.scss)
+.format-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  @include type(label-small);
+  line-height: 18px;
+  border-radius: token("radius-tag");
+}
+
+.format-tag--table {
+  color: token("fmt-table-fg");
+  background: token("fmt-table-bg");
+}
+
+.format-tag--machine {
+  color: token("fmt-machine-fg");
+  background: token("fmt-machine-bg");
+}
+
+.format-tag--doc {
+  color: token("fmt-doc-fg");
+  background: token("fmt-doc-bg");
+}
+
+@media (max-width: 760px) {
+  .card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .card__title {
+    display: -webkit-box;
+    height: 48px;
+    font-size: 18px;
+    line-height: 24px;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .card__side {
+    justify-content: space-between;
+  }
+
+  .card__tags {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: auto;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

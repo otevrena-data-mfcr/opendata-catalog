@@ -26,10 +26,24 @@ export type FacetKey = "themes" | "publishers" | "formats";
 /** Live counts: for each facet, value IRI -> number of datasets */
 export type FacetCounts = Record<FacetKey, Map<string, number>>;
 
+/** One result of the dataset list: what its card shows (design: Katalog.dc.html) */
+export interface DatasetListItem {
+  iri: string;
+  title: string;
+  description?: string;
+  /** Format codes from the EU file-type IRIs (CSV, XLSX, JSON_LD…); a series has its parts' formats */
+  formats: string[];
+  /** Title of the series the dataset belongs to */
+  parentTitle?: string;
+  /** Number of direct parts; more than 0 = a series */
+  parts: number;
+}
+
 export interface DatasetQueryOptions {
   limit?: number;
   offset?: number;
-  order?: "title";
+  /** By title, A–Z or Z–A */
+  order?: "title" | "title-desc";
   filter: DatasetFilter;
 }
 
@@ -138,9 +152,11 @@ export class CatalogService {
       select: ["COUNT(DISTINCT ?iri) AS ?count"]
     };
 
-    if (options.order && ["title"].indexOf(options.order) !== -1) {
-      if (this.configService.config.ordering === "arq_collation") datasetsQuery.order = `<http://jena.apache.org/ARQ/function#collation>('${this.lang}', ?title)`;
-      else datasetsQuery.order = `ASC(?${options.order})`;
+    if (options.order) {
+      const title = this.configService.config.ordering === "arq_collation"
+        ? `<http://jena.apache.org/ARQ/function#collation>('${this.lang}', ?title)`
+        : "?title";
+      datasetsQuery.order = options.order === "title-desc" ? `DESC(${title})` : `ASC(${title})`;
     }
 
     // Searching: datasets with all the words in the title first (as in the portal's search)
@@ -148,12 +164,52 @@ export class CatalogService {
       datasetsQuery.order = `DESC(${searchCondition(stems, ["?title"])})` + (datasetsQuery.order ? " " + datasetsQuery.order : "");
     }
 
-    const [datasets, count] = await Promise.all([
-      this.sparql.query<Pick<Dataset, "iri" | "title" | "description">>(buildQuery(datasetsQuery)),
-      this.sparql.query<{ count: string }>(buildQuery(countQuery)).then(result => Number(result[0]?.count ?? 0)),
-    ]);
+    // With child datasets hidden: how many of them match too ("skryto N")
+    const countWithChildren = options.filter.hideChild
+      ? { ...this.datasetQuery({ ...options.filter, hideChild: false }), select: ["COUNT(DISTINCT ?iri) AS ?count"] }
+      : null;
+    const countOf = (def: QueryDefinition) => this.sparql.query<{ count: string }>(buildQuery(def)).then(result => Number(result[0]?.count ?? 0));
 
-    return { count, datasets };
+    const [found, count, total] = await Promise.all([
+      this.sparql.query<Pick<Dataset, "iri" | "title" | "description">>(buildQuery(datasetsQuery)),
+      countOf(countQuery),
+      countWithChildren ? countOf(countWithChildren) : Promise.resolve(null),
+    ]);
+    const hiddenCount = total === null ? 0 : total - count;
+
+    // What the cards show: formats, series, parent (one query for the whole page)
+    const cards = await this.getDatasetCards(found.map(dataset => dataset.iri));
+    const datasets: DatasetListItem[] = found.map(dataset => ({
+      ...dataset,
+      formats: [],
+      parts: 0,
+      ...cards.get(dataset.iri),
+    }));
+
+    return { count, hiddenCount, datasets };
+  }
+
+  /** Formats (a series: of its parts), parent title and number of parts of the given datasets */
+  private async getDatasetCards(iris: string[]): Promise<Map<string, Pick<DatasetListItem, "formats" | "parentTitle" | "parts">>> {
+    if (!iris.length) return new Map();
+
+    const query = `${this.createPrefixes(["dct", "dcat"])}
+      SELECT ?iri (GROUP_CONCAT(DISTINCT STRAFTER(STR(?format), "file-type/"); separator=" ") AS ?formats)
+        (SAMPLE(?parentTitle) AS ?parent) (COUNT(DISTINCT ?part) AS ?parts)
+      WHERE {
+        VALUES ?iri { ${iris.map(iri => `<${iri}>`).join(" ")} }
+        OPTIONAL { ?iri ${FORMAT_PATH} ?format }
+        OPTIONAL { ?iri dct:isPartOf/dct:title ?parentTitle FILTER(LANG(?parentTitle) = '${this.lang}') }
+        OPTIONAL { ?part dct:isPartOf ?iri }
+      }
+      GROUP BY ?iri`;
+
+    const rows = await this.sparql.query<{ iri: string, formats?: string, parent?: string, parts: string }>(query);
+    return new Map(rows.map(row => [row.iri, {
+      formats: (row.formats || "").split(" ").filter(Boolean),
+      parentTitle: row.parent || undefined,
+      parts: Number(row.parts) || 0,
+    }]));
   }
 
   /** Live counts of the filter values for the current filter (three queries in parallel) */

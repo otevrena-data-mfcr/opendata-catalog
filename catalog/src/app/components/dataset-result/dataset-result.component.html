@@ -1,0 +1,23 @@
+<a class="card" [class.card--series]="isSeries" [routerLink]="['/datasets', item.iri]">
+  <span class="card__main">
+    @if (isSeries) {
+      <span class="card__series">
+        <app-icon class="card__series-icon" name="folder2-open"></app-icon>
+        {{ seriesLabel }}
+      </span>
+    }
+    <span class="card__title" [title]="item.title">{{ item.title }}</span>
+    <span class="card__desc">{{ item.description }}</span>
+    @if (item.parentTitle) {
+      <span class="card__meta">Součást: <strong>{{ item.parentTitle }}</strong></span>
+    }
+  </span>
+  <span class="card__side">
+    <span class="card__tags">
+      @for (tag of tags; track tag.label) {
+        <span class="format-tag format-tag--{{ tag.group }}">{{ tag.label }}</span>
+      }
+    </span>
+    <app-icon class="card__arrow" name="chevron-right"></app-icon>
+  </span>
+</a>

@@ -37,6 +37,15 @@ $token-defaults: (
   "color-hover-bg": #f2f6fc,
   "color-focus": #007bff,
 
+  "color-hover-line": #cee3f4,
+
+  "fmt-table-bg": #e2f6e3,
+  "fmt-table-fg": #2a6b2d,
+  "fmt-machine-bg": #f2f6fc,
+  "fmt-machine-fg": #0e3578,
+  "fmt-doc-bg": #e7e7e7,
+  "fmt-doc-fg": #4f4f4f,
+
   "message-info-bg": #e2eef8,
   "message-info-accent": #00469b,
   "message-success-bg": #e2f6e3,
@@ -54,6 +63,8 @@ $token-defaults: (
   "radius-tag": 4px,
   "radius-pill": 999px,
   "radius-message": 8px,
+
+  "shadow-card-hover": #{"0 4px 12px rgba(0, 0, 0, 0.2)"},
 );
 
 // CSS variables of catalog 1.x (documented in README), still honored when the page sets them
