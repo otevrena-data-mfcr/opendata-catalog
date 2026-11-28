@@ -204,9 +204,22 @@ export class CatalogService {
       }
       GROUP BY ?iri`;
 
-    const rows = await this.sparql.query<{ iri: string, formats?: string, parent?: string, parts: string }>(query);
+    // Datasets with a data service (API), of their own or (a series) of a part. A separate query:
+    // in the one above it would multiply the rows of large series (seconds instead of 0.1 s).
+    const apiQuery = `${this.createPrefixes(["dct", "dcat"])}
+      SELECT DISTINCT ?iri
+      WHERE {
+        VALUES ?iri { ${iris.map(iri => `<${iri}>`).join(" ")} }
+        ?iri (^dct:isPartOf)*/dcat:distribution/dcat:accessService ?service
+      }`;
+
+    const [rows, withApi] = await Promise.all([
+      this.sparql.query<{ iri: string, formats?: string, parent?: string, parts: string }>(query),
+      this.sparql.query<{ iri: string }>(apiQuery).then(rows => new Set(rows.map(row => row.iri))),
+    ]);
     return new Map(rows.map(row => [row.iri, {
-      formats: (row.formats || "").split(" ").filter(Boolean),
+      // "API" is shown as a format tag (lib/formats.ts)
+      formats: [...(row.formats || "").split(" ").filter(Boolean), ...(withApi.has(row.iri) ? ["API"] : [])],
       parentTitle: row.parent || undefined,
       parts: Number(row.parts) || 0,
     }]));
