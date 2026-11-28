@@ -10,34 +10,34 @@
   </div>
 </form>
 
-<div class="row">
-  <menu class="col-md-4">
-
-    @if (publishers.length > 1) {
-      <div class="mb-5">
-        <h3>Poskytovatel</h3>
-        <app-nav-filter [options]="publishers" [(selected)]="filter.publisher" (selectedChange)="updateFilter()"></app-nav-filter>
-      </div>
+@if (chips.length) {
+  <div class="chips">
+    <span class="chips__label">Aktivní filtry:</span>
+    @for (chip of chips; track chip.label) {
+      <button type="button" class="chip" (click)="chip.remove()" [attr.aria-label]="'Odebrat filtr ' + chip.label">
+        {{ chip.label }}
+        <app-icon class="chip__icon" name="x-lg"></app-icon>
+      </button>
     }
+    <button type="button" class="chips__clear" (click)="clearAll()">Zrušit všechny filtry</button>
+  </div>
+}
 
-    <div class="mb-5">
-      <h3>Téma</h3>
-      <app-nav-filter [options]="themes" [(selected)]="filter.theme" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+<div class="catalog">
 
-    <div class="mb-5">
-      <h3>Klíčová slova</h3>
-      <app-nav-filter [options]="keywords" [(selected)]="filter.keyword" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+  <!-- Mobile: the filter panel opens below this button -->
+  <button type="button" class="filters-toggle" [attr.aria-expanded]="filtersOpen" aria-controls="catalog-filters"
+    (click)="filtersOpen = !filtersOpen">
+    <app-icon class="icon" name="sliders"></app-icon>
+    {{ filtersOpen ? "Skrýt filtry" : "Zobrazit filtry" }}@if (filterCount) { ({{ filterCount }})}
+  </button>
 
-    <div class="mb-5">
-      <h3>Formáty</h3>
-      <app-nav-filter [options]="formats" [(selected)]="filter.format" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+  <aside id="catalog-filters" class="catalog__filters" [class.catalog__filters--open]="filtersOpen" aria-label="Filtry">
+    <app-filter-panel [facets]="facets" [total]="loading ? null : count" [totalLabel]="datasetsLabel(count)"
+      (toggle)="toggleValue($event.key, $event.value)" (clear)="clearFacets()" (close)="filtersOpen = false"></app-filter-panel>
+  </aside>
 
-  </menu>
-
-  <main class="col-md-8">
+  <div class="catalog__results">
 
     <div class="info">
       @if (!loading && !error && count > 0) {
@@ -59,7 +59,7 @@
           <p><strong>Žádná datová sada neodpovídá zadání.</strong></p>
           <p>Zkuste obecnější hledaný text, zkontrolujte překlepy nebo odeberte některý z filtrů.</p>
           @if (hasFilters) {
-            <a class="button button--outline" [routerLink]="resetLink">Zrušit hledání a filtry</a>
+            <button type="button" class="button button--outline" (click)="clearAll()">Zrušit všechny filtry</button>
           }
         </app-message>
       </div>
@@ -108,5 +108,5 @@
       }
     </div>
 
-  </main>
+  </div>
 </div>

@@ -8,20 +8,36 @@ import { buildQuery, QueryDefinition } from "app/lib/sparql-builder";
 import { searchCondition, searchStems } from "app/lib/search";
 import { HttpErrorResponse } from '@angular/common/http';
 
+/** Filters of the dataset list; within a group OR (any of the values), between groups AND */
+export interface DatasetFilter {
+  themes?: string[];
+  publishers?: string[];
+  /** Format IRIs; a series matches the formats of its parts */
+  formats?: string[];
+  /** Not in the filter panel (design), but the keyword links on the dataset page use it */
+  keyword?: string;
+  hideChild?: boolean;
+  /** Full-text query: every word in the title or description (app/lib/search.ts) */
+  search?: string;
+}
+
+export type FacetKey = "themes" | "publishers" | "formats";
+
+/** Live counts: for each facet, value IRI -> number of datasets */
+export type FacetCounts = Record<FacetKey, Map<string, number>>;
+
 export interface DatasetQueryOptions {
   limit?: number;
   offset?: number;
   order?: "title";
-  filter: {
-    publisher?: string,
-    theme?: string,
-    keyword?: string,
-    format?: string,
-    hideChild?: boolean,
-    /** Full-text query: every word in the title or description (app/lib/search.ts) */
-    search?: string,
-  };
+  filter: DatasetFilter;
 }
+
+/**
+ * Formats of a dataset: of its own distributions and, for a series, of its parts (at any depth),
+ * so a series shows and matches the formats of the data it contains (design: Katalog.dc.html).
+ */
+const FORMAT_PATH = "(^dct:isPartOf)*/dcat:distribution/dct:format";
 
 enum Prefix {
   dct = "http://purl.org/dc/terms/",
@@ -42,7 +58,6 @@ enum Prefix {
 export class CatalogService {
 
   themes: { iri: string, label: string, count: string }[] = [];
-  keywords: { label: string, count: string }[] = [];
   formats: { iri: string, label: string, count: string }[] = [];
   publishers: { iri: string, label: string, count: string }[] = [];
 
@@ -56,13 +71,16 @@ export class CatalogService {
   async loadFilters() {
     return Promise.all([
       this.getThemes().then(themes => this.themes = themes),
-      this.getKeywords().then(keywords => this.keywords = keywords),
       this.getFormats().then(formats => this.formats = formats),
       this.getPublishers().then(publishers => this.publishers = publishers),
     ]);
   }
 
-  async findDatasets(options?: DatasetQueryOptions) {
+  /**
+   * Where clause of the dataset list for a filter. except leaves one facet out: its live counts
+   * show how many datasets each of its values adds to the other filters (design: Katalog.dc.html).
+   */
+  private datasetQuery(filter: DatasetFilter, except?: FacetKey): QueryDefinition {
 
     const query: QueryDefinition = {
       prefixes: Prefix,
@@ -73,23 +91,25 @@ export class CatalogService {
       filter: [`LANG(?title) = '${this.lang}'`],
     };
 
-    const stems = options?.filter?.search ? searchStems(options.filter.search) : [];
+    const stems = filter.search ? searchStems(filter.search) : [];
     if (stems.length) query.filter!.push(searchCondition(stems, ["?title", "?description"]));
 
-    if (options?.filter?.hideChild) query.filter!.push({ ne: true, condition: "{ ?iri dct:isPartOf ?isPart }" });
+    if (filter.hideChild) query.filter!.push({ ne: true, condition: "{ ?iri dct:isPartOf ?isPart }" });
 
-    if (options?.filter?.theme) query.where!.push({ s: "?iri", p: "dcat:theme", o: `<${options.filter.theme}>` });
+    // One group: the dataset has any of the values (EXISTS, so rows aren't multiplied). Each group
+    // has its own variable: inside EXISTS a variable bound outside (?value of getFacetCounts) would
+    // be the same variable.
+    const anyOf = (key: FacetKey, path: string, values?: string[]) => {
+      if (except === key || !values?.length) return;
+      query.filter!.push({ condition: `EXISTS { ?iri ${path} ?${key}Value . VALUES ?${key}Value { ${values.map(v => `<${v}>`).join(" ")} } }` });
+    };
+    anyOf("themes", "dcat:theme", filter.themes);
+    anyOf("publishers", "dct:publisher", filter.publishers);
+    anyOf("formats", FORMAT_PATH, filter.formats);
 
-    if (options?.filter?.keyword) {
+    if (filter.keyword) {
       query.where!.push({ s: "?iri", p: "dcat:keyword", o: "?keyword" });
-      query.filter!.push(`?keyword = '${options.filter.keyword}'@${this.lang}`);
-    }
-    if (options?.filter?.format) {
-      query.where!.push({ s: "?iri", p: "dcat:distribution", o: "?distribution" });
-      query.where!.push({ s: "?distribution", p: "dct:format", o: `<${options.filter.format}>` });
-    }
-    if (options?.filter?.publisher) {
-      query.where!.push({ s: "?iri", p: "dct:publisher", o: `<${options.filter.publisher}>` });
+      query.filter!.push(`?keyword = ${JSON.stringify(filter.keyword)}@${this.lang}`);
     }
 
     if (this.configService.config.publishers) {
@@ -97,11 +117,19 @@ export class CatalogService {
       query.filter!.push(`?publisher IN(${this.configService.config.publishers.map(item => "<" + item + ">").join(", ")})`)
     }
 
+    return query;
+  }
+
+  async findDatasets(options: DatasetQueryOptions) {
+
+    const query = this.datasetQuery(options.filter);
+    const stems = options.filter.search ? searchStems(options.filter.search) : [];
+
     let datasetsQuery = {
       ...query,
       select: ["?iri", "?title", "?description"],
-      limit: options?.limit,
-      offset: options?.offset,
+      limit: options.limit,
+      offset: options.offset,
       group: "?iri ?title ?description"
     };
 
@@ -110,7 +138,7 @@ export class CatalogService {
       select: ["COUNT(DISTINCT ?iri) AS ?count"]
     };
 
-    if (options?.order && ["title"].indexOf(options.order) !== -1) {
+    if (options.order && ["title"].indexOf(options.order) !== -1) {
       if (this.configService.config.ordering === "arq_collation") datasetsQuery.order = `<http://jena.apache.org/ARQ/function#collation>('${this.lang}', ?title)`;
       else datasetsQuery.order = `ASC(?${options.order})`;
     }
@@ -120,11 +148,27 @@ export class CatalogService {
       datasetsQuery.order = `DESC(${searchCondition(stems, ["?title"])})` + (datasetsQuery.order ? " " + datasetsQuery.order : "");
     }
 
-    const datasets = await this.sparql.query<Pick<Dataset, "iri" | "title" | "description">>(buildQuery(datasetsQuery));
-    const count = await this.sparql.query<{ count: number }>(buildQuery(countQuery)).then(result => result[0].count);
+    const [datasets, count] = await Promise.all([
+      this.sparql.query<Pick<Dataset, "iri" | "title" | "description">>(buildQuery(datasetsQuery)),
+      this.sparql.query<{ count: string }>(buildQuery(countQuery)).then(result => Number(result[0]?.count ?? 0)),
+    ]);
 
     return { count, datasets };
+  }
 
+  /** Live counts of the filter values for the current filter (three queries in parallel) */
+  async getFacetCounts(filter: DatasetFilter): Promise<FacetCounts> {
+    const paths: Record<FacetKey, string> = { themes: "dcat:theme", publishers: "dct:publisher", formats: FORMAT_PATH };
+
+    const counts = await Promise.all((Object.keys(paths) as FacetKey[]).map(key => {
+      const query = this.datasetQuery(filter, key);
+      query.where!.push({ s: "?iri", p: paths[key], o: "?value" });
+      const def = { ...query, select: ["?value", "COUNT(DISTINCT ?iri) AS ?count"], group: "?value" };
+      return this.sparql.query<{ value: string, count: string }>(buildQuery(def))
+        .then(rows => new Map(rows.map(row => [row.value, Number(row.count)])));
+    }));
+
+    return { themes: counts[0], publishers: counts[1], formats: counts[2] };
   }
 
   async getDocumentType(iri: string): Promise<string | undefined> {
@@ -428,20 +472,6 @@ export class CatalogService {
       ORDER BY DESC(?count)`;
 
     return this.sparql.query<{ iri: string, label: string, count: string }>(query);
-
-  }
-
-  async getKeywords() {
-    const query = `${this.createPrefixes()}
-      SELECT ?label (COUNT(DISTINCT ?datasetIri) as ?count)
-      WHERE {
-        ?datasetIri a dcat:Dataset ; dcat:keyword ?label .
-        FILTER(LANG(?label) = 'cs') .
-        ${this.createPublisherFilter("?datasetIri")}
-      }
-      GROUP BY ?label
-      ORDER BY DESC(?count)`;
-    return this.sparql.query<{ label: string, count: string }>(query);
 
   }
 

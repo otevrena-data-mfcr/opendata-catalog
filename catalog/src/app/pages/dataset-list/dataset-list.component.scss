@@ -1,8 +1,5 @@
 @use "../../styles/tokens" as *;
 
-menu {
-  margin: 0;
-}
 .pager {
   text-align: center;
 }
@@ -113,5 +110,120 @@ menu {
 
   @media (max-width: 760px) {
     padding: 0 18px;
+  }
+}
+
+// Active filters (chips), after the design (proposal/design/navrh/Katalog.dc.html)
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.chips__label {
+  margin-right: 4px;
+  @include type(body-small);
+  color: token("color-text-muted");
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  @include type(body-small);
+  color: token("color-heading-alt");
+  background: token("color-bg-tint");
+  border: 1px solid token("color-border-soft");
+  border-radius: token("radius-pill");
+  cursor: pointer;
+
+  &:hover {
+    border-color: token("color-link");
+  }
+}
+
+.chip__icon {
+  width: 12px;
+  height: 12px;
+}
+
+.chips__clear {
+  height: 36px;
+  padding: 0 8px;
+  @include type(label-medium);
+  color: token("color-link");
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: token("color-heading-alt");
+  }
+}
+
+// Layout: filters on the left (296 px), results on the right; one column below 760 px
+.catalog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.catalog__filters {
+  flex: 0 0 296px;
+  min-width: 0;
+}
+
+.catalog__results {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+// Mobile: the panel is hidden until "Zobrazit filtry"
+.filters-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  @include type(label-large);
+  color: token("color-link");
+  background: token("color-bg");
+  border: 1px solid token("color-link");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .catalog {
+    gap: 16px;
+  }
+
+  .filters-toggle {
+    display: flex;
+  }
+
+  .catalog__filters {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .catalog__filters--open {
+    display: block;
+  }
+
+  .catalog__results {
+    flex-basis: 100%;
   }
 }

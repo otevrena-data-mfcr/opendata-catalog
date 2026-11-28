@@ -1,32 +1,49 @@
 import { Component, OnInit } from '@angular/core';
-import { CatalogService, DatasetQueryOptions } from 'app/services/catalog.service';
-import { Dataset } from 'app/schema';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { NavFilterOption } from 'app/components/nav-filter/nav-filter.component';
+import { SLOW_AFTER_MS } from 'app/app.component';
+import { Facet } from 'app/components/filter-panel/filter-panel.component';
+import { Dataset } from 'app/schema';
+import { CatalogService, DatasetFilter, DatasetQueryOptions, FacetCounts, FacetKey } from 'app/services/catalog.service';
 import { ConfigService } from 'app/services/config.service';
 import { CATALOG_PEREX, CATALOG_TITLE, PageHeaderService } from 'app/services/page-header.service';
-import { SLOW_AFTER_MS } from 'app/app.component';
+
+/** A filter value with its label, from CatalogService.loadFilters() */
+interface FilterValue {
+  value: string;
+  label: string;
+}
+
+/** Facets of the filter panel, in the design's order (proposal/design/navrh/Katalog.dc.html) */
+const FACETS: { key: FacetKey, label: string, chipLabel: string, searchLabel?: string, noMatchText?: string }[] = [
+  { key: "themes", label: "Téma", chipLabel: "Téma", searchLabel: "Najít téma", noMatchText: "Žádné téma neodpovídá hledanému textu." },
+  { key: "publishers", label: "Poskytovatel", chipLabel: "Poskytovatel" },
+  { key: "formats", label: "Formát dat", chipLabel: "Formát" },
+];
+
+/** URL (matrix) parameters of the filters; several values are separated by commas */
+const URL_PARAMS: Record<FacetKey, string> = { themes: "theme", publishers: "publisher", formats: "format" };
 
 @Component({
-    selector: 'app-dataset-list',
-    templateUrl: './dataset-list.component.html',
-    styleUrls: ['./dataset-list.component.scss'],
-    host: {
-        "class": "d-block"
-    },
-    standalone: false
+  selector: 'app-dataset-list',
+  templateUrl: './dataset-list.component.html',
+  styleUrls: ['./dataset-list.component.scss'],
+  host: {
+    "class": "d-block"
+  },
+  standalone: false
 })
 export class DatasetListComponent implements OnInit {
 
   datasets: Partial<Dataset>[] = [];
   count: number = 0;
 
-  themes: NavFilterOption[];
-  keywords: NavFilterOption[];
-  formats: NavFilterOption[];
-  publishers: NavFilterOption[];
+  /** Values of each facet with their labels, in a stable order (most datasets first) */
+  values: Record<FacetKey, FilterValue[]>;
 
-  filter: DatasetQueryOptions["filter"];
+  /** Live counts for the current filter; null until the first answer */
+  facetCounts: FacetCounts | null = null;
+
+  filter: DatasetFilter;
 
   limit = 20;
 
@@ -40,6 +57,13 @@ export class DatasetListComponent implements OnInit {
 
   error = false;
 
+  /** Mobile: the filter panel is open */
+  filtersOpen = false;
+
+  /** Filter panel and active filters (chips), recomputed by refresh() when the filter or counts change */
+  facets: Facet[] = [];
+  chips: { label: string, remove: () => void }[] = [];
+
   /** Number of the latest request; answers to older requests (previous filter) are ignored */
   private request = 0;
 
@@ -52,38 +76,38 @@ export class DatasetListComponent implements OnInit {
   ) {
     pageHeader.set({ title: CATALOG_TITLE, perex: CATALOG_PEREX, breadcrumbs: [] });
 
-    this.publishers = this.catalog.publishers.map(item => ({ ...item, value: item.iri }));
-    this.themes = this.catalog.themes.map(item => ({ ...item, value: item.iri }));
-    this.keywords = this.catalog.keywords.map(item => ({ ...item, value: item.label }));
-    this.formats = this.catalog.formats.map(item => ({ ...item, value: item.iri }));
-
-    if (this.config.config.themesPrefix) {
-      this.themes = this.themes.filter(theme => theme.value.startsWith(this.config.config.themesPrefix!));
-    }
-
-    this.filter = {
-      hideChild: config.config.hideChild
+    const prefix = this.config.config.themesPrefix;
+    this.values = {
+      themes: this.catalog.themes
+        .filter(item => !prefix || item.iri.startsWith(prefix))
+        .map(item => ({ value: item.iri, label: item.label })),
+      publishers: this.catalog.publishers.map(item => ({ value: item.iri, label: item.label })),
+      formats: this.catalog.formats.map(item => ({ value: item.iri, label: item.label })),
     };
+
+    this.filter = { hideChild: config.config.hideChild };
   }
 
   ngOnInit(): void {
 
     this.route.params.subscribe((params: Params) => {
 
-      this.filter.theme = <string>params["theme"];
-      this.filter.keyword = <string>params["keyword"];
-      this.filter.format = <string>params["format"];
-      this.filter.publisher = <string>params["publisher"];
-      this.filter.search = <string>params["search"] || undefined;
+      const list = (name: string) => (<string>params[name] || "").split(",").filter(Boolean);
 
-      if (params["hideChild"] !== undefined) this.filter.hideChild = (<string>params["hideChild"] === "true" || params["hideChild"] === true);
+      this.filter = {
+        themes: list(URL_PARAMS.themes),
+        publishers: list(URL_PARAMS.publishers),
+        formats: list(URL_PARAMS.formats),
+        keyword: <string>params["keyword"] || undefined,
+        search: <string>params["search"] || undefined,
+        hideChild: params["hideChild"] !== undefined
+          ? (<string>params["hideChild"] === "true" || params["hideChild"] === true)
+          : this.config.config.hideChild,
+      };
 
+      this.refresh();
       this.loadDatasets();
-      window.scrollTo({ top: 0 });
     });
-
-
-
   }
 
   async loadDatasets(more = false) {
@@ -108,6 +132,13 @@ export class DatasetListComponent implements OnInit {
       order: "title",
     };
 
+    // Live counts of the filter values, in parallel; without them the panel keeps the last ones
+    if (!more) {
+      this.catalog.getFacetCounts(this.filter)
+        .then(counts => { if (request === this.request) { this.facetCounts = counts; this.refresh(); } })
+        .catch(err => console.error("Opendata Catalog: loading filter counts failed", err));
+    }
+
     try {
       const result = await this.catalog.findDatasets(query);
 
@@ -130,20 +161,79 @@ export class DatasetListComponent implements OnInit {
     }
   }
 
-  getFilterLink(updateFilter: Partial<DatasetQueryOptions["filter"]> = {}, replace = false): any[] {
-    const filter = Object.assign({}, this.filter, updateFilter);
-    return ["./", JSON.parse(JSON.stringify(filter))]; // JSON parse and stringify removes undefined values
+  // --- Filter panel ----------------------------------------------------------------------
+
+  /** Recomputes the filter panel and the chips */
+  private refresh() {
+    this.facets = this.buildFacets();
+    this.chips = this.buildChips();
   }
 
-  updateFilter() {
-    this.router.navigate(this.getFilterLink(), { replaceUrl: true });
+  private buildFacets(): Facet[] {
+    return FACETS
+      // One publisher (e.g. the catalog of one organization): nothing to choose
+      .filter(facet => facet.key !== "publishers" || this.values.publishers.length > 1)
+      .map(facet => ({
+        key: facet.key,
+        label: facet.label,
+        searchLabel: facet.searchLabel,
+        noMatchText: facet.noMatchText,
+        options: this.values[facet.key].map(item => ({
+          value: item.value,
+          label: item.label,
+          count: this.facetCounts ? (this.facetCounts[facet.key].get(item.value) ?? 0) : null,
+          checked: !!this.filter[facet.key]?.includes(item.value),
+        })),
+      }));
   }
+
+  toggleValue(key: FacetKey, value: string) {
+    const current = this.filter[key] || [];
+    const next = current.includes(value) ? current.filter(v => v !== value) : [...current, value];
+    this.navigate({ [key]: next }, true);
+  }
+
+  /** "Vymazat filtry": the filter panel only, the search stays */
+  clearFacets() {
+    this.navigate({ themes: [], publishers: [], formats: [], keyword: undefined }, true);
+  }
+
+  // --- Active filters (chips) ------------------------------------------------------------
+
+  private buildChips(): { label: string, remove: () => void }[] {
+    const chips: { label: string, remove: () => void }[] = [];
+    if (this.filter.search) chips.push({ label: `Text: „${this.filter.search}“`, remove: () => this.navigate({ search: undefined }) });
+    for (const facet of FACETS) {
+      for (const value of this.filter[facet.key] || []) {
+        const label = this.values[facet.key].find(item => item.value === value)?.label ?? value;
+        chips.push({ label: `${facet.chipLabel}: ${label}`, remove: () => this.toggleValue(facet.key, value) });
+      }
+    }
+    if (this.filter.keyword) chips.push({ label: `Klíčové slovo: ${this.filter.keyword}`, remove: () => this.navigate({ keyword: undefined }, true) });
+    return chips;
+  }
+
+  /** "Zrušit všechny filtry": search and filters */
+  clearAll() {
+    this.navigate({ search: undefined, themes: [], publishers: [], formats: [], keyword: undefined });
+  }
+
+  get hasFilters() {
+    return this.chips.length > 0;
+  }
+
+  /** Selected filter values (without the search), for the mobile button "Zobrazit filtry (N)" */
+  get filterCount() {
+    return (this.filter.themes?.length || 0) + (this.filter.publishers?.length || 0) + (this.filter.formats?.length || 0) + (this.filter.keyword ? 1 : 0);
+  }
+
+  // --- Search ----------------------------------------------------------------------------
 
   /** Search form: a new history entry, so the back button returns to the previous results */
   search(query: string) {
     const search = query.trim() || undefined;
     if (search === this.filter.search) return;
-    this.router.navigate(this.getFilterLink({ search }));
+    this.navigate({ search });
   }
 
   /** Native clear button (×) of the search field: an empty field cancels the search */
@@ -151,13 +241,24 @@ export class DatasetListComponent implements OnInit {
     if (!query.trim() && this.filter.search) this.search("");
   }
 
-  /** Link that cancels the search and all filters (empty result) */
-  get resetLink(): any[] {
-    return ["./", JSON.parse(JSON.stringify({ hideChild: this.filter.hideChild }))];
+  // --- URL ---------------------------------------------------------------------------------
+
+  /** Link to the list with a changed filter (matrix parameters, e.g. #/datasets;theme=…;search=…) */
+  getFilterLink(change: Partial<DatasetFilter> = {}): any[] {
+    const filter = { ...this.filter, ...change };
+    const params: Params = {};
+    for (const key of Object.keys(URL_PARAMS) as FacetKey[]) {
+      if (filter[key]?.length) params[URL_PARAMS[key]] = filter[key]!.join(",");
+    }
+    if (filter.keyword) params["keyword"] = filter.keyword;
+    if (filter.search) params["search"] = filter.search;
+    if (filter.hideChild !== this.config.config.hideChild) params["hideChild"] = String(filter.hideChild);
+    return ["./", params];
   }
 
-  get hasFilters() {
-    return !!(this.filter.search || this.filter.theme || this.filter.keyword || this.filter.format || this.filter.publisher);
+  /** replace: filter clicks replace the history entry, so "back" leaves the list (not every click) */
+  private navigate(change: Partial<DatasetFilter>, replace = false) {
+    this.router.navigate(this.getFilterLink(change), { replaceUrl: replace });
   }
 
   /** "1 datová sada", "2 datové sady", "5 datových sad" */

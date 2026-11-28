@@ -16,7 +16,7 @@ import { DatasetViewComponent } from './pages/dataset-view/dataset-view.componen
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 /* COMPONENTS */
-import { NavFilterComponent } from './components/nav-filter/nav-filter.component';
+import { FilterPanelComponent } from './components/filter-panel/filter-panel.component';
 import { DistributionCardComponent } from './components/distribution-card/distribution-card.component';
 import { DataPreviewCodeComponent } from './components/data-preview-code/data-preview-code.component';
 import { DatasetMetadataComponent } from './components/dataset-metadata/dataset-metadata.component';
@@ -39,7 +39,7 @@ import { PrettyBytesPipe } from './pipes/pretty-bytes.pipe';
         NotFoundComponent,
         DistributionCardComponent,
         PrettyBytesPipe,
-        NavFilterComponent,
+        FilterPanelComponent,
         DatasetCardComponent,
         DataPreviewCodeComponent,
         DatasetMetadataComponent,
