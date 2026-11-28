@@ -7,6 +7,11 @@ import { DatasetListItem } from 'app/services/catalog.service';
  * dataset cards of the portal's search): fixed height, so the list doesn't jump; title on one
  * line, description on two, "Součást: …" for a part of a series, format tags and an arrow.
  * A series has the label "Soubor N datových sad" and the formats of its parts.
+ *
+ * variant="part": a part of a series on the series' page (design: Nadrazena.dc.html): no "Součást";
+ * format tags only if the part has its own files (parts of MONITOR series often share a title and
+ * differ only in format); a part that is a series itself has the label "Obsahuje další datové
+ * sady" and no tags.
  */
 @Component({
   selector: 'app-dataset-result',
@@ -21,6 +26,8 @@ export class DatasetResultComponent {
     this.tags = formatTags(value.formats);
   }
 
+  @Input() variant: "list" | "part" = "list";
+
   item!: DatasetListItem;
   tags: FormatTag[] = [];
 
@@ -28,6 +35,7 @@ export class DatasetResultComponent {
 
   /** "Soubor 1 datové sady", "Soubor 3 datových sad" (genitive: "soubor … datových sad") */
   get seriesLabel() {
+    if (this.variant === "part") return "Obsahuje další datové sady";
     return `Soubor ${this.item.parts} ${this.item.parts === 1 ? "datové sady" : "datových sad"}`;
   }
 }

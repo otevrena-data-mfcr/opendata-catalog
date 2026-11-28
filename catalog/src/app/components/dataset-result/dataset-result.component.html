@@ -1,4 +1,4 @@
-<a class="card" [class.card--series]="isSeries" [routerLink]="['/datasets', item.iri]">
+<a class="card" [class.card--series]="isSeries" [class.card--part]="variant === 'part'" [routerLink]="['/datasets', item.iri]">
   <span class="card__main">
     @if (isSeries) {
       <span class="card__series">
@@ -7,17 +7,22 @@
       </span>
     }
     <span class="card__title" [title]="item.title">{{ item.title }}</span>
-    <span class="card__desc">{{ item.description }}</span>
-    @if (item.parentTitle) {
+    @if (variant === "list" || item.description) {
+      <span class="card__desc">{{ item.description }}</span>
+    }
+    @if (item.parentTitle && variant === "list") {
       <span class="card__meta">Součást: <strong>{{ item.parentTitle }}</strong></span>
     }
   </span>
   <span class="card__side">
-    <span class="card__tags">
-      @for (tag of tags; track tag.label) {
-        <span class="format-tag format-tag--{{ tag.group }}">{{ tag.label }}</span>
-      }
-    </span>
+    <!-- On a series' page only the parts with their own files have tags (a part that is a series has none) -->
+    @if (variant === "list" || !isSeries) {
+      <span class="card__tags">
+        @for (tag of tags; track tag.label) {
+          <span class="format-tag format-tag--{{ tag.group }}">{{ tag.label }}</span>
+        }
+      </span>
+    }
     <app-icon class="card__arrow" name="chevron-right"></app-icon>
   </span>
 </a>

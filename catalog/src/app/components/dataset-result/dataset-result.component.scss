@@ -36,6 +36,22 @@
   }
 }
 
+// A part of a series (design: Nadrazena.dc.html, .child-card): title may wrap, the description
+// takes one or two lines as needed, no tags
+.card--part {
+  gap: 20px;
+
+  .card__title {
+    font-size: 20px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  .card__desc {
+    height: auto;
+  }
+}
+
 .card__main {
   display: flex;
   flex: 1;
@@ -154,7 +170,7 @@
     padding: 16px;
   }
 
-  .card__title {
+  .card:not(.card--part) .card__title {
     display: -webkit-box;
     height: 48px;
     font-size: 18px;
@@ -166,6 +182,11 @@
 
   .card__side {
     justify-content: space-between;
+  }
+
+  .card--part {
+    flex-direction: row;
+    align-items: center;
   }
 
   .card__tags {

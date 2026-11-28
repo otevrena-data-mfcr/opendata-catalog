@@ -8,6 +8,7 @@ import { Dataset, Distribution } from 'app/schema';
 import { PageHeaderService } from 'app/services/page-header.service';
 import { CatalogService, DatasetListItem } from 'app/services/catalog.service';
 import { SLOW_AFTER_MS } from 'app/app.component';
+import { fold } from 'app/lib/search';
 
 
 
@@ -22,6 +23,9 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
   dataset?: Dataset;
   /** Parts of this dataset (a series), as cards of the list */
   childDatasets: DatasetListItem[] = [];
+
+  /** "Filtrovat podle názvu" on a series' page (design: Nadrazena.dc.html) */
+  childTerm = "";
   parentDatasets: Pick<Dataset, "iri" | "title">[] = [];
 
   loading = false;
@@ -60,6 +64,7 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
     this.pageHeader.reset();
     this.dataset = undefined;
     this.childDatasets = [];
+    this.childTerm = "";
     this.parentDatasets = [];
     this.loading = true;
     this.error = false;
@@ -120,6 +125,19 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
   /** The series this dataset belongs to (the closest parent), for "Součást: …" */
   get parent() {
     return this.parentDatasets[this.parentDatasets.length - 1];
+  }
+
+  /** Parts matching "Filtrovat podle názvu" (case and diacritics don't matter) */
+  get filteredChildren(): DatasetListItem[] {
+    const term = fold(this.childTerm).trim();
+    return term ? this.childDatasets.filter(child => fold(child.title).includes(term)) : this.childDatasets;
+  }
+
+  /** "114 podřízených datových sad" */
+  childrenLabel(count: number) {
+    if (count === 1) return "1 podřízená datová sada";
+    if (count >= 2 && count <= 4) return `${count} podřízené datové sady`;
+    return `${count} podřízených datových sad`;
   }
 
   /** "3 datové soubory" */

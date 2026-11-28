@@ -47,6 +47,12 @@
           {{ filesLabel(dataset.distributions!.length) }}
         </span>
       }
+      @if (childDatasets.length) {
+        <span class="summary__item">
+          <app-icon class="summary__icon" name="folder2-open"></app-icon>
+          {{ childrenLabel(childDatasets.length) }}
+        </span>
+      }
     </div>
   </div>
 
@@ -64,12 +70,29 @@
 
       @if (childDatasets.length) {
         <section class="detail__section" aria-labelledby="detail-children">
-          <h2 id="detail-children" class="detail__title">Podřízené datové sady</h2>
-          <ul class="detail__children">
-            @for (child of childDatasets; track child.iri) {
-              <li><app-dataset-result [dataset]="child"></app-dataset-result></li>
-            }
-          </ul>
+          <div class="children-head">
+            <h2 id="detail-children" class="detail__title">Podřízené datové sady</h2>
+            <div class="children-find">
+              <label class="visually-hidden" for="children-find">Filtrovat podřízené datové sady</label>
+              <app-icon class="children-find__icon" name="search"></app-icon>
+              <input id="children-find" type="search" class="children-find__input" placeholder="Filtrovat podle názvu"
+                autocomplete="off" [value]="childTerm" (input)="childTerm = $any($event.target).value">
+            </div>
+          </div>
+
+          @if (childTerm.trim()) {
+            <p class="children-count" role="status">Zobrazeno {{ filteredChildren.length }} z {{ childDatasets.length }}</p>
+          }
+
+          @if (filteredChildren.length) {
+            <ul class="detail__children">
+              @for (child of filteredChildren; track child.iri) {
+                <li><app-dataset-result [dataset]="child" variant="part"></app-dataset-result></li>
+              }
+            </ul>
+          } @else {
+            <p class="children-empty">Žádná podřízená datová sada neodpovídá zadanému textu.</p>
+          }
         </section>
       }
 
