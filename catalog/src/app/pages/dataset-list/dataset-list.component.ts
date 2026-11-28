@@ -60,7 +60,7 @@ export class DatasetListComponent implements OnInit {
   sort: SortOrder = "az";
 
   /** Datasets per page */
-  limit = 20;
+  limit = 10;
 
   loading: boolean = false;
 
