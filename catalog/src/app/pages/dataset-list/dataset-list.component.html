@@ -37,64 +37,69 @@
       (toggle)="toggleValue($event.key, $event.value)" (clear)="clearFacets()" (close)="filtersOpen = false"></app-filter-panel>
   </aside>
 
-  <div class="catalog__results">
+  <div class="catalog__results" #results>
 
-    <div class="info">
-      @if (!loading && !error && count > 0) {
-        <p role="status">
-          Nalezeno {{count}} {{ datasetsLabel(count) }}@if (filter.search) { pro „{{ filter.search }}“}.
-          @if (filter.hideChild) {
-            Podřízené datové sady jsou skryté. <a [routerLink]="getFilterLink({hideChild:false})" replaceUrl>Zobrazit</a>
-          }
-          @if (!filter.hideChild) {
-            <a [routerLink]="getFilterLink({hideChild:true})" replaceUrl>Skrýt podřízené datové sady.</a>
+    <div class="results-head">
+      <div class="results-head__info">
+        <p class="results-head__count" role="status">
+          @if (!loading && !error) {
+            Nalezeno <strong>{{ count }}</strong> {{ datasetsLabel(count) }}@if (filter.search) { pro „{{ filter.search }}“}
           }
         </p>
-      }
+        <label class="results-head__children">
+          <input type="checkbox" class="results-head__check" [checked]="!filter.hideChild" (change)="toggleChildren($any($event.target).checked)">
+          Zobrazit i dílčí datové sady
+          @if (hiddenCount > 0) {
+            <span class="results-head__hidden">(skryto {{ hiddenCount }})</span>
+          }
+        </label>
+      </div>
+      <div class="results-head__sort">
+        <label for="catalog-sort">Řadit podle</label>
+        <select id="catalog-sort" class="results-head__select" [value]="sort" (change)="sortBy($any($event.target).value)">
+          <option value="az">Název A–Z</option>
+          <option value="za">Název Z–A</option>
+        </select>
+      </div>
     </div>
 
     @if (!loading && !error && count == 0) {
-      <div class="status">
-        <app-message type="info" role="status">
-          <p><strong>Žádná datová sada neodpovídá zadání.</strong></p>
-          <p>Zkuste obecnější hledaný text, zkontrolujte překlepy nebo odeberte některý z filtrů.</p>
-          @if (hasFilters) {
-            <button type="button" class="button button--outline" (click)="clearAll()">Zrušit všechny filtry</button>
-          }
-        </app-message>
+      <div class="empty">
+        <h2 class="empty__title">Žádná datová sada neodpovídá zadání</h2>
+        <p class="empty__text">Zkuste obecnější hledaný text, zkontrolujte překlepy nebo odeberte některý z filtrů.</p>
+        @if (hasFilters) {
+          <button type="button" class="button button--primary" (click)="clearAll()">Zrušit všechny filtry</button>
+        }
       </div>
     }
 
-    <div class="datasets">
-      @for (dataset of datasets; track dataset) {
-        <div class="dataset">
-          <h4><a [routerLink]="['/datasets',dataset.iri]">{{ dataset.title }}</a></h4>
-          <p>{{dataset.description}}&nbsp;</p>
-        </div>
-      }
-    </div>
+    @if (datasets.length) {
+      <ul class="results">
+        @for (dataset of datasets; track dataset.iri) {
+          <li><app-dataset-result [dataset]="dataset"></app-dataset-result></li>
+        }
+      </ul>
+    }
 
     @if (loading) {
       <div class="status">
         <app-message loading role="status">
           @if (!slow) {
-            {{ loadingMore ? "Načítáme další datové sady…" : "Načítáme datové sady…" }}
+            Načítáme datové sady…
           }
           @if (slow) {
             Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
           }
         </app-message>
-        @if (!loadingMore) {
-          <app-skeleton-list [count]="3"></app-skeleton-list>
-        }
+        <app-skeleton-list [count]="3"></app-skeleton-list>
       </div>
     }
 
     @if (error) {
       <div class="status">
         <app-message type="warning" role="alert">
-          <p>{{ datasets.length ? "Další datové sady" : "Datové sady" }} se teď nepodařilo načíst. Zkuste to prosím později.</p>
-          <button type="button" class="button button--outline" (click)="loadDatasets(datasets.length > 0)">
+          <p>Datové sady se teď nepodařilo načíst. Zkuste to prosím později.</p>
+          <button type="button" class="button button--outline" (click)="loadDatasets()">
             <app-icon class="icon" name="arrow-repeat"></app-icon>
             Zkusit znovu
           </button>
@@ -102,11 +107,24 @@
       </div>
     }
 
-    <div class="pager">
-      @if (!loading && !error && datasets.length < count) {
-        <button type="button" (click)="loadDatasets(true)" class="button button--outline">Načíst dalších {{limit}}</button>
-      }
-    </div>
+    @if (!loading && !error && pageCount > 1) {
+      <nav class="pager" aria-label="Stránkování">
+        <button type="button" class="pager__button" aria-label="Předchozí stránka" [disabled]="page === 1" (click)="goToPage(page - 1)">
+          <app-icon class="pager__icon pager__icon--prev" name="chevron-right"></app-icon>
+        </button>
+        @for (n of pages; track $index) {
+          @if (n === null) {
+            <span class="pager__gap" aria-hidden="true">…</span>
+          } @else {
+            <button type="button" class="pager__button" [class.pager__button--current]="n === page"
+              [attr.aria-current]="n === page ? 'page' : null" [attr.aria-label]="'Stránka ' + n" (click)="goToPage(n)">{{ n }}</button>
+          }
+        }
+        <button type="button" class="pager__button" aria-label="Další stránka" [disabled]="page === pageCount" (click)="goToPage(page + 1)">
+          <app-icon class="pager__icon" name="chevron-right"></app-icon>
+        </button>
+      </nav>
+    }
 
   </div>
 </div>

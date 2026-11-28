@@ -1,8 +1,5 @@
 @use "../../styles/tokens" as *;
 
-.pager {
-  text-align: center;
-}
 
 .status {
   display: flex;
@@ -226,4 +223,182 @@
   .catalog__results {
     flex-basis: 100%;
   }
+}
+
+// Results: cards with 12 px between them (design)
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+// Results header: count, child datasets, sort (design)
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 0 16px;
+}
+
+.results-head__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.results-head__count {
+  min-height: 27px;
+  margin: 0;
+  @include type(body-large);
+  color: token("color-text");
+  text-align: left;
+
+  strong {
+    font-weight: 700;
+    color: token("color-heading");
+  }
+}
+
+.results-head__children {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  @include type(body-medium);
+  color: token("color-text");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover {
+    background: token("color-hover-bg");
+  }
+}
+
+.results-head__check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: token("color-primary");
+  cursor: pointer;
+}
+
+.results-head__hidden {
+  color: token("color-text-subtle");
+}
+
+.results-head__sort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  label {
+    @include type(body-small);
+    color: token("color-text-muted");
+    white-space: nowrap;
+  }
+}
+
+.results-head__select {
+  min-width: 220px;
+  height: 44px;
+  padding: 0 12px;
+  @include type(body-medium);
+  color: token("color-text");
+  background: token("color-bg");
+  border: 1px solid token("color-border-strong");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover {
+    border-color: token("color-border-input-hover");
+  }
+}
+
+// Empty result (design: dashed box)
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 32px;
+  border: 1px dashed token("color-border-strong");
+  border-radius: token("radius-card");
+}
+
+.empty__title {
+  margin: 0;
+  @include type(title-large);
+  color: token("color-heading-alt");
+}
+
+.empty__text {
+  margin: 0;
+  @include type(body-medium);
+  color: token("color-text-muted");
+  text-align: left;
+}
+
+// Pagination (design): 44 px buttons, the current page filled
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pager__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  @include type(label-large);
+  color: token("color-link");
+  background: token("color-bg");
+  border: 1px solid token("color-border");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.pager__button--current) {
+    background: token("color-outline-hover");
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.pager__button--current {
+  color: token("color-on-primary");
+  background: token("color-primary");
+  border-color: token("color-primary");
+  cursor: default;
+}
+
+.pager__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.pager__icon--prev {
+  transform: rotate(180deg);
+}
+
+.pager__gap {
+  min-width: 20px;
+  color: token("color-text-subtle");
+  text-align: center;
 }

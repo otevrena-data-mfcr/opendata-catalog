@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { SLOW_AFTER_MS } from 'app/app.component';
 import { Facet } from 'app/components/filter-panel/filter-panel.component';
-import { Dataset } from 'app/schema';
-import { CatalogService, DatasetFilter, DatasetQueryOptions, FacetCounts, FacetKey } from 'app/services/catalog.service';
+import { CatalogService, DatasetFilter, DatasetListItem, DatasetQueryOptions, FacetCounts, FacetKey } from 'app/services/catalog.service';
 import { ConfigService } from 'app/services/config.service';
 import { CATALOG_PEREX, CATALOG_TITLE, PageHeaderService } from 'app/services/page-header.service';
 
@@ -23,6 +22,14 @@ const FACETS: { key: FacetKey, label: string, chipLabel: string, searchLabel?: s
 /** URL (matrix) parameters of the filters; several values are separated by commas */
 const URL_PARAMS: Record<FacetKey, string> = { themes: "theme", publishers: "publisher", formats: "format" };
 
+export type SortOrder = "az" | "za";
+
+/** What the URL holds: the filter, the page and the sort order */
+type ListState = DatasetFilter & { page: number, sort: SortOrder };
+
+/** Changes of these mean a new search: back to page 1 and child datasets shown (see expectedHideChild) */
+const FILTER_KEYS: (keyof DatasetFilter)[] = ["search", "themes", "publishers", "formats", "keyword"];
+
 @Component({
   selector: 'app-dataset-list',
   templateUrl: './dataset-list.component.html',
@@ -32,10 +39,14 @@ const URL_PARAMS: Record<FacetKey, string> = { themes: "theme", publishers: "pub
   },
   standalone: false
 })
+/** Sort orders of the list (design: "Řadit podle"); "Naposledy aktualizované" needs dates in the data */
 export class DatasetListComponent implements OnInit {
 
-  datasets: Partial<Dataset>[] = [];
+  datasets: DatasetListItem[] = [];
   count: number = 0;
+
+  /** Matching child datasets that are hidden ("skryto N") */
+  hiddenCount = 0;
 
   /** Values of each facet with their labels, in a stable order (most datasets first) */
   values: Record<FacetKey, FilterValue[]>;
@@ -45,12 +56,13 @@ export class DatasetListComponent implements OnInit {
 
   filter: DatasetFilter;
 
+  page = 1;
+  sort: SortOrder = "az";
+
+  /** Datasets per page */
   limit = 20;
 
   loading: boolean = false;
-
-  /** Loading the next page ("Načíst další"), the loaded datasets stay visible */
-  loadingMore = false;
 
   /** The loading takes longer than SLOW_AFTER_MS */
   slow = false;
@@ -60,9 +72,12 @@ export class DatasetListComponent implements OnInit {
   /** Mobile: the filter panel is open */
   filtersOpen = false;
 
-  /** Filter panel and active filters (chips), recomputed by refresh() when the filter or counts change */
+  /** Filter panel, active filters (chips) and page links, recomputed by refresh() */
   facets: Facet[] = [];
   chips: { label: string, remove: () => void }[] = [];
+  pages: (number | null)[] = [];
+
+  @ViewChild("results") resultsEl?: ElementRef<HTMLElement>;
 
   /** Number of the latest request; answers to older requests (previous filter) are ignored */
   private request = 0;
@@ -94,61 +109,78 @@ export class DatasetListComponent implements OnInit {
 
       const list = (name: string) => (<string>params[name] || "").split(",").filter(Boolean);
 
-      this.filter = {
+      const filter: DatasetFilter = {
         themes: list(URL_PARAMS.themes),
         publishers: list(URL_PARAMS.publishers),
         formats: list(URL_PARAMS.formats),
         keyword: <string>params["keyword"] || undefined,
         search: <string>params["search"] || undefined,
-        hideChild: params["hideChild"] !== undefined
-          ? (<string>params["hideChild"] === "true" || params["hideChild"] === true)
-          : this.config.config.hideChild,
       };
+      filter.hideChild = params["hideChild"] !== undefined
+        ? (<string>params["hideChild"] === "true" || params["hideChild"] === true)
+        : this.expectedHideChild(filter);
+
+      const pageChanged = this.page !== (Number(params["page"]) || 1);
+      this.filter = filter;
+      this.page = Math.max(1, Math.floor(Number(params["page"]) || 1));
+      this.sort = params["sort"] === "za" ? "za" : "az";
 
       this.refresh();
       this.loadDatasets();
+      if (pageChanged) this.scrollToResults();
     });
   }
 
-  async loadDatasets(more = false) {
+  /**
+   * Child datasets (parts of series) are hidden while browsing (attribute hide-child), but shown
+   * when searching or filtering: most datasets are parts of series and the themes and texts are
+   * on them, so a search among the top-level datasets only would miss most of them. The user can
+   * hide them again; the next change of the search or filters shows them again.
+   */
+  private expectedHideChild(filter: DatasetFilter) {
+    return this.hasFilter(filter) ? false : this.config.config.hideChild;
+  }
+
+  private hasFilter(filter: DatasetFilter) {
+    return !!(filter.search || filter.keyword || filter.themes?.length || filter.publishers?.length || filter.formats?.length);
+  }
+
+  async loadDatasets() {
 
     const request = ++this.request;
 
     this.loading = true;
-    this.loadingMore = more;
     this.error = false;
     this.slow = false;
     const slowTimer = setTimeout(() => this.slow = true, SLOW_AFTER_MS);
 
-    if (!more) {
-      this.datasets = [];
-      this.count = 0;
-    }
+    this.datasets = [];
+    this.count = 0;
+    this.hiddenCount = 0;
 
     const query: DatasetQueryOptions = {
       filter: this.filter,
       limit: this.limit,
-      offset: more ? this.datasets.length : 0,
-      order: "title",
+      offset: (this.page - 1) * this.limit,
+      order: this.sort === "za" ? "title-desc" : "title",
     };
 
-    // Live counts of the filter values, in parallel; without them the panel keeps the last ones
-    if (!more) {
-      this.catalog.getFacetCounts(this.filter)
-        .then(counts => { if (request === this.request) { this.facetCounts = counts; this.refresh(); } })
-        .catch(err => console.error("Opendata Catalog: loading filter counts failed", err));
-    }
+    // Live counts of the filter values, in parallel; without them the panel keeps the last ones.
+    // Counted with child datasets: choosing a value shows them (expectedHideChild), so the count
+    // says how many results the click gives.
+    this.catalog.getFacetCounts({ ...this.filter, hideChild: false })
+      .then(counts => { if (request === this.request) { this.facetCounts = counts; this.refresh(); } })
+      .catch(err => console.error("Opendata Catalog: loading filter counts failed", err));
 
     try {
       const result = await this.catalog.findDatasets(query);
 
       if (request !== this.request) return; // the filter changed meanwhile, a newer request is running
 
-      if (more) this.datasets.push(...result.datasets);
-      else {
-        this.datasets = result.datasets;
-        this.count = result.count;
-      }
+      this.datasets = result.datasets;
+      this.count = result.count;
+      this.hiddenCount = result.hiddenCount;
+      this.refresh();
     }
     catch (err) {
       if (request !== this.request) return;
@@ -161,13 +193,14 @@ export class DatasetListComponent implements OnInit {
     }
   }
 
-  // --- Filter panel ----------------------------------------------------------------------
-
-  /** Recomputes the filter panel and the chips */
+  /** Recomputes the filter panel, the chips and the page links */
   private refresh() {
     this.facets = this.buildFacets();
     this.chips = this.buildChips();
+    this.pages = this.buildPages();
   }
+
+  // --- Filter panel ----------------------------------------------------------------------
 
   private buildFacets(): Facet[] {
     return FACETS
@@ -227,7 +260,7 @@ export class DatasetListComponent implements OnInit {
     return (this.filter.themes?.length || 0) + (this.filter.publishers?.length || 0) + (this.filter.formats?.length || 0) + (this.filter.keyword ? 1 : 0);
   }
 
-  // --- Search ----------------------------------------------------------------------------
+  // --- Search, child datasets, sort ------------------------------------------------------
 
   /** Search form: a new history entry, so the back button returns to the previous results */
   search(query: string) {
@@ -241,23 +274,78 @@ export class DatasetListComponent implements OnInit {
     if (!query.trim() && this.filter.search) this.search("");
   }
 
+  /** "Zobrazit i dílčí datové sady" */
+  toggleChildren(show: boolean) {
+    this.navigate({ hideChild: !show }, true);
+  }
+
+  sortBy(sort: string) {
+    this.navigate({ sort: sort === "za" ? "za" : "az" }, true);
+  }
+
+  // --- Pages -------------------------------------------------------------------------------
+
+  get pageCount() {
+    return Math.max(1, Math.ceil(this.count / this.limit));
+  }
+
+  /**
+   * Page links: the first and last page, the current one and two around it; null = "…".
+   * 59 pages, page 7: 1 … 5 6 7 8 9 … 59 (all pages when there are at most 9).
+   */
+  private buildPages(): (number | null)[] {
+    const last = this.pageCount;
+    if (last <= 9) return Array.from({ length: last }, (_, i) => i + 1);
+    const from = Math.max(2, Math.min(this.page - 2, last - 5));
+    const to = Math.min(last - 1, Math.max(this.page + 2, 6));
+    const pages: (number | null)[] = [1];
+    if (from > 2) pages.push(null);
+    for (let n = from; n <= to; n++) pages.push(n);
+    if (to < last - 1) pages.push(null);
+    pages.push(last);
+    return pages;
+  }
+
+  /** A new history entry: "back" returns to the previous page */
+  goToPage(page: number) {
+    if (page < 1 || page > this.pageCount || page === this.page) return;
+    this.navigate({ page });
+  }
+
+  /** After a page change, the top of the results is in view (the filter panel stays where it is) */
+  private scrollToResults() {
+    setTimeout(() => {
+      const el = this.resultsEl?.nativeElement;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    });
+  }
+
   // --- URL ---------------------------------------------------------------------------------
 
-  /** Link to the list with a changed filter (matrix parameters, e.g. #/datasets;theme=…;search=…) */
-  getFilterLink(change: Partial<DatasetFilter> = {}): any[] {
-    const filter = { ...this.filter, ...change };
+  /**
+   * Link to the list with a change (matrix parameters, e.g. #/datasets;theme=…;search=…;page=2).
+   * A change of the search or filters starts again on page 1 with child datasets shown
+   * (expectedHideChild); other changes (sort, child datasets) go to page 1 too.
+   */
+  getFilterLink(change: Partial<ListState> = {}): any[] {
+    const next: ListState = { ...this.filter, page: this.page, sort: this.sort, ...change };
+    if (!("page" in change)) next.page = 1;
+    if (FILTER_KEYS.some(key => key in change)) next.hideChild = this.expectedHideChild(next);
+
     const params: Params = {};
     for (const key of Object.keys(URL_PARAMS) as FacetKey[]) {
-      if (filter[key]?.length) params[URL_PARAMS[key]] = filter[key]!.join(",");
+      if (next[key]?.length) params[URL_PARAMS[key]] = next[key]!.join(",");
     }
-    if (filter.keyword) params["keyword"] = filter.keyword;
-    if (filter.search) params["search"] = filter.search;
-    if (filter.hideChild !== this.config.config.hideChild) params["hideChild"] = String(filter.hideChild);
+    if (next.keyword) params["keyword"] = next.keyword;
+    if (next.search) params["search"] = next.search;
+    if (next.hideChild !== this.expectedHideChild(next)) params["hideChild"] = String(next.hideChild);
+    if (next.sort !== "az") params["sort"] = next.sort;
+    if (next.page > 1) params["page"] = String(next.page);
     return ["./", params];
   }
 
   /** replace: filter clicks replace the history entry, so "back" leaves the list (not every click) */
-  private navigate(change: Partial<DatasetFilter>, replace = false) {
+  private navigate(change: Partial<ListState>, replace = false) {
     this.router.navigate(this.getFilterLink(change), { replaceUrl: replace });
   }
 
