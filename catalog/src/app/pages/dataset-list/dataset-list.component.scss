@@ -252,6 +252,9 @@
 }
 
 .results-head__count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-height: 27px;
   margin: 0;
   @include type(body-large);
@@ -401,4 +404,37 @@
   min-width: 20px;
   color: token("color-text-subtle");
   text-align: center;
+}
+
+// Updating: the old results stay, dimmed (design: KatalogStavy.dc.html, state 2)
+.results--updating,
+.pager--updating {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+@keyframes catalog-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// The gov.cz loader icon, as in the loading message (message.component)
+.results-head__spinner {
+  width: 18px;
+  height: 18px;
+  color: token("color-link");
+  animation: catalog-spin 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-head__spinner {
+    animation: none;
+  }
+
+  .results--updating,
+  .pager--updating {
+    transition: none;
+  }
 }

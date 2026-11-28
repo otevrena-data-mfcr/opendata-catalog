@@ -64,6 +64,13 @@ export class DatasetListComponent implements OnInit {
 
   loading: boolean = false;
 
+  /**
+   * Loading with results on the screen (another filter, page or sort): the old results stay,
+   * dimmed, with a spinner at the count (design: KatalogStavy.dc.html, state 2), so the page
+   * doesn't flash. Without results (first load) the skeleton cards show instead.
+   */
+  updating = false;
+
   /** The loading takes longer than SLOW_AFTER_MS */
   slow = false;
 
@@ -150,13 +157,16 @@ export class DatasetListComponent implements OnInit {
     const request = ++this.request;
 
     this.loading = true;
+    this.updating = this.datasets.length > 0 && !this.error;
     this.error = false;
     this.slow = false;
     const slowTimer = setTimeout(() => this.slow = true, SLOW_AFTER_MS);
 
-    this.datasets = [];
-    this.count = 0;
-    this.hiddenCount = 0;
+    if (!this.updating) {
+      this.datasets = [];
+      this.count = 0;
+      this.hiddenCount = 0;
+    }
 
     const query: DatasetQueryOptions = {
       filter: this.filter,
@@ -186,10 +196,15 @@ export class DatasetListComponent implements OnInit {
       if (request !== this.request) return;
       console.error("Opendata Catalog: loading datasets failed", err);
       this.error = true;
+      this.datasets = [];
+      this.count = 0;
     }
     finally {
       clearTimeout(slowTimer);
-      if (request === this.request) this.loading = false;
+      if (request === this.request) {
+        this.loading = false;
+        this.updating = false;
+      }
     }
   }
 

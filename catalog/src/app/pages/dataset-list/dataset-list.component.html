@@ -42,14 +42,17 @@
     <div class="results-head">
       <div class="results-head__info">
         <p class="results-head__count" role="status">
-          @if (!loading && !error) {
+          @if (updating) {
+            <app-icon class="results-head__spinner" name="loader"></app-icon>
+            {{ slow ? "Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…" : "Aktualizujeme výsledky…" }}
+          } @else if (!loading && !error) {
             Nalezeno <strong>{{ count }}</strong> {{ datasetsLabel(count) }}@if (filter.search) { pro „{{ filter.search }}“}
           }
         </p>
         <label class="results-head__children">
           <input type="checkbox" class="results-head__check" [checked]="!filter.hideChild" (change)="toggleChildren($any($event.target).checked)">
           Zobrazit i dílčí datové sady
-          @if (hiddenCount > 0) {
+          @if (hiddenCount > 0 && !updating) {
             <span class="results-head__hidden">(skryto {{ hiddenCount }})</span>
           }
         </label>
@@ -74,14 +77,14 @@
     }
 
     @if (datasets.length) {
-      <ul class="results">
+      <ul class="results" [class.results--updating]="updating" [attr.aria-busy]="updating">
         @for (dataset of datasets; track dataset.iri) {
           <li><app-dataset-result [dataset]="dataset"></app-dataset-result></li>
         }
       </ul>
     }
 
-    @if (loading) {
+    @if (loading && !updating) {
       <div class="status">
         <app-message loading role="status">
           @if (!slow) {
@@ -101,8 +104,8 @@
       </div>
     }
 
-    @if (!loading && !error && pageCount > 1) {
-      <nav class="pager" aria-label="Stránkování">
+    @if ((!loading || updating) && !error && pageCount > 1) {
+      <nav class="pager" [class.pager--updating]="updating" aria-label="Stránkování">
         <button type="button" class="pager__button" aria-label="Předchozí stránka" [disabled]="page === 1" (click)="goToPage(page - 1)">
           <app-icon class="pager__icon pager__icon--prev" name="chevron-right"></app-icon>
         </button>
