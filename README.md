@@ -22,6 +22,7 @@ Katalog se nastavuje atributy prvku `<opendata-catalog>`:
 | `cors-gateway` | žádná | Brána pro soubory bez CORS (datum změny, velikost, náhled), např. `https://example.com/gateway/`. |
 | `hide-child` | `false` | `true` ukáže při procházení výpisu jen hlavní datové sady (bez částí řad). Jakmile návštěvník hledá nebo filtruje, zobrazí se všechny odpovídající datové sady včetně částí; skrýt je může zaškrtávátkem „Zobrazit i dílčí datové sady“. |
 | `themes-prefix` | všechna témata | Zobrazí jen témata, jejichž IRI začíná touto adresou. |
+| `contact-email` | žádný | E-mail, který katalog nabídne v chybové hlášce, když se data nepodaří načíst: „Pokud potíže trvají, napište nám na …“. Bez něj hláška kontakt neobsahuje. Od verze 2.0. |
 | `page-header` | `true` | `false` skryje záhlaví katalogu (drobečkovou navigaci, nadpis a perex), když ho zobrazuje váš web (viz [Záhlaví stránky](#záhlaví-stránky)). Od verze 2.0. |
 
 #### Záhlaví stránky

@@ -97,13 +97,7 @@
 
     @if (error) {
       <div class="status">
-        <app-message type="warning" role="alert">
-          <p>Datové sady se teď nepodařilo načíst. Zkuste to prosím později.</p>
-          <button type="button" class="button button--outline" (click)="loadDatasets()">
-            <app-icon class="icon" name="arrow-repeat"></app-icon>
-            Zkusit znovu
-          </button>
-        </app-message>
+        <app-load-error what="Datové sady" (retry)="loadDatasets()"></app-load-error>
       </div>
     }
 

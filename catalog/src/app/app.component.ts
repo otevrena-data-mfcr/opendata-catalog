@@ -67,6 +67,11 @@ export class AppComponent implements OnInit {
   @Input("themes-prefix") themesPrefix?: string;
 
   /**
+   * Contact e-mail for the error messages: "Pokud potíže trvají, napište nám na …"
+   */
+  @Input("contact-email") contactEmail?: string;
+
+  /**
    * "false" hides the catalog's own page header (breadcrumbs, title, perex), for a website that
    * shows them in its own page header (from the "page-header-change" event)
    */
@@ -124,6 +129,7 @@ export class AppComponent implements OnInit {
       corsGateway: this.corsGateway,
       hideChild: this.hideChild ? !!JSON.parse(this.hideChild) : false,
       themesPrefix: this.themesPrefix,
+      contactEmail: this.contactEmail?.trim() || undefined,
     };
 
     this.initApp(config);

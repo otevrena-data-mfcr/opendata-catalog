@@ -15,13 +15,7 @@
   }
   @case ('error') {
     <div class="catalog-status">
-      <app-message type="warning" role="alert">
-        <p>Katalog datových sad se teď nepodařilo načíst. Zkuste to prosím později.</p>
-        <button type="button" class="button button--outline" (click)="load()">
-          <app-icon class="icon" name="arrow-repeat"></app-icon>
-          Zkusit znovu
-        </button>
-      </app-message>
+      <app-load-error what="Katalog datových sad" (retry)="load()"></app-load-error>
     </div>
   }
 }

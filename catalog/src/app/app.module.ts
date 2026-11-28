@@ -26,6 +26,7 @@ import { DistributionLicenseComponent } from './components/distribution-license/
 import { DatasetCardComponent } from './components/dataset-card/dataset-card.component';
 import { PageHeaderComponent } from './components/page-header/page-header.component';
 import { IconComponent } from './components/icon/icon.component';
+import { LoadErrorComponent } from './components/load-error/load-error.component';
 import { MessageComponent } from './components/message/message.component';
 import { SkeletonListComponent } from './components/skeleton-list/skeleton-list.component';
 
@@ -48,7 +49,8 @@ import { PrettyBytesPipe } from './pipes/pretty-bytes.pipe';
         DistributionMetadataComponent,
         DistributionLicenseComponent,
         PageHeaderComponent,
-    IconComponent,
+        IconComponent,
+        LoadErrorComponent,
         MessageComponent,
         SkeletonListComponent,
     ],

@@ -14,13 +14,7 @@
 
 @if (error) {
   <div class="status">
-    <app-message type="warning" role="alert">
-      <p>Datovou sadu se teď nepodařilo načíst. Zkuste to prosím později nebo se vraťte do <a routerLink="/">katalogu datových sad</a>.</p>
-      <button type="button" class="button button--outline" (click)="retry()">
-        <app-icon class="icon" name="arrow-repeat"></app-icon>
-        Zkusit znovu
-      </button>
-    </app-message>
+    <app-load-error what="Datovou sadu" [backLink]="true" (retry)="retry()"></app-load-error>
   </div>
 }
 
