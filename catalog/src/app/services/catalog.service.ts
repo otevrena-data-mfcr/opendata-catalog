@@ -53,6 +53,16 @@ export interface DatasetQueryOptions {
  */
 const FORMAT_PATH = "(^dct:isPartOf)*/dcat:distribution/dct:format";
 
+/** Data services (API) of a dataset, of its own or (a series) of a part, like FORMAT_PATH */
+const SERVICE_PATH = "(^dct:isPartOf)*/dcat:distribution/dcat:accessService";
+
+/**
+ * The "format" API in the filter "Formát dat": datasets with a data service. Not a file format
+ * IRI, so a plain value; in the URL format=api.
+ */
+export const API_FORMAT = "api";
+export const API_FORMAT_LABEL = "API (datová služba)";
+
 enum Prefix {
   dct = "http://purl.org/dc/terms/",
   dcat = "http://www.w3.org/ns/dcat#",
@@ -85,9 +95,25 @@ export class CatalogService {
   async loadFilters() {
     return Promise.all([
       this.getThemes().then(themes => this.themes = themes),
-      this.getFormats().then(formats => this.formats = formats),
+      // File formats and "API (datová služba)", most datasets first
+      Promise.all([this.getFormats(), this.countWithApi()]).then(([formats, api]) => {
+        this.formats = [...formats, { iri: API_FORMAT, label: API_FORMAT_LABEL, count: String(api) }]
+          .sort((a, b) => Number(b.count) - Number(a.count));
+      }),
       this.getPublishers().then(publishers => this.publishers = publishers),
     ]);
+  }
+
+  /** Number of datasets with a data service (API), for the order of the format filter */
+  private async countWithApi() {
+    const query = `${this.createPrefixes(["dct", "dcat"])}
+      SELECT (COUNT(DISTINCT ?iri) AS ?count)
+      WHERE {
+        ?iri a dcat:Dataset .
+        FILTER EXISTS { ?iri ${SERVICE_PATH} ?service }
+        ${this.createPublisherFilter("?iri")}
+      }`;
+    return this.sparql.query<{ count: string }>(query).then(rows => Number(rows[0]?.count ?? 0));
   }
 
   /**
@@ -119,7 +145,16 @@ export class CatalogService {
     };
     anyOf("themes", "dcat:theme", filter.themes);
     anyOf("publishers", "dct:publisher", filter.publishers);
-    anyOf("formats", FORMAT_PATH, filter.formats);
+
+    // Formats: any of the file formats, or a data service (API)
+    if (except !== "formats" && filter.formats?.length) {
+      const fileFormats = filter.formats.filter(format => format !== API_FORMAT);
+      const conditions = [
+        ...(fileFormats.length ? [`EXISTS { ?iri ${FORMAT_PATH} ?formatsValue . VALUES ?formatsValue { ${fileFormats.map(v => `<${v}>`).join(" ")} } }`] : []),
+        ...(filter.formats.includes(API_FORMAT) ? [`EXISTS { ?iri ${SERVICE_PATH} ?formatsService }`] : []),
+      ];
+      query.filter!.push({ condition: conditions.join(" || ") });
+    }
 
     if (filter.keyword) {
       query.where!.push({ s: "?iri", p: "dcat:keyword", o: "?keyword" });
@@ -225,19 +260,28 @@ export class CatalogService {
     }]));
   }
 
-  /** Live counts of the filter values for the current filter (three queries in parallel) */
+  /** Live counts of the filter values for the current filter (four queries in parallel) */
   async getFacetCounts(filter: DatasetFilter): Promise<FacetCounts> {
     const paths: Record<FacetKey, string> = { themes: "dcat:theme", publishers: "dct:publisher", formats: FORMAT_PATH };
 
-    const counts = await Promise.all((Object.keys(paths) as FacetKey[]).map(key => {
+    const facetCounts = (Object.keys(paths) as FacetKey[]).map(key => {
       const query = this.datasetQuery(filter, key);
       query.where!.push({ s: "?iri", p: paths[key], o: "?value" });
       const def = { ...query, select: ["?value", "COUNT(DISTINCT ?iri) AS ?count"], group: "?value" };
       return this.sparql.query<{ value: string, count: string }>(buildQuery(def))
         .then(rows => new Map(rows.map(row => [row.value, Number(row.count)])));
-    }));
+    });
 
-    return { themes: counts[0], publishers: counts[1], formats: counts[2] };
+    // "API (datová služba)" in the formats group: datasets with a data service
+    const apiQuery = this.datasetQuery(filter, "formats");
+    apiQuery.filter!.push({ condition: `EXISTS { ?iri ${SERVICE_PATH} ?formatsService }` });
+    const apiCount = this.sparql.query<{ count: string }>(buildQuery({ ...apiQuery, select: ["COUNT(DISTINCT ?iri) AS ?count"] }))
+      .then(rows => Number(rows[0]?.count ?? 0));
+
+    const [[themes, publishers, formats], api] = await Promise.all([Promise.all(facetCounts), apiCount]);
+    formats.set(API_FORMAT, api);
+
+    return { themes, publishers, formats };
   }
 
   async getDocumentType(iri: string): Promise<string | undefined> {
