@@ -195,6 +195,14 @@ Portál (repozitář `opendata-portal`) umí místo vydané verze katalogu nač�
 2. V repozitáři portálu: `CATALOG_DEV=1 docker compose up` (portál na portu 4000, nastavení v `_config_catalog_dev.yml`).
 3. Otevřete http://localhost:4000/catalog/. Po změně v katalogu se stránka portálu sama načte znovu.
 
+#### Testy
+
+Testy logiky (hledání, štítky formátů) ve složce `catalog/src/app/lib/*.spec.ts`, spuštění ve složce `catalog`:
+```sh
+npm test -- --watch=false --browsers=ChromeHeadless
+```
+Potřebují Chrome; jinou cestu k němu nastavíte proměnnou `CHROME_BIN`.
+
 #### Sestavení balíčku
 
 V kořeni projektu (výsledek je `package/catalog.js`, jeden skript pro vložení do stránky):
