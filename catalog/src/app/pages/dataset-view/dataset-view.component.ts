@@ -12,6 +12,18 @@ import { fold } from 'app/lib/search';
 
 
 
+/** Origin and the last part of the path of an address (…/pruvodce-daty/monitor/ -> monitor) */
+function parseUrl(address: string): { origin: string, slug: string } | null {
+  try {
+    const url = new URL(address);
+    const slug = decodeURIComponent(url.pathname.split("/").filter(Boolean).pop() ?? "").replace(/\.html$/, "");
+    return slug ? { origin: url.origin, slug } : null;
+  }
+  catch {
+    return null;
+  }
+}
+
 @Component({
     selector: 'app-dataset-view',
     templateUrl: './dataset-view.component.html',
@@ -120,6 +132,25 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
       clearTimeout(slowTimer);
       if (request === this.request) this.loading = false;
     }
+  }
+
+  /**
+   * The documentation is an article of the portal's Průvodce daty: the portal links each dataset
+   * to its article twice (opendata-portal/topic-dataset.ttl), as a theme (…/topics/monitor) and
+   * as foaf:page (the article, …/topics/monitor or …/pruvodce-daty/monitor/). Same site and the
+   * same last part of the address as a theme: the card "Více o těchto datech v Průvodci daty"
+   * with the theme's title instead of "Otevřít dokumentaci" (design: Detail.dc.html).
+   */
+  get guideArticle(): { url: string, title: string } | null {
+    const url = this.dataset?.documentation;
+    if (!url) return null;
+    const doc = parseUrl(url);
+    if (!doc) return null;
+    const theme = this.dataset!.themes.find(theme => {
+      const iri = parseUrl(theme.iri);
+      return iri && iri.origin === doc.origin && iri.slug === doc.slug;
+    });
+    return theme ? { url, title: theme.title } : null;
   }
 
   /** The series this dataset belongs to (the closest parent), for "Součást: …" */

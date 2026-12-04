@@ -29,7 +29,7 @@
       </a>
     }
     <div class="summary__meta">
-      @if (dataset.documentation) {
+      @if (dataset.documentation && !guideArticle) {
         <a class="button button--outline" [href]="dataset.documentation" target="_blank" rel="noopener">
           Otevřít dokumentaci
           <app-icon class="icon" name="box-arrow-up-right"></app-icon>
@@ -54,6 +54,16 @@
         </span>
       }
     </div>
+    @if (guideArticle; as article) {
+      <a class="guide-link" [href]="article.url">
+        <span class="guide-link__icon"><app-icon name="journal-text"></app-icon></span>
+        <span class="guide-link__text">
+          <span class="guide-link__label">Více o těchto datech v Průvodci daty</span>
+          <span class="guide-link__title">{{ article.title }}</span>
+        </span>
+        <app-icon class="guide-link__arrow" name="arrow-right"></app-icon>
+      </a>
+    }
   </div>
 
   <div class="detail">

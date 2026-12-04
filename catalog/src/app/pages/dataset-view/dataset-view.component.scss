@@ -64,6 +64,84 @@
   height: 16px;
 }
 
+// "Více o těchto datech v Průvodci daty" (design: Detail.dc.html, article-link)
+.guide-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px 20px;
+  color: token("color-text");
+  text-decoration: none;
+  background: token("color-card");
+  border: 1px solid token("color-border-soft");
+  border-radius: token("radius-box");
+  transition: box-shadow 0.15s, border-color 0.15s;
+
+  &:hover {
+    border-color: token("color-link");
+    box-shadow: token("shadow-card-hover");
+
+    .guide-link__title {
+      text-decoration: underline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.guide-link__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: token("color-link");
+  background: token("color-bg-accent-soft");
+  border-radius: 50%;
+
+  app-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.guide-link__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.guide-link__label {
+  @include type(body-small);
+  color: token("color-text-muted");
+}
+
+.guide-link__title {
+  @include type(title-medium);
+  color: token("color-heading-alt");
+}
+
+.guide-link__arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: token("color-link");
+}
+
+// As wide as the main column below it (.detail: the metadata column 400px + gap 40px)
+@media (min-width: 1001px) {
+  .guide-link {
+    max-width: calc(100% - 440px);
+  }
+}
+
 // --- Files and metadata ------------------------------------------------------------------
 .detail {
   display: flex;
