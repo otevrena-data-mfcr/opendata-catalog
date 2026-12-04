@@ -63,6 +63,15 @@ const SERVICE_PATH = "(^dct:isPartOf)*/dcat:distribution/dcat:accessService";
 export const API_FORMAT = "api";
 export const API_FORMAT_LABEL = "API (datová služba)";
 
+/**
+ * Label of the update frequency (dct:accrualPeriodicity, EU vocabulary "frequency"). "nikdy"
+ * (NEVER: closed data, e.g. one period of a MONITOR series) sounds like nobody maintains the
+ * data, so it says what it means.
+ */
+function periodicityLabel(label?: string): string | undefined {
+  return label === "nikdy" ? "neaktualizuje se (uzavřená data)" : label;
+}
+
 enum Prefix {
   dct = "http://purl.org/dc/terms/",
   dcat = "http://www.w3.org/ns/dcat#",
@@ -408,6 +417,7 @@ export class CatalogService {
     return {
       iri,
       ...dataset,
+      accrualPeriodicity: periodicityLabel(dataset.accrualPeriodicity),
       keywords,
       themes,
       distributions,
