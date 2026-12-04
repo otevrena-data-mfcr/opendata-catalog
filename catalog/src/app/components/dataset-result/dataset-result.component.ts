@@ -9,9 +9,9 @@ import { DatasetListItem } from 'app/services/catalog.service';
  * A series has the label "Soubor N datových sad" and the formats of its parts.
  *
  * variant="part": a part of a series on the series' page (design: Nadrazena.dc.html): no "Součást";
- * format tags only if the part has its own files (parts of MONITOR series often share a title and
- * differ only in format); a part that is a series itself has the label "Obsahuje další datové
- * sady" and no tags.
+ * a part that is a series itself has the label "Obsahuje další datové sady". Format tags as in the
+ * list (the design has none here, but parts of MONITOR series often share a title and differ only
+ * in format; a series shows the formats of its parts, for consistency with the list).
  */
 @Component({
   selector: 'app-dataset-result',

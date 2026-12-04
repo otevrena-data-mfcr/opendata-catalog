@@ -15,8 +15,8 @@
     }
   </span>
   <span class="card__side">
-    <!-- On a series' page only the parts with their own files have tags (a part that is a series has none) -->
-    @if (variant === "list" || !isSeries) {
+    <!-- Format tags everywhere; a series has the formats of its parts (as in the list) -->
+    @if (tags.length) {
       <span class="card__tags">
         @for (tag of tags; track tag.label) {
           <span class="format-tag format-tag--{{ tag.group }}">{{ tag.label }}</span>
