@@ -121,6 +121,15 @@
   gap: 8px;
 }
 
+// A link inside the sentence: underlined, colour alone isn't enough (WCAG 1.4.1)
+.terms__link {
+  text-decoration: underline;
+
+  &:hover {
+    color: token("color-heading-alt");
+  }
+}
+
 .terms__icon {
   flex: none;
   width: 16px;

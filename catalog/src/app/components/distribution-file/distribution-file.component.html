@@ -55,7 +55,7 @@
                     <app-icon class="terms__info-icon" name="info-circle"></app-icon>
                   </a>
                 } @else {
-                  <a [href]="term.href" target="_blank" rel="noopener">{{ term.linkText }}</a>
+                  <a class="terms__link" [href]="term.href" target="_blank" rel="noopener">{{ term.linkText }}</a>
                 }
               </span>
             </li>
