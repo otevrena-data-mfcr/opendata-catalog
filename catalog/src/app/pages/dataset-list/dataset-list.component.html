@@ -39,6 +39,17 @@
 
   <div class="catalog__results" #results>
 
+    @if (filter.view) {
+      <div class="view-switch" role="group" aria-label="Zobrazit">
+        <button type="button" class="view-switch__button" [attr.aria-pressed]="filter.view === 'series'" (click)="setView('series')">
+          Řady datových sad a samostatné sady@if (viewCounts.series !== undefined && !updating) { ({{ viewCounts.series }})}
+        </button>
+        <button type="button" class="view-switch__button" [attr.aria-pressed]="filter.view === 'datasets'" (click)="setView('datasets')">
+          Jednotlivé datové sady@if (viewCounts.datasets !== undefined && !updating) { ({{ viewCounts.datasets }})}
+        </button>
+      </div>
+    }
+
     <div class="results-head">
       <div class="results-head__info">
         <p class="results-head__count" role="status">
@@ -49,13 +60,6 @@
             Nalezeno <strong>{{ count }}</strong> {{ datasetsLabel(count) }}@if (filter.search) { pro „{{ filter.search }}“}
           }
         </p>
-        <label class="results-head__children">
-          <input type="checkbox" class="results-head__check" [checked]="!filter.hideChild" (change)="toggleChildren($any($event.target).checked)">
-          Zobrazit i dílčí datové sady
-          @if (hiddenCount > 0 && !updating) {
-            <span class="results-head__hidden">(skryto {{ hiddenCount }})</span>
-          }
-        </label>
       </div>
       <div class="results-head__sort">
         <label for="catalog-sort">Řadit podle</label>
@@ -65,6 +69,29 @@
         </select>
       </div>
     </div>
+
+    @if (showSeries && series.length) {
+      <section class="series-block" aria-labelledby="catalog-series-title">
+        <h2 class="series-block__title" id="catalog-series-title">Odpovídající řady datových sad ({{ seriesCount }})</h2>
+        <ul class="series-block__list">
+          @for (item of (seriesExpanded ? series : series.slice(0, seriesShown)); track item.iri) {
+            <li class="series-block__item">
+              <span>
+                @if (item.parentTitle) {
+                  <span class="series-block__parent">{{ item.parentTitle }} › </span>
+                }<a class="series-block__link" [routerLink]="['/datasets', item.iri]">{{ item.title }}</a>
+              </span>
+              <span class="series-block__parts">{{ item.parts }} {{ datasetsLabel(item.parts) }}</span>
+            </li>
+          }
+        </ul>
+        @if (series.length > seriesShown) {
+          <button type="button" class="series-block__more" [attr.aria-expanded]="seriesExpanded" (click)="seriesExpanded = !seriesExpanded">
+            {{ seriesExpanded ? "Zobrazit méně" : "Zobrazit všechny (" + series.length + ")" }}
+          </button>
+        }
+      </section>
+    }
 
     @if (!loading && !error && count == 0) {
       <div class="empty">

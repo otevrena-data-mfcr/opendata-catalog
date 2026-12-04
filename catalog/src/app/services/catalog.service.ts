@@ -16,9 +16,26 @@ export interface DatasetFilter {
   formats?: string[];
   /** Not in the filter panel (design), but the keyword links on the dataset page use it */
   keyword?: string;
-  hideChild?: boolean;
+  /** Which datasets the list shows (DatasetView); none = all */
+  view?: DatasetView;
   /** Full-text query: every word in the title or description (app/lib/search.ts) */
   search?: string;
+}
+
+/**
+ * The two views of the list: "series" = series and stand-alone datasets (top level, nothing
+ * that is a part of a series), "datasets" = single datasets (no series, the parts at any depth).
+ * Stand-alone datasets are in both. A series matches by itself (its title, description, themes)
+ * and by the formats of its parts (FORMAT_PATH).
+ */
+export type DatasetView = "series" | "datasets";
+
+/** A series of the block "Odpovídající řady" */
+export interface SeriesItem {
+  iri: string;
+  title: string;
+  parentTitle?: string;
+  parts: number;
 }
 
 export type FacetKey = "themes" | "publishers" | "formats";
@@ -94,6 +111,9 @@ export class CatalogService {
   formats: { iri: string, label: string, count: string }[] = [];
   publishers: { iri: string, label: string, count: string }[] = [];
 
+  /** The catalog has series (datasets with parts); without them the list has one view only */
+  hasSeries = false;
+
   lang: string = "cs";
 
   constructor(
@@ -110,6 +130,9 @@ export class CatalogService {
           .sort((a, b) => Number(b.count) - Number(a.count));
       }),
       this.getPublishers().then(publishers => this.publishers = publishers),
+      this.sparql.query<{ iri: string }>(`${this.createPrefixes(["dct", "dcat"])}
+        SELECT ?iri WHERE { ?part dct:isPartOf ?iri . ${this.createPublisherFilter("?iri")} } LIMIT 1`)
+        .then(rows => this.hasSeries = rows.length > 0),
     ]);
   }
 
@@ -143,7 +166,8 @@ export class CatalogService {
     const stems = filter.search ? searchStems(filter.search) : [];
     if (stems.length) query.filter!.push(searchCondition(stems, ["?title", "?description"]));
 
-    if (filter.hideChild) query.filter!.push({ ne: true, condition: "{ ?iri dct:isPartOf ?isPart }" });
+    if (filter.view === "series") query.filter!.push({ ne: true, condition: "{ ?iri dct:isPartOf ?isPart }" });
+    if (filter.view === "datasets") query.filter!.push({ ne: true, condition: "{ ?viewPart dct:isPartOf ?iri }" });
 
     // One group: the dataset has any of the values (EXISTS, so rows aren't multiplied). Each group
     // has its own variable: inside EXISTS a variable bound outside (?value of getFacetCounts) would
@@ -208,18 +232,21 @@ export class CatalogService {
       datasetsQuery.order = `DESC(${searchCondition(stems, ["?title"])})` + (datasetsQuery.order ? " " + datasetsQuery.order : "");
     }
 
-    // With child datasets hidden: how many of them match too ("skryto N")
-    const countWithChildren = options.filter.hideChild
-      ? { ...this.datasetQuery({ ...options.filter, hideChild: false }), select: ["COUNT(DISTINCT ?iri) AS ?count"] }
+    // The count of the other view, for its switch button
+    const otherView: DatasetView | undefined = options.filter.view === "series" ? "datasets" : options.filter.view === "datasets" ? "series" : undefined;
+    const otherCountQuery = otherView
+      ? { ...this.datasetQuery({ ...options.filter, view: otherView }), select: ["COUNT(DISTINCT ?iri) AS ?count"] }
       : null;
     const countOf = (def: QueryDefinition) => this.sparql.query<{ count: string }>(buildQuery(def)).then(result => Number(result[0]?.count ?? 0));
 
-    const [found, count, total] = await Promise.all([
+    const [found, count, otherCount] = await Promise.all([
       this.sparql.query<Pick<Dataset, "iri" | "title" | "description">>(buildQuery(datasetsQuery)),
       countOf(countQuery),
-      countWithChildren ? countOf(countWithChildren) : Promise.resolve(null),
+      otherCountQuery ? countOf(otherCountQuery) : Promise.resolve(null),
     ]);
-    const hiddenCount = total === null ? 0 : total - count;
+    const viewCounts: Partial<Record<DatasetView, number>> = {};
+    if (options.filter.view) viewCounts[options.filter.view] = count;
+    if (otherView && otherCount !== null) viewCounts[otherView] = otherCount;
 
     // What the cards show: formats, series, parent (one query for the whole page)
     const cards = await this.getDatasetCards(found.map(dataset => dataset.iri));
@@ -230,7 +257,7 @@ export class CatalogService {
       ...cards.get(dataset.iri),
     }));
 
-    return { count, hiddenCount, datasets };
+    return { count, viewCounts, datasets };
   }
 
   /** Formats (a series: of its parts), parent title and number of parts of the given datasets */
@@ -267,6 +294,31 @@ export class CatalogService {
       parentTitle: row.parent || undefined,
       parts: Number(row.parts) || 0,
     }]));
+  }
+
+  /**
+   * Series (datasets with parts, at any depth) matching the search and filters, for the block
+   * "Odpovídající řady" of the view "datasets", which has no series. Up to limit, by title.
+   */
+  async findSeries(filter: DatasetFilter, limit = 100): Promise<{ count: number, series: SeriesItem[] }> {
+    const query = this.datasetQuery({ ...filter, view: undefined });
+    query.filter!.push({ condition: "EXISTS { ?seriesPart dct:isPartOf ?iri }" });
+
+    const title = this.configService.config.ordering === "arq_collation"
+      ? `<http://jena.apache.org/ARQ/function#collation>('${this.lang}', ?title)`
+      : "?title";
+    const listQuery = { ...query, select: ["?iri", "?title"], group: "?iri ?title", order: `ASC(${title})`, limit };
+    const countQuery = { ...query, select: ["COUNT(DISTINCT ?iri) AS ?count"] };
+
+    const [found, count] = await Promise.all([
+      this.sparql.query<{ iri: string, title: string }>(buildQuery(listQuery)),
+      this.sparql.query<{ count: string }>(buildQuery(countQuery)).then(rows => Number(rows[0]?.count ?? 0)),
+    ]);
+    const cards = await this.getDatasetCards(found.map(item => item.iri));
+    return {
+      count,
+      series: found.map(item => ({ iri: item.iri, title: item.title, parentTitle: cards.get(item.iri)?.parentTitle, parts: cards.get(item.iri)?.parts ?? 0 })),
+    };
   }
 
   /** Live counts of the filter values for the current filter (four queries in parallel) */

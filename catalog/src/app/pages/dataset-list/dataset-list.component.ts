@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { SLOW_AFTER_MS } from 'app/app.component';
 import { Facet } from 'app/components/filter-panel/filter-panel.component';
-import { CatalogService, DatasetFilter, DatasetListItem, DatasetQueryOptions, FacetCounts, FacetKey } from 'app/services/catalog.service';
+import { CatalogService, DatasetFilter, DatasetView, SeriesItem, DatasetListItem, DatasetQueryOptions, FacetCounts, FacetKey } from 'app/services/catalog.service';
 import { ConfigService } from 'app/services/config.service';
 import { CATALOG_PEREX, CATALOG_TITLE, PageHeaderService } from 'app/services/page-header.service';
 
@@ -27,7 +27,7 @@ export type SortOrder = "az" | "za";
 /** What the URL holds: the filter, the page and the sort order */
 type ListState = DatasetFilter & { page: number, sort: SortOrder };
 
-/** Changes of these mean a new search: back to page 1 and child datasets shown (see expectedHideChild) */
+/** Changes of these mean a new search: back to page 1 and the view "datasets" (see expectedView) */
 const FILTER_KEYS: (keyof DatasetFilter)[] = ["search", "themes", "publishers", "formats", "keyword"];
 
 @Component({
@@ -45,8 +45,16 @@ export class DatasetListComponent implements OnInit {
   datasets: DatasetListItem[] = [];
   count: number = 0;
 
-  /** Matching child datasets that are hidden ("skryto N") */
-  hiddenCount = 0;
+  /** Number of results of each view, for the switch (known after the first answer) */
+  viewCounts: Partial<Record<DatasetView, number>> = {};
+
+  /** Block "Odpovídající řady": series matching the search and filters (view "datasets") */
+  series: SeriesItem[] = [];
+  seriesCount = 0;
+  seriesExpanded = false;
+
+  /** Series shown before "Zobrazit všechny" */
+  readonly seriesShown = 5;
 
   /** Values of each facet with their labels, in a stable order (most datasets first) */
   values: Record<FacetKey, FilterValue[]>;
@@ -107,7 +115,7 @@ export class DatasetListComponent implements OnInit {
       formats: this.catalog.formats.map(item => ({ value: item.iri, label: item.label })),
     };
 
-    this.filter = { hideChild: config.config.hideChild };
+    this.filter = { view: this.defaultView };
   }
 
   ngOnInit(): void {
@@ -123,9 +131,12 @@ export class DatasetListComponent implements OnInit {
         keyword: <string>params["keyword"] || undefined,
         search: <string>params["search"] || undefined,
       };
-      filter.hideChild = params["hideChild"] !== undefined
-        ? (<string>params["hideChild"] === "true" || params["hideChild"] === true)
-        : this.expectedHideChild(filter);
+      // view=series|datasets; hideChild=true|false of the earlier links (catalog 1.x and before the views)
+      const hideChild = params["hideChild"] === undefined ? undefined : String(params["hideChild"]) === "true";
+      filter.view = params["view"] === "series" || params["view"] === "datasets" ? params["view"]
+        : hideChild !== undefined ? (hideChild ? "series" : "datasets")
+        : this.expectedView(filter);
+      if (!this.catalog.hasSeries) filter.view = undefined;
 
       const pageChanged = this.page !== (Number(params["page"]) || 1);
       this.filter = filter;
@@ -139,13 +150,24 @@ export class DatasetListComponent implements OnInit {
   }
 
   /**
-   * Child datasets (parts of series) are hidden while browsing (attribute hide-child), but shown
-   * when searching or filtering: most datasets are parts of series and the themes and texts are
-   * on them, so a search among the top-level datasets only would miss most of them. The user can
-   * hide them again; the next change of the search or filters shows them again.
+   * The view of the list (DatasetView). Browsing: the attribute hide-child, true = "series"
+   * (the overview). Searching or filtering: "datasets", the single datasets that hold the data;
+   * the matching series are in the block "Odpovídající řady". The user can switch; the next
+   * change of the search or filters goes back to "datasets".
    */
-  private expectedHideChild(filter: DatasetFilter) {
-    return this.hasFilter(filter) ? false : this.config.config.hideChild;
+  private expectedView(filter: DatasetFilter): DatasetView | undefined {
+    if (!this.catalog.hasSeries) return undefined;
+    return this.hasFilter(filter) ? "datasets" : this.defaultView;
+  }
+
+  private get defaultView(): DatasetView | undefined {
+    if (!this.catalog.hasSeries) return undefined;
+    return this.config.config.hideChild ? "series" : "datasets";
+  }
+
+  /** The block "Odpovídající řady": the view "datasets" with a search or filter, on page 1 */
+  get showSeries() {
+    return this.filter.view === "datasets" && this.hasFilter(this.filter) && this.page === 1;
   }
 
   private hasFilter(filter: DatasetFilter) {
@@ -165,7 +187,7 @@ export class DatasetListComponent implements OnInit {
     if (!this.updating) {
       this.datasets = [];
       this.count = 0;
-      this.hiddenCount = 0;
+      this.viewCounts = {};
     }
 
     const query: DatasetQueryOptions = {
@@ -176,11 +198,34 @@ export class DatasetListComponent implements OnInit {
     };
 
     // Live counts of the filter values, in parallel; without them the panel keeps the last ones.
-    // Counted with child datasets: choosing a value shows them (expectedHideChild), so the count
+    // Counted in the view "datasets": choosing a value switches to it (expectedView), so the count
     // says how many results the click gives.
-    this.catalog.getFacetCounts({ ...this.filter, hideChild: false })
+    this.catalog.getFacetCounts({ ...this.filter, view: this.catalog.hasSeries ? "datasets" : undefined })
       .then(counts => { if (request === this.request) { this.facetCounts = counts; this.refresh(); } })
       .catch(err => console.error("Opendata Catalog: loading filter counts failed", err));
+
+    // Matching series, in parallel; on an error the block just isn't shown
+    const seriesKey = this.seriesKey();
+    if (!this.showSeries) {
+      this.series = [];
+      this.seriesCount = 0;
+    } else if (seriesKey !== this.loadedSeriesKey) {
+      this.seriesExpanded = false;
+      this.catalog.findSeries(this.filter)
+        .then(result => {
+          if (request !== this.request) return;
+          this.series = result.series;
+          this.seriesCount = result.count;
+          this.loadedSeriesKey = seriesKey;
+        })
+        .catch(err => {
+          if (request !== this.request) return;
+          console.error("Opendata Catalog: loading matching series failed", err);
+          this.series = [];
+          this.seriesCount = 0;
+        });
+    }
+    if (!this.showSeries) this.loadedSeriesKey = null;
 
     try {
       const result = await this.catalog.findDatasets(query);
@@ -189,7 +234,7 @@ export class DatasetListComponent implements OnInit {
 
       this.datasets = result.datasets;
       this.count = result.count;
-      this.hiddenCount = result.hiddenCount;
+      this.viewCounts = result.viewCounts;
       this.refresh();
     }
     catch (err) {
@@ -206,6 +251,14 @@ export class DatasetListComponent implements OnInit {
         this.updating = false;
       }
     }
+  }
+
+  /** The series block depends on the search and filters only (not on the sort) */
+  private loadedSeriesKey: string | null = null;
+
+  private seriesKey() {
+    const { view, ...filter } = this.filter;
+    return JSON.stringify(filter);
   }
 
   /** Recomputes the filter panel, the chips and the page links */
@@ -289,9 +342,9 @@ export class DatasetListComponent implements OnInit {
     if (!query.trim() && this.filter.search) this.search("");
   }
 
-  /** "Zobrazit i dílčí datové sady" */
-  toggleChildren(show: boolean) {
-    this.navigate({ hideChild: !show }, true);
+  /** Switch "Řady datových sad a samostatné sady" / "Jednotlivé datové sady" */
+  setView(view: DatasetView) {
+    if (view !== this.filter.view) this.navigate({ view }, true);
   }
 
   sortBy(sort: string) {
@@ -339,13 +392,13 @@ export class DatasetListComponent implements OnInit {
 
   /**
    * Link to the list with a change (matrix parameters, e.g. #/datasets;theme=…;search=…;page=2).
-   * A change of the search or filters starts again on page 1 with child datasets shown
-   * (expectedHideChild); other changes (sort, child datasets) go to page 1 too.
+   * A change of the search or filters starts again on page 1 in the view "datasets"
+   * (expectedView); other changes (sort, view) go to page 1 too.
    */
   getFilterLink(change: Partial<ListState> = {}): any[] {
     const next: ListState = { ...this.filter, page: this.page, sort: this.sort, ...change };
     if (!("page" in change)) next.page = 1;
-    if (FILTER_KEYS.some(key => key in change)) next.hideChild = this.expectedHideChild(next);
+    if (FILTER_KEYS.some(key => key in change)) next.view = this.expectedView(next);
 
     const params: Params = {};
     for (const key of Object.keys(URL_PARAMS) as FacetKey[]) {
@@ -353,7 +406,7 @@ export class DatasetListComponent implements OnInit {
     }
     if (next.keyword) params["keyword"] = next.keyword;
     if (next.search) params["search"] = next.search;
-    if (next.hideChild !== this.expectedHideChild(next)) params["hideChild"] = String(next.hideChild);
+    if (next.view && next.view !== this.expectedView(next)) params["view"] = next.view;
     if (next.sort !== "az") params["sort"] = next.sort;
     if (next.page > 1) params["page"] = String(next.page);
     return ["./", params];

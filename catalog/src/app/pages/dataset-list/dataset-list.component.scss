@@ -267,37 +267,6 @@
   }
 }
 
-.results-head__children {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 10px;
-  min-height: 40px;
-  margin: 0 -8px;
-  padding: 0 8px;
-  @include type(body-medium);
-  color: token("color-text");
-  border-radius: token("radius-button");
-  cursor: pointer;
-
-  &:hover {
-    background: token("color-hover-bg");
-  }
-}
-
-.results-head__check {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  accent-color: token("color-primary");
-  cursor: pointer;
-}
-
-.results-head__hidden {
-  color: token("color-text-subtle");
-}
-
 .results-head__sort {
   display: flex;
   align-items: center;
@@ -437,4 +406,103 @@
   .pager--updating {
     transition: none;
   }
+}
+
+// --- Views: "Řady datových sad a samostatné sady" / "Jednotlivé datové sady" ---------------
+// The look of the portal's story filter (opendata-portal/_sass/components/story-list.scss)
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.view-switch__button {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  @include type(label-medium);
+  color: token("color-link");
+  text-align: left;
+  background: token("color-bg");
+  border: 1px solid token("color-border");
+  border-radius: token("radius-pill");
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: token("color-outline-hover");
+  }
+
+  &[aria-pressed="true"] {
+    color: token("color-on-primary");
+    background: token("color-primary");
+    border-color: token("color-primary");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// --- "Odpovídající řady datových sad" (view "datasets" with a search or filter) ---------
+.series-block {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  background: token("color-bg-tint");
+  border: 1px solid token("color-border-soft");
+  border-radius: token("radius-box");
+}
+
+.series-block__title {
+  margin: 0 0 8px;
+  @include type(title-small);
+  color: token("color-heading");
+}
+
+.series-block__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series-block__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  @include type(body-medium);
+}
+
+.series-block__link {
+  color: token("color-link");
+  text-decoration: underline;
+
+  &:hover {
+    color: token("color-heading-alt");
+  }
+}
+
+.series-block__parent {
+  color: token("color-text-muted");
+}
+
+.series-block__parts {
+  @include type(body-small);
+  color: token("color-text-subtle");
+}
+
+.series-block__more {
+  min-height: 40px;
+  margin: 4px 0 -8px;
+  padding: 0;
+  @include type(label-medium);
+  color: token("color-link");
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
