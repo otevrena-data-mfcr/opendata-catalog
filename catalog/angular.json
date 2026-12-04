@@ -72,7 +72,11 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "buildTarget": "opendata-catalog:build"
+            "buildTarget": "opendata-catalog:build",
+            "publicHost": "localhost:4200",
+            "headers": {
+              "Cross-Origin-Resource-Policy": "cross-origin"
+            }
           },
           "configurations": {
             "production": {
