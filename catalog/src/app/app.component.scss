@@ -5,9 +5,6 @@
 
 @use "styles/tokens" as *;
 
-// Layout classes (row, col-*, d-*, m*/p*) until the redesigned pages replace them
-@import "bootstrap/scss/bootstrap-grid";
-
 /* BASE (instead of Bootstrap's reboot) */
 :host {
   display: block;

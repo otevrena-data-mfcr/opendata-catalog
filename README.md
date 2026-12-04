@@ -156,7 +156,7 @@ opendata-catalog {
 
 Úplný seznam tokenů (barvy, typografie, zaoblení, hlášky) je v [`proposal/design/shared/tokens.css`](proposal/design/shared/tokens.css). Výchozí hodnoty pro katalog jsou v [`catalog/src/app/styles/_tokens.scss`](catalog/src/app/styles/_tokens.scss).
 
-**Tmavý režim:** katalog nemá vlastní přepínač, řídí se stránkou. Pro tmavý režim stránka nastaví tokeny na tmavé hodnoty (portál MF to dělá třídou `dark` na `<html>`, hodnoty jsou ve stejném souboru `tokens.css`).
+**Tmavý režim:** katalog nemá vlastní přepínač, řídí se stránkou. Pro tmavý režim stránka nastaví tokeny na tmavé hodnoty (portál MF to dělá třídou `dark` na `<html>`, hodnoty jsou ve stejném souboru `tokens.css`). Nastavte stránce v tmavém režimu i `color-scheme: dark`, aby byla tmavá i zaškrtávátka a rozbalovací seznamy katalogu.
 
 **Proměnné z verze 1.x** (`--primary`, `--link-color`, `--border-radius`, `--bg-light`) stále fungují, pokud stránka nenastaví odpovídající nový token (`--color-primary`, `--color-link`, `--radius-button`, `--color-bg-tint`). Do budoucna doporučujeme přejít na nové názvy.
 

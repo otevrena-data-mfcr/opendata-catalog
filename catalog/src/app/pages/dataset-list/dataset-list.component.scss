@@ -1,5 +1,8 @@
 @use "../../styles/tokens" as *;
 
+:host {
+  display: block;
+}
 
 .status {
   display: flex;

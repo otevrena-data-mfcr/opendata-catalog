@@ -34,9 +34,6 @@ const FILTER_KEYS: (keyof DatasetFilter)[] = ["search", "themes", "publishers", 
   selector: 'app-dataset-list',
   templateUrl: './dataset-list.component.html',
   styleUrls: ['./dataset-list.component.scss'],
-  host: {
-    "class": "d-block"
-  },
   standalone: false
 })
 /** Sort orders of the list (design: "Řadit podle"); "Naposledy aktualizované" needs dates in the data */

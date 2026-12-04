@@ -16,7 +16,6 @@
     "@angular/platform-browser": "^21.2.26",
     "@angular/platform-browser-dynamic": "^21.2.26",
     "@angular/router": "^21.2.26",
-    "bootstrap": "^4.5.3",
     "pretty-bytes": "^7.2.0",
     "rxjs": "~7.8.1",
     "tslib": "^2.0.0",
