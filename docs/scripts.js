@@ -9,6 +9,8 @@ function renderSnippet(data) {
   if (data.corsGateway) o += "  cors-gateway=\"" + data.corsGateway + "\"\n";
   if (data.hideChild) o += "  hide-child=\"" + data.hideChild + "\"\n";
   if (data.themesPrefix) o += "  themes-prefix=\"" + data.themesPrefix + "\"\n";
+  if (data.contactEmail) o += "  contact-email=\"" + data.contactEmail + "\"\n";
+  if (data.pageHeader === "false") o += "  page-header=\"false\"\n";
   o += "></opendata-catalog>\n";
   o += "<script src=\"https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@" + (data.version || "latest") + "/package/catalog.js\"><" + "/script>";
 

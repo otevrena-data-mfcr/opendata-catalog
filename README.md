@@ -4,6 +4,8 @@ Projekt sdíleného katalogu otevřených dat pro české organizace, který zob
 
 Pro instalaci stačí do HTML stránky vložit HTML tag a skript.
 
+Co se změnilo mezi verzemi (a jak přejít z 1.x na 2.0), popisuje [CHANGELOG.md](CHANGELOG.md).
+
 ## Použití
 
 #### Kód pro vložení do webu
