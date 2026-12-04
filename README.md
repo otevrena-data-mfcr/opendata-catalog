@@ -23,7 +23,7 @@ Katalog se nastavuje atributy prvku `<opendata-catalog>`:
 | `hide-child` | `false` | Výchozí pohled výpisu při procházení. Výpis má přepínač „Řady datových sad a samostatné sady“ (přehled: řady a datové sady, které nejsou součástí řady) a „Jednotlivé datové sady“ (jen datové sady bez řad, i části řad). `true` začíná přehledem, `false` jednotlivými datovými sadami. Jakmile návštěvník hledá nebo filtruje, výpis přejde na „Jednotlivé datové sady“ a nad výsledky ukáže odpovídající řady. Katalog bez řad přepínač nezobrazí. |
 | `themes-prefix` | všechna témata | Zobrazí jen témata, jejichž IRI začíná touto adresou. |
 | `contact-email` | žádný | E-mail, který katalog nabídne v chybové hlášce, když se data nepodaří načíst: „Pokud potíže trvají, napište nám na …“. Bez něj hláška kontakt neobsahuje. Od verze 2.0. |
-| `page-header` | `true` | `false` skryje záhlaví katalogu (drobečkovou navigaci, nadpis a perex), když ho zobrazuje váš web (viz [Záhlaví stránky](#záhlaví-stránky)). Od verze 2.0. |
+| `page-header` | `true` | `false` skryje záhlaví katalogu (drobečkovou navigaci, nadpis, perex a u datové sady i údaje pod ním), když ho zobrazuje váš web (viz [Záhlaví stránky](#záhlaví-stránky)). Od verze 2.0. |
 
 #### Záhlaví stránky
 
@@ -34,6 +34,11 @@ Záhlaví je horní část stránky katalogu: drobečková navigace (řádek odk
 | Výpis datových sad | (žádná) | Katalog datových sad | obecný úvodní text |
 | Datová sada | Katalog datových sad › nadřazené datové sady › datová sada | název datové sady | popis datové sady |
 | Neexistující adresa | Katalog datových sad › Stránka nebyla nalezena | Stránka nebyla nalezena | vysvětlení |
+
+Na stránce datové sady má záhlaví pod perexem ještě:
+- „Součást: …“ – odkaz na řadu, do které datová sada patří,
+- údaje: frekvence aktualizace, počet datových souborů, počet podřízených datových sad,
+- tlačítko „Otevřít dokumentaci“, nebo místo něj kartu „Více o těchto datech v Průvodci daty“, když dokumentace vede na článek Průvodce daty na portálu MF (článek ke stejnému tématu jako datová sada).
 
 Od verze 2.0 máte dvě možnosti:
 
@@ -51,7 +56,7 @@ Hodí se, když má váš web vlastní záhlaví stránky (drobečkovou navigaci
 
 Postup:
 
-1. Do prvku `<opendata-catalog>` přidejte `page-header="false"`. Katalog pak drobečkovou navigaci, nadpis ani perex nezobrazí.
+1. Do prvku `<opendata-catalog>` přidejte `page-header="false"`. Katalog pak drobečkovou navigaci, nadpis, perex ani údaje pod ním nezobrazí.
 
    ```html
    <opendata-catalog endpoint="https://data.mf.gov.cz/lod/sparql" page-header="false"></opendata-catalog>
@@ -101,7 +106,9 @@ Postup:
    <script src="https://cdn.jsdelivr.net/npm/@otevrena-data-mfcr/opendata-catalog@2/package/catalog.js"></script>
    ```
 
-Funkční ukázku obou variant najdete na vývojové stránce [`catalog/src/index.html`](catalog/src/index.html) (tlačítko „Záhlaví v portálu“ mezi nimi přepíná). Portál MF používá variantu B.
+Ukázka vyplňuje jen drobečkovou navigaci, nadpis a perex. Údaje datové sady pod perexem (viz technické podrobnosti) zobrazte, pokud o ně stojíte; bez nich návštěvník nepřijde o nic podstatného, frekvence je i v metadatech datové sady a řada v drobečkové navigaci.
+
+Funkční ukázku obou variant (včetně údajů datové sady) najdete na vývojové stránce [`catalog/src/index.html`](catalog/src/index.html) (tlačítko „Záhlaví v portálu“ mezi nimi přepíná). Portál MF používá variantu B.
 
 <details>
 <summary>Technické podrobnosti pro vývojáře</summary>
@@ -111,6 +118,11 @@ Funkční ukázku obou variant najdete na vývojové stránce [`catalog/src/inde
   - `title`: nadpis stránky (např. název datové sady),
   - `perex`: úvodní text, nebo `null` (u datové sady se vynechá, pokud popis jen opakuje název),
   - `breadcrumbs`: seznam `{ title, url }` s částí cesty **pod** „Katalogem datových sad“. Úvod webu ani samotný katalog v něm nejsou, ty si doplňuje web. Ve výpisu datových sad je seznam prázdný. `url` je odkaz v rámci stránky (např. `#/datasets/…`), u aktuální stránky `null`.
+  - jen na stránce datové sady, jinde `null` nebo prázdný seznam:
+    - `partOf`: `{ title, url }` řady, do které datová sada patří („Součást: …“),
+    - `facts`: seznam `{ kind, text }`, `kind` je `frequency`, `files` nebo `children` (např. pro ikonu), `text` např. „Frekvence aktualizace: měsíční“,
+    - `documentation`: adresa dokumentace („Otevřít dokumentaci“, otevírat v novém panelu),
+    - `guide`: `{ title, url }` článku Průvodce daty (místo `documentation`).
 - Než se datová sada načte, přijde záhlaví katalogu („Katalog datových sad“, bez perexu a drobečků).
 - Texty pocházejí z dat endpointu. Do stránky je vkládejte jako text (`textContent`), ne jako HTML.
 - První událost přijde, až katalog načte data. Posluchač stačí zaregistrovat před načtením skriptu katalogu nebo hned po něm.
@@ -174,6 +186,14 @@ npm run dev
 ```
 
 Vývojová stránka (`catalog/src/index.html`) napodobuje stránku katalogu na portálu: písmo Roboto, tokeny portálu a přepínač tmavého režimu. Tokeny se před spuštěním zkopírují z `proposal/design/shared/tokens.css` (složka sdílená s projektem portálu).
+
+##### Spuštění společně s portálem
+
+Portál (repozitář `opendata-portal`) umí místo vydané verze katalogu načíst katalog z vývojového serveru, takže lze proklikat portál i katalog dohromady:
+
+1. Zde ve složce `catalog`: `npm run dev` (katalog na portu 4200).
+2. V repozitáři portálu: `CATALOG_DEV=1 docker compose up` (portál na portu 4000, nastavení v `_config_catalog_dev.yml`).
+3. Otevřete http://localhost:4000/catalog/. Po změně v katalogu se stránka portálu sama načte znovu.
 
 #### Sestavení balíčku
 

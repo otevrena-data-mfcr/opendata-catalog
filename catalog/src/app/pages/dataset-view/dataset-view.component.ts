@@ -121,6 +121,15 @@ export class DatasetViewComponent implements OnInit, OnDestroy {
           ...parentDatasets.map(parent => ({ title: parent.title, link: ["/datasets", parent.iri] })),
           { title: dataset.title },
         ],
+        // The rest of the design's header: "Součást", documentation or Průvodce daty, facts
+        partOf: this.parent ? { title: this.parent.title, link: ["/datasets", this.parent.iri] } : undefined,
+        guide: this.guideArticle ?? undefined,
+        documentation: dataset.documentation && !this.guideArticle ? dataset.documentation : undefined,
+        facts: [
+          ...(dataset.accrualPeriodicity ? [{ kind: "frequency" as const, text: `Frekvence aktualizace: ${dataset.accrualPeriodicity}` }] : []),
+          ...(dataset.distributions?.length ? [{ kind: "files" as const, text: this.filesLabel(dataset.distributions.length) }] : []),
+          ...(childDatasets.length ? [{ kind: "children" as const, text: this.childrenLabel(childDatasets.length) }] : []),
+        ],
       });
     }
     catch (err) {

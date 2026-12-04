@@ -19,53 +19,6 @@
 }
 
 @if (dataset) {
-  <!-- Title and description are in the page header (PageHeaderService); the rest of the
-       design's header follows: "Součást", documentation, update frequency, number of files -->
-  <div class="summary">
-    @if (parent) {
-      <a class="summary__part-of" [routerLink]="['/datasets', parent.iri]">
-        <app-icon class="summary__icon" name="folder2-open"></app-icon>
-        Součást: {{ parent.title }}
-      </a>
-    }
-    <div class="summary__meta">
-      @if (dataset.documentation && !guideArticle) {
-        <a class="button button--outline" [href]="dataset.documentation" target="_blank" rel="noopener">
-          Otevřít dokumentaci
-          <app-icon class="icon" name="box-arrow-up-right"></app-icon>
-        </a>
-      }
-      @if (dataset.accrualPeriodicity) {
-        <span class="summary__item">
-          <app-icon class="summary__icon" name="clock"></app-icon>
-          Frekvence aktualizace: {{ dataset.accrualPeriodicity }}
-        </span>
-      }
-      @if (dataset.distributions?.length) {
-        <span class="summary__item">
-          <app-icon class="summary__icon" name="file-earmark-text"></app-icon>
-          {{ filesLabel(dataset.distributions!.length) }}
-        </span>
-      }
-      @if (childDatasets.length) {
-        <span class="summary__item">
-          <app-icon class="summary__icon" name="folder2-open"></app-icon>
-          {{ childrenLabel(childDatasets.length) }}
-        </span>
-      }
-    </div>
-    @if (guideArticle; as article) {
-      <a class="guide-link" [href]="article.url">
-        <span class="guide-link__icon"><app-icon name="journal-text"></app-icon></span>
-        <span class="guide-link__text">
-          <span class="guide-link__label">Více o těchto datech v Průvodci daty</span>
-          <span class="guide-link__title">{{ article.title }}</span>
-        </span>
-        <app-icon class="guide-link__arrow" name="arrow-right"></app-icon>
-      </a>
-    }
-  </div>
-
   <div class="detail">
     <div class="detail__main">
 

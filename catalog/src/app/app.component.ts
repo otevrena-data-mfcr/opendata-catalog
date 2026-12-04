@@ -1,6 +1,6 @@
 import { Component, effect, ElementRef, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
-import { PageHeader, PageHeaderService } from './services/page-header.service';
+import { PageHeader, PageHeaderFact, PageHeaderService } from './services/page-header.service';
 import { CatalogService } from './services/catalog.service';
 import { Config, ConfigService } from './services/config.service';
 import { ErrorService } from './services/error.service';
@@ -16,11 +16,20 @@ export const SLOW_AFTER_MS = 5000;
  * - perex: text below the title, or null
  * - breadcrumbs: the trail below the catalog's root ("Katalog datových sad"); url is relative
  *   to the page (e.g. "#/datasets/…"), null for the current page. Empty on the dataset list.
+ * The rest of the header of a dataset's page (empty / null elsewhere):
+ * - partOf: the series the dataset belongs to, "Součást: …" ({ title, url })
+ * - facts: [{ kind: "frequency" | "files" | "children", text }], e.g. "Frekvence aktualizace: měsíční"
+ * - documentation: URL of the documentation ("Otevřít dokumentaci", opens in a new tab)
+ * - guide: { title, url } of the article in the portal's Průvodce daty, instead of documentation
  */
 export interface PageHeaderChangeDetail {
   title: string;
   perex: string | null;
   breadcrumbs: { title: string; url: string | null }[];
+  partOf: { title: string; url: string } | null;
+  facts: PageHeaderFact[];
+  documentation: string | null;
+  guide: { title: string; url: string } | null;
 }
 
 @Component({
@@ -72,8 +81,9 @@ export class AppComponent implements OnInit {
   @Input("contact-email") contactEmail?: string;
 
   /**
-   * "false" hides the catalog's own page header (breadcrumbs, title, perex), for a website that
-   * shows them in its own page header (from the "page-header-change" event)
+   * "false" hides the catalog's own page header (breadcrumbs, title, perex; on a dataset's page
+   * also "Součást", facts, documentation / Průvodce daty), for a website that shows them in its
+   * own page header (from the "page-header-change" event)
    */
   @Input("page-header") pageHeader: string = "true";
 
@@ -105,13 +115,18 @@ export class AppComponent implements OnInit {
    */
   private emitPageHeader(header: PageHeader) {
     const crumbs = header.breadcrumbs;
+    const url = (link: any[]) => "#" + this.router.serializeUrl(this.router.createUrlTree(link));
     const detail: PageHeaderChangeDetail = {
       title: header.title,
       perex: header.perex,
       breadcrumbs: crumbs.map((crumb, i) => ({
         title: crumb.title,
-        url: crumb.link && i < crumbs.length - 1 ? "#" + this.router.serializeUrl(this.router.createUrlTree(crumb.link)) : null,
+        url: crumb.link && i < crumbs.length - 1 ? url(crumb.link) : null,
       })),
+      partOf: header.partOf ? { title: header.partOf.title, url: url(header.partOf.link) } : null,
+      facts: header.facts ?? [],
+      documentation: header.documentation ?? null,
+      guide: header.guide ?? null,
     };
     this.element.nativeElement.dispatchEvent(new CustomEvent("page-header-change", { detail, bubbles: true }));
   }

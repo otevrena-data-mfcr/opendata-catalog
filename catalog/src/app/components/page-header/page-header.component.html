@@ -25,4 +25,39 @@
   @if (header.perex) {
     <p class="page-header__perex">{{ header.perex }}</p>
   }
+
+  @if (header.partOf) {
+    <a class="page-header__part-of" [routerLink]="header.partOf.link">
+      <app-icon class="page-header__icon" name="folder2-open"></app-icon>
+      Součást: {{ header.partOf.title }}
+    </a>
+  }
+
+  @if (header.documentation || header.facts?.length) {
+    <div class="page-header__meta">
+      @if (header.documentation) {
+        <a class="button button--outline" [href]="header.documentation" target="_blank" rel="noopener">
+          Otevřít dokumentaci
+          <app-icon class="icon" name="box-arrow-up-right"></app-icon>
+        </a>
+      }
+      @for (fact of header.facts; track fact.kind) {
+        <span class="page-header__fact">
+          <app-icon class="page-header__icon" [name]="FACT_ICONS[fact.kind]"></app-icon>
+          {{ fact.text }}
+        </span>
+      }
+    </div>
+  }
+
+  @if (header.guide) {
+    <a class="guide-link" [href]="header.guide.url">
+      <span class="guide-link__icon"><app-icon name="journal-text"></app-icon></span>
+      <span class="guide-link__text">
+        <span class="guide-link__label">Více o těchto datech v Průvodci daty</span>
+        <span class="guide-link__title">{{ header.guide.title }}</span>
+      </span>
+      <app-icon class="guide-link__arrow" name="arrow-right"></app-icon>
+    </a>
+  }
 </header>
