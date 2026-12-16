@@ -42,7 +42,7 @@
     @if (filter.view) {
       <div class="view-switch" role="group" aria-label="Zobrazit">
         <button type="button" class="view-switch__button" [attr.aria-pressed]="filter.view === 'series'" (click)="setView('series')">
-          Řady datových sad a samostatné sady@if (viewCounts.series !== undefined && !updating) { ({{ viewCounts.series }})}
+          Soubory datových sad a samostatné sady@if (viewCounts.series !== undefined && !updating) { ({{ viewCounts.series }})}
         </button>
         <button type="button" class="view-switch__button" [attr.aria-pressed]="filter.view === 'datasets'" (click)="setView('datasets')">
           Jednotlivé datové sady@if (viewCounts.datasets !== undefined && !updating) { ({{ viewCounts.datasets }})}
@@ -72,7 +72,7 @@
 
     @if (showSeries && series.length) {
       <section class="series-block" aria-labelledby="catalog-series-title">
-        <h2 class="series-block__title" id="catalog-series-title">Odpovídající řady datových sad ({{ seriesCount }})</h2>
+        <h2 class="series-block__title" id="catalog-series-title">Odpovídající soubory datových sad ({{ seriesCount }})</h2>
         <ul class="series-block__list">
           @for (item of (seriesExpanded ? series : series.slice(0, seriesShown)); track item.iri) {
             <li class="series-block__item">

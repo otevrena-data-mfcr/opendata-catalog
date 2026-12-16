@@ -13,24 +13,24 @@ Nový vzhled a nové chování katalogu podle redesignu Portálu otevřených da
 
 ### Výpis datových sad
 
-- Karty datových sad se štítky formátů (CSV, XLSX, JSON, API…). U řady se ukazují formáty jejích částí a počet datových sad v ní.
+- Karty datových sad se štítky formátů (CSV, XLSX, JSON, API…). U souboru datových sad se ukazují formáty jeho částí a počet datových sad v ní.
 - Hledání ignoruje diakritiku a koncovky slov: „rozpocet“ najde „Rozpočet“ a „rozpočet“ najde i „rozpočtu“. Výsledky se shodou v názvu jsou první.
 - Filtry Téma, Poskytovatel a Formát dat s počty výsledků u každé hodnoty. Formát „API (datová služba)“ najde datové sady s datovou službou.
 - Aktivní filtry jako štítky s možností je jednotlivě zrušit. Filtry, hledání, řazení i stránka jsou v adrese, odkaz lze sdílet.
 - Stránkování po 10 datových sadách (místo „Načíst další“), řazení podle názvu A–Z a Z–A.
-- Přepínač „Řady datových sad a samostatné sady“ / „Jednotlivé datové sady“. Při hledání nebo filtrování se výpis přepne na jednotlivé datové sady a nad výsledky ukáže odpovídající řady.
+- Přepínač „Soubory datových sad a samostatné sady“ / „Jednotlivé datové sady“. Při hledání nebo filtrování se výpis přepne na jednotlivé datové sady a nad výsledky ukáže odpovídající soubory datových sad.
 
 ### Stránka datové sady
 
 - Datové soubory jako karty: formát, velikost a datum poslední změny (když je server souboru poskytne), tlačítko „Stáhnout“, podmínky užití, metadata distribuce a ukázka dat. Datové služby (API) s odkazem na popis služby.
-- Řada datových sad: seznam jejích částí s filtrem podle názvu.
+- Soubor datových sad: seznam jeho částí s filtrem podle názvu.
 - Metadata datové sady v postranním sloupci, chybějící údaje jako „neuvedeno“, kopírování IRI.
-- Údaje pod nadpisem: „Součást: …“ (řada, do které datová sada patří), frekvence aktualizace, počet souborů a podřízených datových sad. Odkaz na dokumentaci, nebo karta „Více o těchto datech v Průvodci daty“, když dokumentace vede na článek Průvodce daty portálu MF.
+- Údaje pod nadpisem: „Součást: …“ (soubor datových sad, do kterého datová sada patří), frekvence aktualizace, počet souborů a podřízených datových sad. Odkaz na dokumentaci, nebo karta „Více o těchto datech v Průvodci daty“, když dokumentace vede na článek Průvodce daty portálu MF.
 - Frekvence „nikdy“ se zobrazuje jako „neaktualizuje se (uzavřená data)“.
 
 ### Atributy
 
-- **Změna:** `hide-child` nově určuje, čím výpis začíná při procházení. `true` = přehled řad a samostatných sad, `false` (výchozí) = jednotlivé datové sady. Dříve `false` zobrazovalo všechny datové sady najednou, takový pohled už katalog nemá. Při hledání a filtrování se vždy zobrazí jednotlivé datové sady. Katalog bez řad přepínač nezobrazí.
+- **Změna:** `hide-child` nově určuje, čím výpis začíná při procházení. `true` = přehled souborů datových sad a samostatných sad, `false` (výchozí) = jednotlivé datové sady. Dříve `false` zobrazovalo všechny datové sady najednou, takový pohled už katalog nemá. Při hledání a filtrování se vždy zobrazí jednotlivé datové sady. Katalog bez souborů datových sad přepínač nezobrazí.
 - **Nový:** `contact-email`. E-mail, který katalog nabídne v chybových hláškách („Pokud potíže trvají, napište nám na …“).
 - **Nový:** `page-header`. Výchozí `true`: katalog zobrazuje vlastní záhlaví (drobečkovou navigaci, nadpis, perex a údaje datové sady). `false`: záhlaví zobrazuje váš web podle události `page-header-change`. Návod je v README v části „Záhlaví stránky“.
 

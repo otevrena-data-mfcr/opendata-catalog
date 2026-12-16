@@ -45,7 +45,7 @@ export class DatasetListComponent implements OnInit {
   /** Number of results of each view, for the switch (known after the first answer) */
   viewCounts: Partial<Record<DatasetView, number>> = {};
 
-  /** Block "Odpovídající řady": series matching the search and filters (view "datasets") */
+  /** Block "Odpovídající soubory": series matching the search and filters (view "datasets") */
   series: SeriesItem[] = [];
   seriesCount = 0;
   seriesExpanded = false;
@@ -149,7 +149,7 @@ export class DatasetListComponent implements OnInit {
   /**
    * The view of the list (DatasetView). Browsing: the attribute hide-child, true = "series"
    * (the overview). Searching or filtering: "datasets", the single datasets that hold the data;
-   * the matching series are in the block "Odpovídající řady". The user can switch; the next
+   * the matching series are in the block "Odpovídající soubory". The user can switch; the next
    * change of the search or filters goes back to "datasets".
    */
   private expectedView(filter: DatasetFilter): DatasetView | undefined {
@@ -162,7 +162,7 @@ export class DatasetListComponent implements OnInit {
     return this.config.config.hideChild ? "series" : "datasets";
   }
 
-  /** The block "Odpovídající řady": the view "datasets" with a search or filter, on page 1 */
+  /** The block "Odpovídající soubory": the view "datasets" with a search or filter, on page 1 */
   get showSeries() {
     return this.filter.view === "datasets" && this.hasFilter(this.filter) && this.page === 1;
   }
@@ -339,7 +339,7 @@ export class DatasetListComponent implements OnInit {
     if (!query.trim() && this.filter.search) this.search("");
   }
 
-  /** Switch "Řady datových sad a samostatné sady" / "Jednotlivé datové sady" */
+  /** Switch "Soubory datových sad a samostatné sady" / "Jednotlivé datové sady" */
   setView(view: DatasetView) {
     if (view !== this.filter.view) this.navigate({ view }, true);
   }

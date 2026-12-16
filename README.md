@@ -22,7 +22,7 @@ Katalog se nastavuje atributy prvku `<opendata-catalog>`:
 | `publishers` | všichni | IRI poskytovatelů oddělená čárkou; katalog zobrazí jen jejich datové sady. |
 | `ordering` | `generic` | Řazení podle názvu: `generic`, nebo `arq_collation` (české řazení, jen pro Apache Jena Fuseki). |
 | `cors-gateway` | žádná | Brána pro soubory bez CORS (datum změny, velikost, náhled), např. `https://example.com/gateway/`. |
-| `hide-child` | `false` | Výchozí pohled výpisu při procházení. Výpis má přepínač „Řady datových sad a samostatné sady“ (přehled: řady a datové sady, které nejsou součástí řady) a „Jednotlivé datové sady“ (jen datové sady bez řad, i části řad). `true` začíná přehledem, `false` jednotlivými datovými sadami. Jakmile návštěvník hledá nebo filtruje, výpis přejde na „Jednotlivé datové sady“ a nad výsledky ukáže odpovídající řady. Katalog bez řad přepínač nezobrazí. |
+| `hide-child` | `false` | Výchozí pohled výpisu při procházení. Výpis má přepínač „Soubory datových sad a samostatné sady“ (přehled: soubory datových sad a datové sady, které nejsou součástí žádného souboru) a „Jednotlivé datové sady“ (jen datové sady bez souborů, i části souborů). `true` začíná přehledem, `false` jednotlivými datovými sadami. Jakmile návštěvník hledá nebo filtruje, výpis přejde na „Jednotlivé datové sady“ a nad výsledky ukáže odpovídající soubory datových sad. Katalog bez souborů datových sad přepínač nezobrazí. |
 | `themes-prefix` | všechna témata | Zobrazí jen témata, jejichž IRI začíná touto adresou. |
 | `contact-email` | žádný | E-mail, který katalog nabídne v chybové hlášce, když se data nepodaří načíst: „Pokud potíže trvají, napište nám na …“. Bez něj hláška kontakt neobsahuje. Od verze 2.0. |
 | `page-header` | `true` | `false` skryje záhlaví katalogu (drobečkovou navigaci, nadpis, perex a u datové sady i údaje pod ním), když ho zobrazuje váš web (viz [Záhlaví stránky](#záhlaví-stránky)). Od verze 2.0. |
@@ -38,7 +38,7 @@ Záhlaví je horní část stránky katalogu: drobečková navigace (řádek odk
 | Neexistující adresa | Katalog datových sad › Stránka nebyla nalezena | Stránka nebyla nalezena | vysvětlení |
 
 Na stránce datové sady má záhlaví pod perexem ještě:
-- „Součást: …“ – odkaz na řadu, do které datová sada patří,
+- „Součást: …“ – odkaz na soubor datových sad, do kterého datová sada patří,
 - údaje: frekvence aktualizace, počet datových souborů, počet podřízených datových sad,
 - tlačítko „Otevřít dokumentaci“, nebo místo něj kartu „Více o těchto datech v Průvodci daty“, když dokumentace vede na článek Průvodce daty na portálu MF (článek ke stejnému tématu jako datová sada).
 
@@ -121,7 +121,7 @@ Funkční ukázku obou variant (včetně údajů datové sady) najdete na vývoj
   - `perex`: úvodní text, nebo `null` (u datové sady se vynechá, pokud popis jen opakuje název),
   - `breadcrumbs`: seznam `{ title, url }` s částí cesty **pod** „Katalogem datových sad“. Úvod webu ani samotný katalog v něm nejsou, ty si doplňuje web. Ve výpisu datových sad je seznam prázdný. `url` je odkaz v rámci stránky (např. `#/datasets/…`), u aktuální stránky `null`.
   - jen na stránce datové sady, jinde `null` nebo prázdný seznam:
-    - `partOf`: `{ title, url }` řady, do které datová sada patří („Součást: …“),
+    - `partOf`: `{ title, url }` souboru datových sad, do kterého datová sada patří („Součást: …“),
     - `facts`: seznam `{ kind, text }`, `kind` je `frequency`, `files` nebo `children` (např. pro ikonu), `text` např. „Frekvence aktualizace: měsíční“,
     - `documentation`: adresa dokumentace („Otevřít dokumentaci“, otevírat v novém panelu),
     - `guide`: `{ title, url }` článku Průvodce daty (místo `documentation`).
