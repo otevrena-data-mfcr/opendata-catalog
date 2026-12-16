@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Katalog datových sad – Portál otevřených dat MF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#00469b}a:hover{color:#0e3578}
+.skip{position:absolute;left:16px;top:-60px;z-index:10;padding:12px 16px;background:#00469b;color:#ffffff;font-weight:500;border-radius:4px;text-decoration:none}.skip:focus{top:16px;color:#ffffff}
+.g-card{transition:box-shadow 0.15s}.g-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+a:focus-visible{outline:2px solid #007bff;outline-offset:2px}
+.only-mob{display:none!important}
+.fade-photo{position:absolute;top:0;right:0;bottom:0;width:58%}
+.fade-img{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 48%);mask-image:linear-gradient(to right,transparent 0%,#000 48%)}
+@media (max-width: 760px){
+.only-mob{display:flex!important}
+.only-desk{display:none!important}
+.logo-img{height:48px!important}
+.logo-name{font-size:16px!important}
+.logo-link{gap:12px!important}
+.hero-wrap{padding:40px 16px 40px!important;gap:32px!important}
+.hero-h1{font-size:32px!important}
+.hero-lead{font-size:16px!important}
+.sec{padding:48px 16px!important}
+.sec-top{padding:32px 16px 0!important}
+.sec-h2{font-size:24px!important}
+.wrap{padding-left:16px!important;padding-right:16px!important}
+.stats{padding:18px 8px!important;margin:-48px 12px 0!important;width:auto!important}
+.stat-num{font-size:24px!important}
+.stat-unit{font-size:14px!important}
+.hero-photo{height:220px!important}
+.fade-photo{position:static!important;width:100%!important;height:240px!important}
+.fade-img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)!important}
+.fade-col{min-height:0!important}
+.fade-overlay{display:none!important}
+.stats.stats-fade{margin:0!important}
+.hero-sub{font-size:18px!important}
+.hero-btns a{width:100%;justify-content:center}
+.tema-card{display:grid!important;grid-template-columns:32px minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:center;padding:16px!important}
+.tema-card>svg{grid-row:1 / 3;width:32px;height:32px}
+.tema-desc{display:none!important}
+.tema-card>span{font-size:18px!important}
+.tema-card>span:last-child{font-size:14px!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.theme{--bd-00469b:#00469b;--bd-102657:#102657;--bd-6d6d6d:#6d6d6d;--bd-d1d1d1:#d1d1d1;--bd-e2eef8:#e2eef8;--bd-e7e7e7:#e7e7e7;--bd-f6f6f6:#f6f6f6;--bg-00469b:#00469b;--bg-0c1838:#0c1838;--bg-d1d1d1:#d1d1d1;--bg-e2eef8:#e2eef8;--bg-e2f6e3:#e2f6e3;--bg-f2f6fc:#f2f6fc;--bg-f6f6f6:#f6f6f6;--bg-ffffff:#ffffff;--fg-00469b:#00469b;--fg-0c1838:#0c1838;--fg-0e3578:#0e3578;--fg-262626:#262626;--fg-2a6b2d:#2a6b2d;--fg-3b3b3b:#3b3b3b;--fg-4f4f4f:#4f4f4f;--fg-6d6d6d:#6d6d6d;--fg-cee3f4:#cee3f4;--fg-ffffff:#ffffff}
+.theme.dark{--bd-00469b:#9ec8e9;--bd-102657:#0e3578;--bd-6d6d6d:#888888;--bd-d1d1d1:#0e3578;--bd-e2eef8:#102657;--bd-e7e7e7:#102657;--bd-f6f6f6:#102657;--bg-00469b:#3771b8;--bg-0c1838:#060b1b;--bg-d1d1d1:#0e3578;--bg-e2eef8:#0e3578;--bg-e2f6e3:#0d260f;--bg-f2f6fc:#0c1838;--bg-f6f6f6:#060b1b;--bg-ffffff:#091129;--fg-00469b:#9ec8e9;--fg-0c1838:#ffffff;--fg-0e3578:#cee3f4;--fg-262626:#e7e7e7;--fg-2a6b2d:#9bda9e;--fg-3b3b3b:#d1d1d1;--fg-4f4f4f:#d1d1d1;--fg-6d6d6d:#b0b0b0;--fg-cee3f4:#cee3f4;--fg-ffffff:#ffffff}
+.theme a{color:var(--fg-00469b)}.theme a:hover{color:var(--fg-0e3578)}
+.theme.dark .g-card,.theme.dark .stats{background:#102657!important}
+.theme.dark .g-card:hover{box-shadow:0 0 0 2px #3771b8}
+.theme.dark .fade-img,.theme.dark .hero-photo{opacity:0.85}
+.theme.dark a:focus-visible{outline-color:#9ec8e9}
+
+.theme{--hover-bg:#f2f6fc;--hover-line:#cee3f4;--focus:#007bff;--btn-hover:#0e3578;--btn-out-hover:#e2eef8}
+.theme.dark{--hover-bg:#102657;--hover-line:#3771b8;--focus:#9ec8e9;--btn-hover:#00469b;--btn-out-hover:#102657}
+.nav-link{transition:background 0.15s,border-color 0.15s,color 0.15s}
+.nav-link:hover{background:var(--hover-bg);color:var(--fg-0e3578)!important}
+.nav-link:not([aria-current]):hover{border-bottom-color:var(--hover-line)!important}
+.m-link:hover{background:var(--hover-bg)!important}
+.search-input{outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0 2px 0 10px;cursor:pointer;background-color:var(--fg-00469b);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z'/%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+.search-input:hover{border-color:var(--fg-262626)!important}
+.search-input:focus,.search-input:focus-visible{border-color:var(--bd-00469b)!important;outline:none!important;box-shadow:none}
+.search-btn,.btn-primary,.btn-outline,.icon-btn{transition:background 0.15s}
+.search-btn:hover,.btn-primary:hover{background:var(--btn-hover)!important;color:#ffffff!important}
+.btn-outline:hover{background:var(--btn-out-hover)!important}
+.icon-btn:hover{background:var(--hover-bg)!important}
+.f-link:hover{color:#ffffff!important}
+.theme a:focus-visible,.theme button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.theme-switch:focus-visible{border-radius:999px}
+
+.theme{--line-soft:#cee3f4}.theme.dark{--line-soft:#102657}
+.theme .kat-check{accent-color:var(--bd-00469b)}
+.opt-row:hover{background:var(--hover-bg)}
+.theme.dark .filters{background:#0c1838!important}
+.chip{transition:background 0.15s}.chip:hover{background:var(--btn-out-hover)!important}
+.pg-btn{transition:background 0.15s}.pg-btn:not([disabled]):not([aria-current="page"]):hover{background:var(--hover-bg)!important}
+.theme.dark .series-badge{background:#0e3578!important;color:#cee3f4!important}
+.res-card{height:156px}.res-card.series{height:186px}
+.fm{padding:3px 8px;border-radius:4px;font-size:12px;line-height:18px;font-weight:500}
+.fm-0{background:#e2f6e3;color:#2a6b2d}.fm-1{background:#f2f6fc;color:#0e3578}.fm-2{background:#e7e7e7;color:#4f4f4f}
+.theme.dark .fm-0{background:#0d260f;color:#9bda9e}.theme.dark .fm-1{background:#0c1838;color:#cee3f4}.theme.dark .fm-2{background:#1b2440;color:#d1d1d1}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.theme.dark .res-card{background:#091129!important;border-color:#102657!important}
+.theme.dark .res-card:hover{background:#0c1838!important}
+@media (max-width: 760px){
+.filters{display:none;flex-basis:100%!important}
+.filters.open{display:block}
+.kat-h1{font-size:32px!important}
+.res-card{flex-direction:column;align-items:stretch!important;gap:12px!important;padding:16px!important;height:216px!important}
+.res-card.series{height:246px!important}
+.res-title{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:18px!important;line-height:24px!important;height:48px!important}
+.res-tags{width:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow:hidden}
+.res-side{justify-content:space-between}
+.res-side>span{justify-content:flex-start!important;max-width:none!important}
+}
+</style>
+</helmet>
+<div class="theme {{themeCls}}" style="font-family: Roboto, Arial, sans-serif; color: var(--fg-262626); background: var(--bg-ffffff); min-width: 320px">
+<!-- HLAVIČKA -->
+<a href="#obsah" class="skip">Přeskočit na obsah</a>
+<header style="background: var(--bg-ffffff)">
+<div style="border-bottom: 1px solid var(--bd-e7e7e7)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+<a href="Main.dc.html" class="logo-link" aria-label="Portál otevřených dat Ministerstva financí – úvodní stránka" style="display: flex; align-items: center; gap: 20px; text-decoration: none">
+<sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><img src="../shared/assets/logo-mf-svetle.png" alt="Ministerstvo financí" class="logo-img" style="height: 64px; width: auto; display: block"></sc-if><sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><img src="../shared/assets/logo-mf-negativ.png" alt="Ministerstvo financí" class="logo-img" style="height: 64px; width: auto; display: block"></sc-if>
+<span aria-hidden="true" style="width: 1px; height: 40px; background: var(--bg-d1d1d1)"></span>
+<span class="logo-name" style="font-size: 20px; font-weight: 700; color: var(--fg-0e3578)">Portál otevřených dat</span>
+</a>
+<form role="search" class="only-desk" onsubmit="return false" style="flex: 1 1 400px; max-width: 640px; margin-left: 24px; display: flex; height: 48px; min-width: 0">
+<label for="header-search" class="sr">Hledat na celém portálu</label>
+<input id="header-search" type="search" placeholder="Hledat na celém portálu" class="search-input" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--bd-6d6d6d); border-right: 0; border-radius: 6px 0 0 6px; font-family: inherit; font-size: 16px; color: var(--fg-262626); background: var(--bg-ffffff)">
+<a href="Vyhledavani.dc.html" class="search-btn" aria-label="Hledat na celém portálu" style="width: 52px; height: 48px; flex: none; border: 0; border-radius: 0 6px 6px 0; background: var(--bg-00469b); color: var(--fg-ffffff); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+</a>
+</form>
+<button type="button" class="only-desk theme-switch" role="switch" aria-checked="{{dark}}" aria-label="Tmavý režim" onClick="{{toggleTheme}}" style="margin-left: auto; height: 44px; padding: 0 2px; border: 0; background: transparent; display: flex; align-items: center; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; flex: none; width: 40px; height: 24px; border-radius: 999px; background: {{trackBg}}; transition: background 0.2s"><span style="position: absolute; top: 1px; left: {{knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-ffffff); box-shadow: 0 1px 3px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; color: var(--fg-3b3b3b); transition: left 0.2s"><sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 12 16.5 C 10.81 16.5 9.66 16.03 8.82 15.18 C 7.97 14.34 7.5 13.19 7.5 12 C 7.5 10.81 7.97 9.66 8.82 8.82 C 9.66 7.97 10.81 7.5 12 7.5 C 13.19 7.5 14.34 7.97 15.18 8.82 C 16.03 9.66 16.5 10.81 16.5 12 C 16.5 13.19 16.03 14.34 15.18 15.18 C 14.34 16.03 13.19 16.5 12 16.5 Z M 12 18 C 13.59 18 15.12 17.37 16.24 16.24 C 17.37 15.12 18 13.59 18 12 C 18 10.41 17.37 8.88 16.24 7.76 C 15.12 6.63 13.59 6 12 6 C 10.41 6 8.88 6.63 7.76 7.76 C 6.63 8.88 6 10.41 6 12 C 6 13.59 6.63 15.12 7.76 16.24 C 8.88 17.37 10.41 18 12 18 Z M 12 0 C 12.2 0 12.39 0.08 12.53 0.22 C 12.67 0.36 12.75 0.55 12.75 0.75 L 12.75 3.75 C 12.75 3.95 12.67 4.14 12.53 4.28 C 12.39 4.42 12.2 4.5 12 4.5 C 11.8 4.5 11.61 4.42 11.47 4.28 C 11.33 4.14 11.25 3.95 11.25 3.75 L 11.25 0.75 C 11.25 0.55 11.33 0.36 11.47 0.22 C 11.61 0.08 11.8 0 12 0 Z M 12 19.5 C 12.2 19.5 12.39 19.58 12.53 19.72 C 12.67 19.86 12.75 20.05 12.75 20.25 L 12.75 23.25 C 12.75 23.45 12.67 23.64 12.53 23.78 C 12.39 23.92 12.2 24 12 24 C 11.8 24 11.61 23.92 11.47 23.78 C 11.33 23.64 11.25 23.45 11.25 23.25 L 11.25 20.25 C 11.25 20.05 11.33 19.86 11.47 19.72 C 11.61 19.58 11.8 19.5 12 19.5 Z M 24 12 C 24 12.2 23.92 12.39 23.78 12.53 C 23.64 12.67 23.45 12.75 23.25 12.75 L 20.25 12.75 C 20.05 12.75 19.86 12.67 19.72 12.53 C 19.58 12.39 19.5 12.2 19.5 12 C 19.5 11.8 19.58 11.61 19.72 11.47 C 19.86 11.33 20.05 11.25 20.25 11.25 L 23.25 11.25 C 23.45 11.25 23.64 11.33 23.78 11.47 C 23.92 11.61 24 11.8 24 12 Z M 4.5 12 C 4.5 12.2 4.42 12.39 4.28 12.53 C 4.14 12.67 3.95 12.75 3.75 12.75 L 0.75 12.75 C 0.55 12.75 0.36 12.67 0.22 12.53 C 0.08 12.39 0 12.2 0 12 C 0 11.8 0.08 11.61 0.22 11.47 C 0.36 11.33 0.55 11.25 0.75 11.25 L 3.75 11.25 C 3.95 11.25 4.14 11.33 4.28 11.47 C 4.42 11.61 4.5 11.8 4.5 12 Z M 20.49 3.51 C 20.63 3.66 20.71 3.85 20.71 4.04 C 20.71 4.24 20.63 4.43 20.49 4.57 L 18.36 6.7 C 18.29 6.77 18.21 6.82 18.12 6.86 C 18.03 6.9 17.93 6.92 17.83 6.92 C 17.63 6.92 17.44 6.84 17.3 6.7 C 17.23 6.63 17.18 6.54 17.14 6.45 C 17.1 6.36 17.08 6.26 17.08 6.17 C 17.08 5.97 17.16 5.78 17.3 5.64 L 19.42 3.51 C 19.57 3.37 19.76 3.29 19.96 3.29 C 20.15 3.29 20.34 3.37 20.49 3.51 Z M 6.7 17.3 C 6.84 17.44 6.92 17.64 6.92 17.83 C 6.92 18.03 6.84 18.22 6.7 18.36 L 4.57 20.49 C 4.43 20.62 4.24 20.7 4.05 20.7 C 3.85 20.69 3.66 20.62 3.52 20.48 C 3.38 20.34 3.31 20.15 3.3 19.95 C 3.3 19.76 3.38 19.57 3.51 19.42 L 5.64 17.3 C 5.78 17.16 5.97 17.08 6.17 17.08 C 6.36 17.08 6.56 17.16 6.7 17.3 Z M 20.49 20.49 C 20.34 20.63 20.15 20.71 19.96 20.71 C 19.76 20.71 19.57 20.63 19.42 20.49 L 17.3 18.36 C 17.17 18.22 17.09 18.03 17.09 17.84 C 17.1 17.64 17.17 17.45 17.31 17.31 C 17.45 17.17 17.64 17.1 17.84 17.09 C 18.03 17.09 18.22 17.17 18.36 17.3 L 20.49 19.42 C 20.63 19.57 20.71 19.76 20.71 19.96 C 20.71 20.15 20.63 20.34 20.49 20.49 Z M 6.7 6.7 C 6.56 6.84 6.36 6.92 6.17 6.92 C 5.97 6.92 5.78 6.84 5.64 6.7 L 3.51 4.57 C 3.44 4.51 3.39 4.42 3.35 4.33 C 3.31 4.24 3.29 4.14 3.29 4.04 C 3.28 3.94 3.3 3.84 3.34 3.75 C 3.38 3.66 3.43 3.58 3.51 3.51 C 3.58 3.43 3.66 3.38 3.75 3.34 C 3.84 3.3 3.94 3.28 4.04 3.29 C 4.14 3.29 4.24 3.31 4.33 3.35 C 4.42 3.39 4.51 3.44 4.57 3.51 L 6.7 5.64 C 6.77 5.71 6.82 5.79 6.86 5.88 C 6.9 5.97 6.92 6.07 6.92 6.17 C 6.92 6.27 6.9 6.36 6.86 6.45 C 6.82 6.55 6.77 6.63 6.7 6.7 Z"></path></svg></sc-if><sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 9 0.42 C 9.15 0.59 9.24 0.81 9.26 1.04 C 9.28 1.27 9.23 1.5 9.12 1.7 C 8.25 3.3 7.8 5.08 7.8 6.89 C 7.8 12.93 12.72 17.81 18.78 17.81 C 19.57 17.81 20.34 17.73 21.08 17.57 C 21.31 17.52 21.54 17.54 21.76 17.62 C 21.97 17.71 22.16 17.85 22.29 18.04 C 22.44 18.24 22.51 18.48 22.5 18.72 C 22.49 18.96 22.4 19.2 22.25 19.38 C 21.07 20.83 19.59 21.99 17.9 22.79 C 16.22 23.59 14.38 24 12.52 24 C 5.6 24 0 18.43 0 11.56 C 0 6.4 3.17 1.97 7.69 0.09 C 7.91 -0.01 8.16 -0.03 8.4 0.03 C 8.63 0.09 8.85 0.23 9 0.42 Z M 7.29 1.97 C 5.55 2.9 4.1 4.28 3.09 5.97 C 2.08 7.66 1.54 9.59 1.54 11.56 C 1.54 17.59 6.46 22.48 12.52 22.48 C 13.97 22.48 15.4 22.2 16.74 21.64 C 18.08 21.08 19.3 20.27 20.32 19.24 C 19.82 19.3 19.3 19.33 18.78 19.33 C 11.87 19.33 6.27 13.76 6.27 6.9 C 6.27 5.14 6.63 3.48 7.29 1.97 Z"></path></svg></sc-if></span></span></button>
+<button type="button" class="only-mob icon-btn" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" aria-controls="mobilni-menu" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border: 1px solid var(--bd-d1d1d1); border-radius: 6px; background: var(--bg-ffffff); color: var(--fg-0e3578); align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z"></path></svg></sc-if>
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 3.75 18 C 3.75 17.8 3.83 17.61 3.97 17.47 C 4.11 17.33 4.3 17.25 4.5 17.25 L 19.5 17.25 C 19.7 17.25 19.89 17.33 20.03 17.47 C 20.17 17.61 20.25 17.8 20.25 18 C 20.25 18.2 20.17 18.39 20.03 18.53 C 19.89 18.67 19.7 18.75 19.5 18.75 L 4.5 18.75 C 4.3 18.75 4.11 18.67 3.97 18.53 C 3.83 18.39 3.75 18.2 3.75 18 Z M 3.75 12 C 3.75 11.8 3.83 11.61 3.97 11.47 C 4.11 11.33 4.3 11.25 4.5 11.25 L 19.5 11.25 C 19.7 11.25 19.89 11.33 20.03 11.47 C 20.17 11.61 20.25 11.8 20.25 12 C 20.25 12.2 20.17 12.39 20.03 12.53 C 19.89 12.67 19.7 12.75 19.5 12.75 L 4.5 12.75 C 4.3 12.75 4.11 12.67 3.97 12.53 C 3.83 12.39 3.75 12.2 3.75 12 Z M 3.75 6 C 3.75 5.8 3.83 5.61 3.97 5.47 C 4.11 5.33 4.3 5.25 4.5 5.25 L 19.5 5.25 C 19.7 5.25 19.89 5.33 20.03 5.47 C 20.17 5.61 20.25 5.8 20.25 6 C 20.25 6.2 20.17 6.39 20.03 6.53 C 19.89 6.67 19.7 6.75 19.5 6.75 L 4.5 6.75 C 4.3 6.75 4.11 6.67 3.97 6.53 C 3.83 6.39 3.75 6.2 3.75 6 Z"></path></svg></sc-if>
+</button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav id="mobilni-menu" class="only-mob" aria-label="Hlavní navigace" style="flex-direction: column; border-bottom: 1px solid var(--bd-e7e7e7); background: var(--bg-ffffff); padding: 8px 0 16px">
+<form role="search" onsubmit="return false" style="display: flex; height: 48px; margin: 8px 16px 12px">
+<label for="mobile-search" class="sr">Hledat na celém portálu</label>
+<input id="mobile-search" type="search" placeholder="Hledat na celém portálu" class="search-input" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--bd-6d6d6d); border-right: 0; border-radius: 6px 0 0 6px; font-family: inherit; font-size: 16px; color: var(--fg-262626); background: var(--bg-ffffff)">
+<a href="Vyhledavani.dc.html" class="search-btn" aria-label="Hledat na celém portálu" style="width: 52px; height: 48px; flex: none; border: 0; border-radius: 0 6px 6px 0; background: var(--bg-00469b); color: var(--fg-ffffff); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+</a>
+</form>
+
+<a href="Katalog.dc.html" class="m-link" aria-current="page" style="padding: 14px 16px; font-size: 18px; font-weight: 500; color: var(--fg-00469b); text-decoration: none; border-left: 4px solid var(--bd-00469b); background: var(--bg-f2f6fc)">Katalog datových sad</a>
+<a href="Pruvodce.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 1px solid var(--bd-f6f6f6)">Průvodce daty</a>
+<a href="Navody.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 1px solid var(--bd-f6f6f6)">Návody a analýzy</a>
+<a href="Api.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 1px solid var(--bd-f6f6f6)">API</a>
+<a href="Stranka.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none">O portálu</a>
+<button type="button" role="switch" aria-checked="{{dark}}" onClick="{{toggleTheme}}" style="margin: 12px 16px 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg-262626); font-family: inherit; font-size: 18px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left"><span>Tmavý režim</span><span aria-hidden="true" style="position: relative; display: block; flex: none; width: 40px; height: 24px; border-radius: 999px; background: {{trackBg}}; transition: background 0.2s"><span style="position: absolute; top: 1px; left: {{knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-ffffff); box-shadow: 0 1px 3px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; color: var(--fg-3b3b3b); transition: left 0.2s"><sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 12 16.5 C 10.81 16.5 9.66 16.03 8.82 15.18 C 7.97 14.34 7.5 13.19 7.5 12 C 7.5 10.81 7.97 9.66 8.82 8.82 C 9.66 7.97 10.81 7.5 12 7.5 C 13.19 7.5 14.34 7.97 15.18 8.82 C 16.03 9.66 16.5 10.81 16.5 12 C 16.5 13.19 16.03 14.34 15.18 15.18 C 14.34 16.03 13.19 16.5 12 16.5 Z M 12 18 C 13.59 18 15.12 17.37 16.24 16.24 C 17.37 15.12 18 13.59 18 12 C 18 10.41 17.37 8.88 16.24 7.76 C 15.12 6.63 13.59 6 12 6 C 10.41 6 8.88 6.63 7.76 7.76 C 6.63 8.88 6 10.41 6 12 C 6 13.59 6.63 15.12 7.76 16.24 C 8.88 17.37 10.41 18 12 18 Z M 12 0 C 12.2 0 12.39 0.08 12.53 0.22 C 12.67 0.36 12.75 0.55 12.75 0.75 L 12.75 3.75 C 12.75 3.95 12.67 4.14 12.53 4.28 C 12.39 4.42 12.2 4.5 12 4.5 C 11.8 4.5 11.61 4.42 11.47 4.28 C 11.33 4.14 11.25 3.95 11.25 3.75 L 11.25 0.75 C 11.25 0.55 11.33 0.36 11.47 0.22 C 11.61 0.08 11.8 0 12 0 Z M 12 19.5 C 12.2 19.5 12.39 19.58 12.53 19.72 C 12.67 19.86 12.75 20.05 12.75 20.25 L 12.75 23.25 C 12.75 23.45 12.67 23.64 12.53 23.78 C 12.39 23.92 12.2 24 12 24 C 11.8 24 11.61 23.92 11.47 23.78 C 11.33 23.64 11.25 23.45 11.25 23.25 L 11.25 20.25 C 11.25 20.05 11.33 19.86 11.47 19.72 C 11.61 19.58 11.8 19.5 12 19.5 Z M 24 12 C 24 12.2 23.92 12.39 23.78 12.53 C 23.64 12.67 23.45 12.75 23.25 12.75 L 20.25 12.75 C 20.05 12.75 19.86 12.67 19.72 12.53 C 19.58 12.39 19.5 12.2 19.5 12 C 19.5 11.8 19.58 11.61 19.72 11.47 C 19.86 11.33 20.05 11.25 20.25 11.25 L 23.25 11.25 C 23.45 11.25 23.64 11.33 23.78 11.47 C 23.92 11.61 24 11.8 24 12 Z M 4.5 12 C 4.5 12.2 4.42 12.39 4.28 12.53 C 4.14 12.67 3.95 12.75 3.75 12.75 L 0.75 12.75 C 0.55 12.75 0.36 12.67 0.22 12.53 C 0.08 12.39 0 12.2 0 12 C 0 11.8 0.08 11.61 0.22 11.47 C 0.36 11.33 0.55 11.25 0.75 11.25 L 3.75 11.25 C 3.95 11.25 4.14 11.33 4.28 11.47 C 4.42 11.61 4.5 11.8 4.5 12 Z M 20.49 3.51 C 20.63 3.66 20.71 3.85 20.71 4.04 C 20.71 4.24 20.63 4.43 20.49 4.57 L 18.36 6.7 C 18.29 6.77 18.21 6.82 18.12 6.86 C 18.03 6.9 17.93 6.92 17.83 6.92 C 17.63 6.92 17.44 6.84 17.3 6.7 C 17.23 6.63 17.18 6.54 17.14 6.45 C 17.1 6.36 17.08 6.26 17.08 6.17 C 17.08 5.97 17.16 5.78 17.3 5.64 L 19.42 3.51 C 19.57 3.37 19.76 3.29 19.96 3.29 C 20.15 3.29 20.34 3.37 20.49 3.51 Z M 6.7 17.3 C 6.84 17.44 6.92 17.64 6.92 17.83 C 6.92 18.03 6.84 18.22 6.7 18.36 L 4.57 20.49 C 4.43 20.62 4.24 20.7 4.05 20.7 C 3.85 20.69 3.66 20.62 3.52 20.48 C 3.38 20.34 3.31 20.15 3.3 19.95 C 3.3 19.76 3.38 19.57 3.51 19.42 L 5.64 17.3 C 5.78 17.16 5.97 17.08 6.17 17.08 C 6.36 17.08 6.56 17.16 6.7 17.3 Z M 20.49 20.49 C 20.34 20.63 20.15 20.71 19.96 20.71 C 19.76 20.71 19.57 20.63 19.42 20.49 L 17.3 18.36 C 17.17 18.22 17.09 18.03 17.09 17.84 C 17.1 17.64 17.17 17.45 17.31 17.31 C 17.45 17.17 17.64 17.1 17.84 17.09 C 18.03 17.09 18.22 17.17 18.36 17.3 L 20.49 19.42 C 20.63 19.57 20.71 19.76 20.71 19.96 C 20.71 20.15 20.63 20.34 20.49 20.49 Z M 6.7 6.7 C 6.56 6.84 6.36 6.92 6.17 6.92 C 5.97 6.92 5.78 6.84 5.64 6.7 L 3.51 4.57 C 3.44 4.51 3.39 4.42 3.35 4.33 C 3.31 4.24 3.29 4.14 3.29 4.04 C 3.28 3.94 3.3 3.84 3.34 3.75 C 3.38 3.66 3.43 3.58 3.51 3.51 C 3.58 3.43 3.66 3.38 3.75 3.34 C 3.84 3.3 3.94 3.28 4.04 3.29 C 4.14 3.29 4.24 3.31 4.33 3.35 C 4.42 3.39 4.51 3.44 4.57 3.51 L 6.7 5.64 C 6.77 5.71 6.82 5.79 6.86 5.88 C 6.9 5.97 6.92 6.07 6.92 6.17 C 6.92 6.27 6.9 6.36 6.86 6.45 C 6.82 6.55 6.77 6.63 6.7 6.7 Z"></path></svg></sc-if><sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 9 0.42 C 9.15 0.59 9.24 0.81 9.26 1.04 C 9.28 1.27 9.23 1.5 9.12 1.7 C 8.25 3.3 7.8 5.08 7.8 6.89 C 7.8 12.93 12.72 17.81 18.78 17.81 C 19.57 17.81 20.34 17.73 21.08 17.57 C 21.31 17.52 21.54 17.54 21.76 17.62 C 21.97 17.71 22.16 17.85 22.29 18.04 C 22.44 18.24 22.51 18.48 22.5 18.72 C 22.49 18.96 22.4 19.2 22.25 19.38 C 21.07 20.83 19.59 21.99 17.9 22.79 C 16.22 23.59 14.38 24 12.52 24 C 5.6 24 0 18.43 0 11.56 C 0 6.4 3.17 1.97 7.69 0.09 C 7.91 -0.01 8.16 -0.03 8.4 0.03 C 8.63 0.09 8.85 0.23 9 0.42 Z M 7.29 1.97 C 5.55 2.9 4.1 4.28 3.09 5.97 C 2.08 7.66 1.54 9.59 1.54 11.56 C 1.54 17.59 6.46 22.48 12.52 22.48 C 13.97 22.48 15.4 22.2 16.74 21.64 C 18.08 21.08 19.3 20.27 20.32 19.24 C 19.82 19.3 19.3 19.33 18.78 19.33 C 11.87 19.33 6.27 13.76 6.27 6.9 C 6.27 5.14 6.63 3.48 7.29 1.97 Z"></path></svg></sc-if></span></span></button>
+</nav>
+</sc-if>
+<nav class="only-desk" aria-label="Hlavní navigace" style="border-bottom: 1px solid var(--bd-e7e7e7)">
+<div style="max-width: 1232px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 24px; justify-content: {{navAlign}}; padding-left: {{navOffset}}; box-sizing: border-box">
+<a href="Katalog.dc.html" class="nav-link" aria-current="page" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-00469b); text-decoration: none; border-bottom: 3px solid var(--bd-00469b)">Katalog datových sad</a>
+<a href="Pruvodce.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">Průvodce daty</a>
+<a href="Navody.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">Návody a analýzy</a>
+<a href="Api.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">API</a>
+<a href="Stranka.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">O portálu</a>
+</div>
+</nav>
+</header>
+
+<!-- ZÁHLAVÍ KATALOGU -->
+<section id="obsah" style="background: var(--bg-f2f6fc); border-bottom: 1px solid var(--bd-e2eef8)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Drobečková navigace">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px">
+<li style="display: flex; align-items: center; gap: 8px"><a href="Main.dc.html" style="color: var(--fg-00469b)">Úvod</a><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg-6d6d6d)" aria-hidden="true"><path d="M 6.97 2.47 C 7.04 2.4 7.12 2.34 7.21 2.31 C 7.3 2.27 7.4 2.25 7.5 2.25 C 7.6 2.25 7.7 2.27 7.79 2.31 C 7.88 2.34 7.96 2.4 8.03 2.47 L 17.03 11.47 C 17.1 11.54 17.16 11.62 17.19 11.71 C 17.23 11.8 17.25 11.9 17.25 12 C 17.25 12.1 17.23 12.2 17.19 12.29 C 17.16 12.38 17.1 12.46 17.03 12.53 L 8.03 21.53 C 7.89 21.67 7.7 21.75 7.5 21.75 C 7.3 21.75 7.11 21.67 6.97 21.53 C 6.83 21.39 6.75 21.2 6.75 21 C 6.75 20.8 6.83 20.61 6.97 20.47 L 15.44 12 L 6.97 3.53 C 6.9 3.46 6.84 3.38 6.81 3.29 C 6.77 3.2 6.75 3.1 6.75 3 C 6.75 2.9 6.77 2.8 6.81 2.71 C 6.84 2.62 6.9 2.54 6.97 2.47 Z"></path></svg></li>
+<li aria-current="page" style="color: var(--fg-4f4f4f)">Katalog datových sad</li>
+</ol>
+</nav>
+<h1 class="kat-h1" style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 700; color: var(--fg-0c1838)">Katalog datových sad</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--fg-4f4f4f); max-width: 760px">Všechny otevřené datové sady Ministerstva financí a podřízených organizací. Hledejte podle názvu a popisu a výsledky upřesněte filtry.</p>
+<form role="search" onSubmit="{{onSearch}}" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-width: 920px">
+<label for="kat-search" style="font-size: 16px; font-weight: 500; color: var(--fg-0c1838)">Hledat v katalogu datových sad</label>
+<div style="display: flex; height: 56px">
+<div style="position: relative; flex: 1; min-width: 0; display: flex">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="position: absolute; left: 16px; top: 18px; color: var(--fg-6d6d6d); pointer-events: none" aria-hidden="true"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+<input id="kat-search" type="search" value="{{draft}}" onChange="{{onDraft}}" placeholder="Název nebo popis datové sady, např. faktury, ARES…" class="search-input" style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 16px 0 48px; border: 1px solid var(--bd-6d6d6d); border-right: 0; border-radius: 6px 0 0 6px; font-family: inherit; font-size: 18px; color: var(--fg-262626); background: var(--bg-ffffff)">
+
+</div>
+<button type="submit" class="search-btn" style="flex: none; height: 56px; padding: 0 28px; border: 0; border-radius: 0 6px 6px 0; background: var(--bg-00469b); color: var(--fg-ffffff); font-family: inherit; font-size: 18px; font-weight: 500; cursor: pointer">Hledat</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- OBSAH KATALOGU -->
+<section aria-label="Výsledky katalogu" style="background: var(--bg-ffffff)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-direction: column; gap: 24px">
+
+<sc-if value="{{hasActive}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 14px; color: var(--fg-4f4f4f); margin-right: 4px">Aktivní filtry:</span>
+<sc-for list="{{chips}}" as="chip" hint-placeholder-count="2">
+<button type="button" class="chip" onClick="{{chip.remove}}" aria-label="Odebrat filtr {{chip.label}}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line-soft); border-radius: 999px; background: var(--bg-f2f6fc); color: var(--fg-0e3578); font-family: inherit; font-size: 14px; cursor: pointer">{{chip.label}}<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z"></path></svg></button>
+</sc-for>
+<button type="button" onClick="{{clearAll}}" style="height: 36px; padding: 0 8px; border: 0; background: transparent; color: var(--fg-00469b); font-family: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; cursor: pointer">Zrušit všechny filtry</button>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+
+<!-- FILTRY -->
+<button type="button" class="only-mob filters-btn" aria-expanded="{{filtersOpen}}" aria-controls="kat-filtry" onClick="{{toggleFilters}}" style="width: 100%; height: 48px; border: 1px solid var(--bd-00469b); border-radius: 6px; background: var(--bg-ffffff); color: var(--fg-00469b); font-family: inherit; font-size: 16px; font-weight: 500; align-items: center; justify-content: center; gap: 10px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 17.25 3 C 16.95 3 16.66 3.06 16.39 3.17 C 16.12 3.28 15.87 3.45 15.66 3.66 C 15.45 3.87 15.28 4.12 15.17 4.39 C 15.06 4.66 15 4.95 15 5.25 C 15 5.55 15.06 5.84 15.17 6.11 C 15.28 6.38 15.45 6.63 15.66 6.84 C 15.87 7.05 16.12 7.22 16.39 7.33 C 16.66 7.44 16.95 7.5 17.25 7.5 C 17.85 7.5 18.42 7.26 18.84 6.84 C 19.26 6.42 19.5 5.85 19.5 5.25 C 19.5 4.65 19.26 4.08 18.84 3.66 C 18.42 3.24 17.85 3 17.25 3 Z M 13.58 4.5 C 13.75 3.65 14.21 2.89 14.88 2.34 C 15.55 1.8 16.38 1.5 17.25 1.5 C 18.12 1.5 18.95 1.8 19.62 2.34 C 20.29 2.89 20.75 3.65 20.92 4.5 L 24 4.5 L 24 6 L 20.92 6 C 20.75 6.85 20.29 7.61 19.62 8.16 C 18.95 8.7 18.12 9 17.25 9 C 16.38 9 15.55 8.7 14.88 8.16 C 14.21 7.61 13.75 6.85 13.58 6 L 0 6 L 0 4.5 L 13.58 4.5 Z M 6.75 10.5 C 6.15 10.5 5.58 10.74 5.16 11.16 C 4.74 11.58 4.5 12.15 4.5 12.75 C 4.5 13.35 4.74 13.92 5.16 14.34 C 5.58 14.76 6.15 15 6.75 15 C 7.35 15 7.92 14.76 8.34 14.34 C 8.76 13.92 9 13.35 9 12.75 C 9 12.15 8.76 11.58 8.34 11.16 C 7.92 10.74 7.35 10.5 6.75 10.5 Z M 3.07 12 C 3.25 11.15 3.71 10.39 4.38 9.84 C 5.05 9.3 5.88 9 6.75 9 C 7.62 9 8.45 9.3 9.12 9.84 C 9.79 10.39 10.25 11.15 10.42 12 L 24 12 L 24 13.5 L 10.42 13.5 C 10.25 14.35 9.79 15.11 9.12 15.66 C 8.45 16.2 7.62 16.5 6.75 16.5 C 5.88 16.5 5.05 16.2 4.38 15.66 C 3.71 15.11 3.25 14.35 3.07 13.5 L 0 13.5 L 0 12 L 3.07 12 Z M 17.25 18 C 16.65 18 16.08 18.24 15.66 18.66 C 15.24 19.08 15 19.65 15 20.25 C 15 20.85 15.24 21.42 15.66 21.84 C 16.08 22.26 16.65 22.5 17.25 22.5 C 17.85 22.5 18.42 22.26 18.84 21.84 C 19.26 21.42 19.5 20.85 19.5 20.25 C 19.5 19.65 19.26 19.08 18.84 18.66 C 18.42 18.24 17.85 18 17.25 18 Z M 13.58 19.5 C 13.75 18.65 14.21 17.89 14.88 17.34 C 15.55 16.8 16.38 16.5 17.25 16.5 C 18.12 16.5 18.95 16.8 19.62 17.34 C 20.29 17.89 20.75 18.65 20.92 19.5 L 24 19.5 L 24 21 L 20.92 21 C 20.75 21.85 20.29 22.61 19.62 23.16 C 18.95 23.7 18.12 24 17.25 24 C 16.38 24 15.55 23.7 14.88 23.16 C 14.21 22.61 13.75 21.85 13.58 21 L 0 21 L 0 19.5 L 13.58 19.5 Z"></path></svg>{{filtersBtnLabel}}</button>
+
+<aside id="kat-filtry" class="filters {{filtersCls}}" aria-label="Filtry" style="flex: 0 0 296px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 16px; background: var(--bg-f2f6fc)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; color: var(--fg-0c1838)">Filtrovat</h2>
+<sc-if value="{{hasFacetSel}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{clearFacets}}" style="padding: 4px 0; border: 0; background: transparent; color: var(--fg-00469b); font-family: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; cursor: pointer">Vymazat filtry</button></sc-if>
+</div>
+<sc-for list="{{facets}}" as="f" hint-placeholder-count="3">
+<div style="border-top: 1px solid var(--line-soft); padding: 8px 0">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--fg-0c1838); font-family: inherit; font-size: 18px; font-weight: 500; text-align: left; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 8px">{{f.label}}<sc-if value="{{f.hasSel}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: var(--bg-00469b); color: var(--fg-ffffff); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{f.selCount}}</span></sc-if></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg-00469b); transform: {{f.rot}}; transition: transform 0.15s" aria-hidden="true"><path d="M 2.47 6.97 C 2.54 6.9 2.62 6.84 2.71 6.81 C 2.8 6.77 2.9 6.75 3 6.75 C 3.1 6.75 3.2 6.77 3.29 6.81 C 3.38 6.84 3.46 6.9 3.53 6.97 L 12 15.44 L 20.47 6.97 C 20.54 6.9 20.62 6.84 20.71 6.81 C 20.8 6.77 20.9 6.75 21 6.75 C 21.1 6.75 21.2 6.77 21.29 6.81 C 21.38 6.84 21.46 6.9 21.53 6.97 C 21.6 7.04 21.66 7.12 21.69 7.21 C 21.73 7.3 21.75 7.4 21.75 7.5 C 21.75 7.6 21.73 7.7 21.69 7.79 C 21.66 7.88 21.6 7.96 21.53 8.03 L 12.53 17.03 C 12.46 17.1 12.38 17.16 12.29 17.19 C 12.2 17.23 12.1 17.25 12 17.25 C 11.9 17.25 11.8 17.23 11.71 17.19 C 11.62 17.16 11.54 17.1 11.47 17.03 L 2.47 8.03 C 2.4 7.96 2.34 7.88 2.31 7.79 C 2.27 7.7 2.25 7.6 2.25 7.5 C 2.25 7.4 2.27 7.3 2.31 7.21 C 2.34 7.12 2.4 7.04 2.47 6.97 Z"></path></svg>
+</button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px">
+<sc-if value="{{f.searchable}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; margin: 4px 0 8px">
+<label class="sr" for="tema-find">Najít téma</label>
+<input id="tema-find" type="search" class="search-input" placeholder="Najít téma" autocomplete="off" value="{{f.term}}" onChange="{{f.onTerm}}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 12px 0 40px; border: 1px solid var(--bd-6d6d6d); border-radius: 6px; font-family: inherit; font-size: 16px; color: var(--fg-262626); background: var(--bg-ffffff)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="position: absolute; left: 14px; top: 14px; color: var(--fg-6d6d6d); pointer-events: none"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+</div>
+</sc-if>
+<sc-if value="{{f.noMatch}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px 0; font-size: 14px; color: var(--fg-6d6d6d)">Žádné téma neodpovídá hledanému textu.</p></sc-if>
+<sc-for list="{{f.visible}}" as="opt" hint-placeholder-count="4">
+<label class="opt-row" style="display: flex; align-items: flex-start; gap: 12px; min-height: 40px; padding: 8px; margin: 0 -8px; border-radius: 6px; cursor: pointer; opacity: {{opt.opacity}}">
+<input type="checkbox" class="kat-check" checked="{{opt.checked}}" disabled="{{opt.disabled}}" onChange="{{opt.toggle}}" style="width: 20px; height: 20px; margin: 1px 0 0; flex: none; cursor: pointer">
+<span style="flex: 1; font-size: 16px; line-height: 1.4; color: var(--fg-262626)">{{opt.label}}</span>
+<span style="font-size: 14px; line-height: 1.6; color: var(--fg-6d6d6d)">{{opt.count}}</span>
+</label>
+</sc-for>
+<sc-if value="{{f.canMore}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{f.toggleMore}}" style="align-self: flex-start; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--fg-00469b); font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer">{{f.moreLabel}}<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="transform: {{f.moreRot}}" aria-hidden="true"><path d="M 2.47 6.97 C 2.54 6.9 2.62 6.84 2.71 6.81 C 2.8 6.77 2.9 6.75 3 6.75 C 3.1 6.75 3.2 6.77 3.29 6.81 C 3.38 6.84 3.46 6.9 3.53 6.97 L 12 15.44 L 20.47 6.97 C 20.54 6.9 20.62 6.84 20.71 6.81 C 20.8 6.77 20.9 6.75 21 6.75 C 21.1 6.75 21.2 6.77 21.29 6.81 C 21.38 6.84 21.46 6.9 21.53 6.97 C 21.6 7.04 21.66 7.12 21.69 7.21 C 21.73 7.3 21.75 7.4 21.75 7.5 C 21.75 7.6 21.73 7.7 21.69 7.79 C 21.66 7.88 21.6 7.96 21.53 8.03 L 12.53 17.03 C 12.46 17.1 12.38 17.16 12.29 17.19 C 12.2 17.23 12.1 17.25 12 17.25 C 11.9 17.25 11.8 17.23 11.71 17.19 C 11.62 17.16 11.54 17.1 11.47 17.03 L 2.47 8.03 C 2.4 7.96 2.34 7.88 2.31 7.79 C 2.27 7.7 2.25 7.6 2.25 7.5 C 2.25 7.4 2.27 7.3 2.31 7.21 C 2.34 7.12 2.4 7.04 2.47 6.97 Z"></path></svg></button></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<button type="button" class="only-mob btn-primary" onClick="{{toggleFilters}}" style="width: 100%; height: 48px; margin-top: 16px; border: 0; border-radius: 6px; background: var(--bg-00469b); color: var(--fg-ffffff); font-family: inherit; font-size: 16px; font-weight: 500; align-items: center; justify-content: center; cursor: pointer">Zobrazit {{total}} {{totalWord}}</button>
+</aside>
+
+<!-- VÝSLEDKY -->
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p role="status" style="margin: 0; font-size: 18px; color: var(--fg-262626)">Nalezeno <strong style="font-weight: 700; color: var(--fg-0c1838)">{{total}}</strong> {{totalWord}}</p>
+<label class="opt-row" style="display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; margin: 0 -8px; border-radius: 6px; font-size: 16px; color: var(--fg-262626); cursor: pointer; align-self: flex-start">
+<input type="checkbox" class="kat-check" checked="{{showChildren}}" onChange="{{toggleChildren}}" style="width: 20px; height: 20px; margin: 0; flex: none; cursor: pointer">
+Zobrazit i dílčí datové sady<sc-if value="{{hasHidden}}" hint-placeholder-val="{{ true }}"><span style="color: var(--fg-6d6d6d)">(skryto {{hiddenCount}})</span></sc-if>
+</label>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<label for="kat-sort" style="font-size: 14px; color: var(--fg-4f4f4f); white-space: nowrap">Řadit podle</label>
+<select id="kat-sort" class="search-input" value="{{sort}}" onChange="{{onSort}}" style="height: 44px; min-width: 220px; padding: 0 12px; border: 1px solid var(--bd-6d6d6d); border-radius: 6px; background: var(--bg-ffffff); color: var(--fg-262626); font-family: inherit; font-size: 16px; cursor: pointer">
+<option value="date">Naposledy aktualizované</option>
+<option value="az">Název A–Z</option>
+<option value="za">Název Z–A</option>
+</select>
+</div>
+</div>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; border: 1px dashed var(--bd-d1d1d1); border-radius: 16px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 500; color: var(--fg-0e3578)">Žádná datová sada neodpovídá zadání</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--fg-4f4f4f)">Zkuste obecnější hledaný text, zkontrolujte překlepy nebo odeberte některý z filtrů.</p>
+<button type="button" class="btn-primary" onClick="{{clearAll}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--bg-00469b); color: var(--fg-ffffff); font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Zrušit všechny filtry</button>
+</div>
+</sc-if>
+
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{results}}" as="d" hint-placeholder-count="6">
+<li>
+<a href="{{d.href}}" class="g-card res-card {{d.cardCls}}" style="display: flex; align-items: center; gap: 24px; box-sizing: border-box; padding: 20px 24px; background: var(--bg-ffffff); border: 1px solid var(--bd-e7e7e7); border-radius: 16px; text-decoration: none; color: var(--fg-262626)">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{d.isSeries}}" hint-placeholder-val="{{ false }}"><span class="series-badge" style="align-self: flex-start; flex: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--bg-e2eef8); color: var(--fg-0e3578); font-size: 14px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 1.5 5.25 C 1.5 4.65 1.74 4.08 2.16 3.66 C 2.58 3.24 3.15 3 3.75 3 L 7.9 3 C 9.33 3 10.54 3.84 11.36 4.78 C 11.98 5.47 12.72 6 13.5 6 L 20.25 6 C 20.85 6 21.42 6.24 21.84 6.66 C 22.26 7.08 22.5 7.65 22.5 8.25 L 22.5 9.21 C 23.35 9.61 23.91 10.52 23.78 11.53 L 22.82 19.22 C 22.71 20.12 22.27 20.96 21.58 21.56 C 20.9 22.17 20.01 22.5 19.1 22.5 L 4.9 22.5 C 3.98 22.5 3.1 22.17 2.42 21.56 C 1.73 20.96 1.29 20.12 1.18 19.22 L 0.22 11.53 C 0.16 11.06 0.25 10.58 0.48 10.16 C 0.71 9.74 1.07 9.41 1.5 9.21 L 1.5 5.25 Z M 3 9 L 21 9 L 21 8.25 C 21 8.05 20.92 7.86 20.78 7.72 C 20.64 7.58 20.45 7.5 20.25 7.5 L 13.5 7.5 C 12.05 7.5 10.94 6.56 10.24 5.77 C 9.56 5 8.73 4.5 7.9 4.5 L 3.75 4.5 C 3.55 4.5 3.36 4.58 3.22 4.72 C 3.08 4.86 3 5.05 3 5.25 L 3 9 Z M 2.45 10.5 C 2.34 10.5 2.24 10.52 2.14 10.57 C 2.04 10.61 1.96 10.67 1.89 10.75 C 1.82 10.83 1.76 10.93 1.73 11.03 C 1.7 11.13 1.69 11.24 1.71 11.34 L 2.67 19.03 C 2.73 19.57 3 20.07 3.41 20.44 C 3.82 20.8 4.35 21 4.9 21 L 19.1 21 C 19.65 21 20.18 20.8 20.59 20.44 C 21 20.07 21.27 19.57 21.33 19.03 L 22.29 11.34 C 22.31 11.24 22.3 11.13 22.27 11.03 C 22.24 10.93 22.18 10.83 22.11 10.75 C 22.04 10.67 21.96 10.61 21.86 10.57 C 21.76 10.52 21.66 10.5 21.55 10.5 L 2.45 10.5 Z"></path></svg>{{d.seriesLabel}}</span></sc-if>
+<span class="res-title" title="{{d.title}}" style="font-size: 20px; line-height: 27px; height: 27px; font-weight: 500; color: var(--fg-0e3578); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.title}}</span>
+<span class="clamp2" style="height: 48px; font-size: 16px; line-height: 24px; color: var(--fg-4f4f4f)">{{d.desc}}</span>
+<span class="res-meta" style="display: flex; align-items: center; gap: 16px; height: 24px; margin-top: 4px; font-size: 14px; color: var(--fg-6d6d6d); white-space: nowrap; overflow: hidden">
+<span style="flex: none; display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 5.25 0 C 5.45 0 5.64 0.08 5.78 0.22 C 5.92 0.36 6 0.55 6 0.75 L 6 1.5 L 18 1.5 L 18 0.75 C 18 0.55 18.08 0.36 18.22 0.22 C 18.36 0.08 18.55 0 18.75 0 C 18.95 0 19.14 0.08 19.28 0.22 C 19.42 0.36 19.5 0.55 19.5 0.75 L 19.5 1.5 L 21 1.5 C 21.8 1.5 22.56 1.82 23.12 2.38 C 23.68 2.94 24 3.7 24 4.5 L 24 21 C 24 21.8 23.68 22.56 23.12 23.12 C 22.56 23.68 21.8 24 21 24 L 3 24 C 2.2 24 1.44 23.68 0.88 23.12 C 0.32 22.56 0 21.8 0 21 L 0 4.5 C 0 3.7 0.32 2.94 0.88 2.38 C 1.44 1.82 2.2 1.5 3 1.5 L 4.5 1.5 L 4.5 0.75 C 4.5 0.55 4.58 0.36 4.72 0.22 C 4.86 0.08 5.05 0 5.25 0 Z M 1.5 6 L 1.5 21 C 1.5 21.4 1.66 21.78 1.94 22.06 C 2.22 22.34 2.6 22.5 3 22.5 L 21 22.5 C 21.4 22.5 21.78 22.34 22.06 22.06 C 22.34 21.78 22.5 21.4 22.5 21 L 22.5 6 L 1.5 6 Z"></path></svg>Aktualizováno {{d.dateText}}</span>
+<sc-if value="{{d.isChild}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">Součást: <span style="color: var(--fg-262626); font-weight: 500">{{d.parentTitle}}</span></span></sc-if>
+</span>
+</span>
+<span class="res-side" style="display: flex; align-items: center; gap: 16px; flex: none">
+<span class="res-tags" style="display: flex; flex-wrap: wrap; align-content: center; justify-content: flex-end; gap: 6px; width: 184px">
+<sc-for list="{{d.formats}}" as="fm" hint-placeholder-count="2"><span class="fm {{fm.cls}}">{{fm.label}}</span></sc-for>
+</span>
+<svg class="res-chev" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg-00469b)" aria-hidden="true"><path d="M 6.97 2.47 C 7.04 2.4 7.12 2.34 7.21 2.31 C 7.3 2.27 7.4 2.25 7.5 2.25 C 7.6 2.25 7.7 2.27 7.79 2.31 C 7.88 2.34 7.96 2.4 8.03 2.47 L 17.03 11.47 C 17.1 11.54 17.16 11.62 17.19 11.71 C 17.23 11.8 17.25 11.9 17.25 12 C 17.25 12.1 17.23 12.2 17.19 12.29 C 17.16 12.38 17.1 12.46 17.03 12.53 L 8.03 21.53 C 7.89 21.67 7.7 21.75 7.5 21.75 C 7.3 21.75 7.11 21.67 6.97 21.53 C 6.83 21.39 6.75 21.2 6.75 21 C 6.75 20.8 6.83 20.61 6.97 20.47 L 15.44 12 L 6.97 3.53 C 6.9 3.46 6.84 3.38 6.81 3.29 C 6.77 3.2 6.75 3.1 6.75 3 C 6.75 2.9 6.77 2.8 6.81 2.71 C 6.84 2.62 6.9 2.54 6.97 2.47 Z"></path></svg>
+</span>
+</a>
+</li>
+</sc-for>
+</ul>
+
+<sc-if value="{{multiPage}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Stránkování" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 16px">
+<button type="button" class="pg-btn" onClick="{{prevPage}}" disabled="{{isFirst}}" aria-label="Předchozí stránka" style="width: 44px; height: 44px; border: 1px solid var(--bd-d1d1d1); border-radius: 6px; background: var(--bg-ffffff); color: var(--fg-00469b); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{prevOpacity}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(180deg)" aria-hidden="true"><path d="M 6.97 2.47 C 7.04 2.4 7.12 2.34 7.21 2.31 C 7.3 2.27 7.4 2.25 7.5 2.25 C 7.6 2.25 7.7 2.27 7.79 2.31 C 7.88 2.34 7.96 2.4 8.03 2.47 L 17.03 11.47 C 17.1 11.54 17.16 11.62 17.19 11.71 C 17.23 11.8 17.25 11.9 17.25 12 C 17.25 12.1 17.23 12.2 17.19 12.29 C 17.16 12.38 17.1 12.46 17.03 12.53 L 8.03 21.53 C 7.89 21.67 7.7 21.75 7.5 21.75 C 7.3 21.75 7.11 21.67 6.97 21.53 C 6.83 21.39 6.75 21.2 6.75 21 C 6.75 20.8 6.83 20.61 6.97 20.47 L 15.44 12 L 6.97 3.53 C 6.9 3.46 6.84 3.38 6.81 3.29 C 6.77 3.2 6.75 3.1 6.75 3 C 6.75 2.9 6.77 2.8 6.81 2.71 C 6.84 2.62 6.9 2.54 6.97 2.47 Z"></path></svg></button>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="2">
+<button type="button" class="pg-btn" onClick="{{p.go}}" aria-current="{{p.current}}" aria-label="Stránka {{p.n}}" style="min-width: 44px; height: 44px; padding: 0 8px; border: 1px solid {{p.border}}; border-radius: 6px; background: {{p.bg}}; color: {{p.fg}}; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer">{{p.n}}</button>
+</sc-for>
+<button type="button" class="pg-btn" onClick="{{nextPage}}" disabled="{{isLast}}" aria-label="Další stránka" style="width: 44px; height: 44px; border: 1px solid var(--bd-d1d1d1); border-radius: 6px; background: var(--bg-ffffff); color: var(--fg-00469b); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{nextOpacity}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 6.97 2.47 C 7.04 2.4 7.12 2.34 7.21 2.31 C 7.3 2.27 7.4 2.25 7.5 2.25 C 7.6 2.25 7.7 2.27 7.79 2.31 C 7.88 2.34 7.96 2.4 8.03 2.47 L 17.03 11.47 C 17.1 11.54 17.16 11.62 17.19 11.71 C 17.23 11.8 17.25 11.9 17.25 12 C 17.25 12.1 17.23 12.2 17.19 12.29 C 17.16 12.38 17.1 12.46 17.03 12.53 L 8.03 21.53 C 7.89 21.67 7.7 21.75 7.5 21.75 C 7.3 21.75 7.11 21.67 6.97 21.53 C 6.83 21.39 6.75 21.2 6.75 21 C 6.75 20.8 6.83 20.61 6.97 20.47 L 15.44 12 L 6.97 3.53 C 6.9 3.46 6.84 3.38 6.81 3.29 C 6.77 3.2 6.75 3.1 6.75 3 C 6.75 2.9 6.77 2.8 6.81 2.71 C 6.84 2.62 6.9 2.54 6.97 2.47 Z"></path></svg></button>
+</nav>
+</sc-if>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PATIČKA -->
+<footer style="background: var(--bg-0c1838); color: var(--fg-ffffff)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 56px 24px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">Kontakt</span>
+<span>Ministerstvo financí ČR</span>
+<span>Letenská 15, 118 10 Praha 1</span>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">otevrenadata@mf.gov.cz</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">Portál</span>
+<a href="Katalog.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Katalog datových sad</a>
+<a href="Pruvodce.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Průvodce daty</a>
+<a href="Navody.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Návody a analýzy</a>
+<a href="Api.dc.html" class="f-link" style="color: var(--fg-cee3f4)">API</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">Informační systémy</span>
+<a href="ClanekAres.dc.html" class="f-link" style="color: var(--fg-cee3f4)">ARES</a>
+<a href="ClanekMonitor.dc.html" class="f-link" style="color: var(--fg-cee3f4)">MONITOR</a>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">Registr dotací</a>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">Faktury a smlouvy</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">O portálu</span>
+<a href="Pristupnost.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Prohlášení o přístupnosti</a>
+<a href="StrankaPodminky.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Podmínky užití dat</a>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">Aktuální stav služeb</a>
+<a href="StrankaMapa.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Mapa stránek</a>
+</div>
+</div>
+<div style="border-top: 1px solid var(--bd-102657); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--fg-cee3f4)">
+<span>© Ministerstvo financí České republiky</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tmavyRezim":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      menuOpen: false, dark: null,
+      draft: '', q: '',
+      sel: { tema: [], prov: [], format: [] },
+      sort: 'date', page: 1,
+      closed: {}, more: {},
+      filtersOpen: false,
+      showChildren: false, temaTerm: ''
+    };
+    this.DATA = [
+      {"id": 1, "title": "A24 – Movitý majetek v Informačním systému majetku státu", "desc": "Tato datová sada obsahuje slovník dle Otevřené formální normy.", "prov": "Ministerstvo financí", "tema": "Administrativní budovy státu", "formats": ["CSV", "JSON", "RDF"], "date": "2026-10-21"},
+      {"id": 2, "title": "Akce EDS/SMVS/ZED", "desc": "Akce EDS/SMVS/ZED představuje nejnižší úroveň členění výdajů z hlediska jejich příslušnosti k programům podle § 12 a § 13 rozpočtových pravidel. Každá akce je označena unikátním identifikačním číslem.", "prov": "Ministerstvo financí", "tema": "Dotace", "formats": ["CSV", "Excel XLSX", "XML"], "date": "2026-10-15"},
+      {"id": 3, "title": "Aktivní organizace", "desc": "Číselník stavů organizací.", "prov": "Ministerstvo financí", "tema": "MONITOR Státní pokladny", "formats": ["CSV", "Excel XLSX"], "date": "2026-10-05", "parent": 18},
+      {"id": 4, "title": "ARES – Administrativní registr ekonomických subjektů", "desc": "Data o ekonomických subjektech registrovaných v České republice. Zprostředkovává zobrazení údajů vedených v jednotlivých zdrojových registrech státní správy.", "prov": "Ministerstvo financí", "tema": "ARES – Administrativní registr ekonomických subjektů", "formats": [], "date": "2026-10-23", "series": true},
+      {"id": 5, "title": "ARES – Číselník veřejných rejstříků", "desc": "Číselník veřejných rejstříků systému ARES ve formátu CSV.", "prov": "Ministerstvo financí", "tema": "ARES – Administrativní registr ekonomických subjektů", "formats": ["CSV"], "date": "2026-09-30", "parent": 4},
+      {"id": 6, "title": "ARES – Seznam IČO k Balíku", "desc": "Obsahem je seznam IČO, pro které byl vytvořen Balík v datové sadě ARES – Výstup pro všechna IČO.", "prov": "Ministerstvo financí", "tema": "ARES – Administrativní registr ekonomických subjektů", "formats": ["CSV"], "date": "2026-10-22", "parent": 4},
+      {"id": 7, "title": "ARES – Seznam IČO změnový", "desc": "Obsahem je seznam IČO, pro které nastaly změny od vytvoření Balíku v datové sadě ARES – Výstup pro všechna IČO.", "prov": "Ministerstvo financí", "tema": "ARES – Administrativní registr ekonomických subjektů", "formats": ["CSV"], "date": "2026-10-23", "parent": 4},
+      {"id": 8, "title": "ARES – Seznam IČO z VR", "desc": "Seznam IČO z veřejného rejstříku systému ARES.", "prov": "Ministerstvo financí", "tema": "ARES – Administrativní registr ekonomických subjektů", "formats": ["CSV", "JSON"], "date": "2026-10-20", "parent": 4},
+      {"id": 9, "title": "Faktury Ministerstva financí", "desc": "Přijaté faktury Ministerstva financí s údaji o dodavateli, předmětu a částce.", "prov": "Ministerstvo financí", "tema": "Hospodaření Ministerstva financí", "formats": ["CSV", "Excel XLSX", "JSON"], "date": "2026-10-18"},
+      {"id": 10, "title": "Smlouvy Ministerstva financí", "desc": "Smlouvy uzavřené Ministerstvem financí.", "prov": "Ministerstvo financí", "tema": "Hospodaření Ministerstva financí", "formats": ["CSV", "XML"], "date": "2026-10-12"},
+      {"id": 11, "title": "Objednávky Ministerstva financí", "desc": "Objednávky vystavené Ministerstvem financí.", "prov": "Ministerstvo financí", "tema": "Hospodaření Ministerstva financí", "formats": ["CSV", "Excel XLS"], "date": "2026-09-28"},
+      {"id": 12, "title": "Přehled povolených herních zařízení", "desc": "Přehledy povolených herních zařízení.", "prov": "Ministerstvo financí", "tema": "Hazard", "formats": ["Excel XLSX", "HTML"], "date": "2026-10-08"},
+      {"id": 13, "title": "Kontroly v oblasti elektronické evidence tržeb", "desc": "Kontroly provedené v oblasti elektronické evidence tržeb.", "prov": "Generální finanční ředitelství", "tema": "Elektronická evidence tržeb", "formats": ["CSV", "PDF"], "date": "2026-06-30"},
+      {"id": 14, "title": "Výdaje na odstraňování ekologických škod", "desc": "Výdaje za odstraňování ekologických škod vzniklých před privatizací.", "prov": "Ministerstvo financí", "tema": "Fond privatizace", "formats": ["Excel XLSX", "Word DOCX"], "date": "2026-08-31"},
+      {"id": 15, "title": "[Datová sada Generálního ředitelství cel]", "desc": "[Popis datové sady]", "prov": "Generální ředitelství cel", "tema": "Státní rozpočet", "formats": ["CSV", "HTML"], "date": "2026-09-15"},
+      {"id": 16, "title": "[Datová sada ÚZSVM]", "desc": "[Popis datové sady]", "prov": "Úřad pro zastupování státu ve věcech majetkových", "tema": "Hospodaření ÚZSVM", "formats": ["CSV", "JSON-LD"], "date": "2026-07-31"},
+      {"id": 17, "title": "[Datová sada o hospodaření obcí]", "desc": "[Popis datové sady]", "prov": "Ministerstvo financí", "tema": "Hospodaření obcí", "formats": ["CSV", "XML", "Binary Data"], "date": "2026-10-01"},
+      {"id": 18, "title": "Číselníky aplikace MONITOR Státní pokladny", "desc": "Číselníky používané v aplikaci MONITOR Státní pokladny.", "prov": "Ministerstvo financí", "tema": "MONITOR Státní pokladny", "formats": [], "date": "2026-10-05", "series": true},
+      {"id": 19, "title": "Číselník výkazů a tabulek", "desc": "Číselník všech zasílaných výkazů do systému CSUIS. Výkaz se může dále členit na tabulky.", "prov": "Ministerstvo financí", "tema": "MONITOR Státní pokladny", "formats": ["CSV", "XML", "RDF"], "date": "2026-10-01", "parent": 18},
+      {"id": 20, "title": "Číselník kapitol státního rozpočtu", "desc": "Kapitoly státního rozpočtu podle rozpočtové skladby.", "prov": "Ministerstvo financí", "tema": "MONITOR Státní pokladny", "formats": ["CSV", "JSON"], "date": "2026-09-20", "parent": 18},
+      {"id": 21, "title": "Číselník druhového třídění rozpočtové skladby", "desc": "Položky druhového třídění rozpočtové skladby.", "prov": "Ministerstvo financí", "tema": "MONITOR Státní pokladny", "formats": ["CSV", "XML"], "date": "2026-09-25", "parent": 18}
+    ];
+    this.FACETS = [
+      { key: 'tema', label: 'Téma', options: ['MONITOR Státní pokladny', 'Hospodaření obcí', 'Dotace', 'Účetní výkazy za Českou republiku', 'Výkonnostní ukazatele', 'ARES – Administrativní registr ekonomických subjektů', 'Hospodaření Ministerstva financí', 'Administrativní budovy státu', 'Státní rozpočet', 'Hazard', 'Elektronická evidence tržeb', 'Fond privatizace', 'Hospodaření ÚZSVM', 'Makroekonomika', 'Mezinárodní arbitráže', 'Náhrady škod', 'Penzijní připojištění', 'Počet evidovaných a aktivních daňových subjektů', 'Sazby stravného', 'Stavební spoření'] },
+      { key: 'prov', label: 'Poskytovatel', options: ['Ministerstvo financí', 'Generální finanční ředitelství', 'Generální ředitelství cel', 'Úřad pro zastupování státu ve věcech majetkových'] },
+      { key: 'format', label: 'Formát dat', options: ["CSV", "Excel XLSX", "HTML", "XML", "RDF", "Excel XLS", "PDF", "JSON", "Binary Data", "JSON-LD", "Word DOCX"] }
+    ];
+    this.PER_PAGE = 8;
+    this.SHORT = { 'Excel XLSX': 'XLSX', 'Excel XLS': 'XLS', 'Word DOCX': 'DOCX', 'Binary Data': 'BIN' };
+  }
+
+  norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+
+  kids(d) { return this.DATA.filter((c) => c.parent === d.id); }
+  fmts(d) {
+    if (!d.series) return d.formats;
+    const out = [];
+    this.kids(d).forEach((c) => c.formats.forEach((f) => { if (out.indexOf(f) === -1) out.push(f); }));
+    return this.FACETS[2].options.filter((f) => out.indexOf(f) !== -1);
+  }
+  grp(f) { return ['CSV', 'Excel XLSX', 'Excel XLS'].indexOf(f) !== -1 ? 0 : (['JSON', 'XML', 'RDF', 'JSON-LD'].indexOf(f) !== -1 ? 1 : 2); }
+  vals(d, key) { return key === 'format' ? this.fmts(d) : [d[key]]; }
+
+  matches(d, except, ignoreHide) {
+    const st = this.state;
+    if (!ignoreHide && !st.showChildren && d.parent) return false;
+    if (st.q) {
+      const hay = this.norm(d.title + ' ' + d.desc);
+      const words = this.norm(st.q).split(/\s+/).filter(Boolean);
+      if (!words.every((w) => hay.indexOf(w) !== -1)) return false;
+    }
+    for (const f of this.FACETS) {
+      if (f.key === except) continue;
+      const s = st.sel[f.key];
+      if (s.length && !this.vals(d, f.key).some((v) => s.indexOf(v) !== -1)) return false;
+    }
+    return true;
+  }
+
+  plural(n) {
+    if (n === 1) return 'datová sada';
+    if (n >= 2 && n <= 4) return 'datové sady';
+    return 'datových sad';
+  }
+
+  toggleSel(key, val) {
+    const cur = this.state.sel[key];
+    const next = cur.indexOf(val) !== -1 ? cur.filter((v) => v !== val) : cur.concat([val]);
+    this.setState({ sel: Object.assign({}, this.state.sel, { [key]: next }), page: 1 });
+  }
+
+  renderVals() {
+    const st = this.state;
+    const dark = (st.dark !== null && st.dark !== undefined) ? st.dark : !!this.props.tmavyRezim;
+    const open = !!st.menuOpen;
+
+    const facets = this.FACETS.map((f) => {
+      const all = f.options.map((o) => {
+        const count = this.DATA.filter((d) => this.matches(d, f.key) && this.vals(d, f.key).indexOf(o) !== -1).length;
+        const checked = st.sel[f.key].indexOf(o) !== -1;
+        return { label: o, count: count, checked: checked, disabled: count === 0 && !checked, opacity: count === 0 && !checked ? '0.5' : '1', toggle: () => this.toggleSel(f.key, o) };
+      });
+      const isOpen = !st.closed[f.key];
+      const searchable = f.key === 'tema';
+      const term = searchable ? st.temaTerm : '';
+      const shown = term ? all.filter((o) => this.norm(o.label).indexOf(this.norm(term)) !== -1) : all;
+      const showAll = !!st.more[f.key] || !!term;
+      const selCount = st.sel[f.key].length;
+      return {
+        label: f.label, open: isOpen, rot: isOpen ? 'rotate(180deg)' : 'none',
+        hasSel: selCount > 0, selCount: selCount,
+        searchable: searchable, term: term, noMatch: !!term && shown.length === 0,
+        onTerm: (e) => this.setState({ temaTerm: e.target.value }),
+        visible: showAll ? shown : shown.slice(0, 5),
+        canMore: !term && all.length > 5, moreLabel: showAll ? 'Zobrazit méně' : 'Zobrazit více (' + (all.length - 5) + ')', moreRot: showAll ? 'rotate(180deg)' : 'none',
+        toggle: () => this.setState({ closed: Object.assign({}, st.closed, { [f.key]: isOpen }) }),
+        toggleMore: () => this.setState({ more: Object.assign({}, st.more, { [f.key]: !showAll }) })
+      };
+    });
+
+    let list = this.DATA.filter((d) => this.matches(d, null));
+    if (st.sort === 'az') list = list.slice().sort((a, b) => a.title.localeCompare(b.title, 'cs'));
+    else if (st.sort === 'za') list = list.slice().sort((a, b) => b.title.localeCompare(a.title, 'cs'));
+    else list = list.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+
+    const total = list.length;
+    const hiddenCount = st.showChildren ? 0 : this.DATA.filter((d) => d.parent && this.matches(d, null, true)).length;
+    const pageCount = Math.max(1, Math.ceil(total / this.PER_PAGE));
+    const page = Math.min(st.page, pageCount);
+    const results = list.slice((page - 1) * this.PER_PAGE, page * this.PER_PAGE).map((d) => {
+      const p = d.date.split('-');
+      const par = d.parent ? this.DATA.find((x) => x.id === d.parent) : null;
+      const n = d.series ? this.kids(d).length : 0;
+      return {
+        href: d.series ? 'Nadrazena.dc.html' : 'Detail.dc.html', title: d.title, desc: d.desc, prov: d.prov, showProv: d.prov !== 'Ministerstvo financí', tema: d.tema,
+        formats: this.fmts(d).slice().sort((x, y) => this.grp(x) - this.grp(y)).map((f) => ({ label: this.SHORT[f] || f, cls: 'fm-' + this.grp(f) })),
+        dateText: parseInt(p[2], 10) + '. ' + parseInt(p[1], 10) + '. ' + p[0],
+        cardCls: d.series ? 'series' : '', isSeries: !!d.series, seriesLabel: 'Soubor ' + n + ' datových sad',
+        isChild: !!par, parentTitle: par ? par.title : ''
+      };
+    });
+    const pages = [];
+    for (let i = 1; i <= pageCount; i++) {
+      const cur = i === page;
+      pages.push({ n: i, current: cur ? 'page' : 'false', bg: cur ? 'var(--bg-00469b)' : 'var(--bg-ffffff)', fg: cur ? 'var(--fg-ffffff)' : 'var(--fg-00469b)', border: cur ? 'var(--bd-00469b)' : 'var(--bd-d1d1d1)', go: () => this.setState({ page: i }) });
+    }
+
+    const chips = [];
+    if (st.q) chips.push({ label: 'Text: „' + st.q + '“', remove: () => this.setState({ q: '', draft: '', page: 1 }) });
+    this.FACETS.forEach((f) => st.sel[f.key].forEach((v) => chips.push({ label: f.label + ': ' + v, remove: () => this.toggleSel(f.key, v) })));
+    const facetSel = this.FACETS.reduce((n, f) => n + st.sel[f.key].length, 0);
+
+    return {
+      menuOpen: open, menuClosed: !open, menuLabel: open ? 'Zavřít menu' : 'Otevřít menu',
+      toggleMenu: () => this.setState({ menuOpen: !open }),
+      dark: dark, light: !dark, themeCls: dark ? 'dark' : '',
+      trackBg: dark ? '#3771b8' : '#888888', knobLeft: dark ? '17px' : '1px',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      themeText: dark ? 'Světlý režim' : 'Tmavý režim',
+      navAlign: 'center', navOffset: '24px',
+
+      draft: st.draft, hasDraft: st.draft.length > 0,
+      onDraft: (e) => { const v = e.target.value; this.setState(v ? { draft: v } : { draft: '', q: '', page: 1 }); },
+      clearDraft: () => this.setState({ draft: '', q: '', page: 1 }),
+      onSearch: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ q: st.draft.trim(), page: 1 }); },
+
+      facets: facets, hasFacetSel: facetSel > 0,
+      clearFacets: () => this.setState({ sel: { tema: [], prov: [], format: [] }, page: 1 }),
+      chips: chips, hasActive: chips.length > 0,
+      clearAll: () => this.setState({ sel: { tema: [], prov: [], format: [] }, q: '', draft: '', page: 1 }),
+
+      filtersOpen: !!st.filtersOpen, filtersCls: st.filtersOpen ? 'open' : '',
+      filtersBtnLabel: (st.filtersOpen ? 'Skrýt filtry' : 'Zobrazit filtry') + (facetSel ? ' (' + facetSel + ')' : ''),
+      toggleFilters: () => this.setState({ filtersOpen: !st.filtersOpen }),
+
+      sort: st.sort, onSort: (e) => this.setState({ sort: e.target.value, page: 1 }),
+      total: total, totalWord: this.plural(total), empty: total === 0,
+      results: results,
+      showChildren: !!st.showChildren, hiddenCount: hiddenCount, hasHidden: hiddenCount > 0,
+      toggleChildren: () => this.setState({ showChildren: !st.showChildren, page: 1 }),
+      pages: pages, multiPage: pageCount > 1,
+      isFirst: page === 1, isLast: page === pageCount,
+      prevOpacity: page === 1 ? '0.4' : '1', nextOpacity: page === pageCount ? '0.4' : '1',
+      prevPage: () => this.setState({ page: Math.max(1, page - 1) }),
+      nextPage: () => this.setState({ page: Math.min(pageCount, page + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

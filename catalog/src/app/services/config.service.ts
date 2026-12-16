@@ -9,6 +9,8 @@ export interface Config {
   publishers?: string[];
   corsGateway?: string,
   themesPrefix?: string,
+  /** E-mail shown in error messages ("Pokud potíže trvají, napište nám na …") */
+  contactEmail?: string,
 }
 
 @Injectable({

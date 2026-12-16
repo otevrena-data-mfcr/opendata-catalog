@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Nadřazená datová sada – Portál otevřených dat MF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#00469b}a:hover{color:#0e3578}
+.skip{position:absolute;left:16px;top:-60px;z-index:10;padding:12px 16px;background:#00469b;color:#ffffff;font-weight:500;border-radius:4px;text-decoration:none}.skip:focus{top:16px;color:#ffffff}
+.g-card{transition:box-shadow 0.15s}.g-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+a:focus-visible{outline:2px solid #007bff;outline-offset:2px}
+.only-mob{display:none!important}
+.fade-photo{position:absolute;top:0;right:0;bottom:0;width:58%}
+.fade-img{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 48%);mask-image:linear-gradient(to right,transparent 0%,#000 48%)}
+@media (max-width: 760px){
+.only-mob{display:flex!important}
+.only-desk{display:none!important}
+.logo-img{height:48px!important}
+.logo-name{font-size:16px!important}
+.logo-link{gap:12px!important}
+.hero-wrap{padding:40px 16px 40px!important;gap:32px!important}
+.hero-h1{font-size:32px!important}
+.hero-lead{font-size:16px!important}
+.sec{padding:48px 16px!important}
+.sec-top{padding:32px 16px 0!important}
+.sec-h2{font-size:24px!important}
+.wrap{padding-left:16px!important;padding-right:16px!important}
+.stats{padding:18px 8px!important;margin:-48px 12px 0!important;width:auto!important}
+.stat-num{font-size:24px!important}
+.stat-unit{font-size:14px!important}
+.hero-photo{height:220px!important}
+.fade-photo{position:static!important;width:100%!important;height:240px!important}
+.fade-img{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)!important;mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)!important}
+.fade-col{min-height:0!important}
+.fade-overlay{display:none!important}
+.stats.stats-fade{margin:0!important}
+.hero-sub{font-size:18px!important}
+.hero-btns a{width:100%;justify-content:center}
+.tema-card{display:grid!important;grid-template-columns:32px minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:center;padding:16px!important}
+.tema-card>svg{grid-row:1 / 3;width:32px;height:32px}
+.tema-desc{display:none!important}
+.tema-card>span{font-size:18px!important}
+.tema-card>span:last-child{font-size:14px!important}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.theme{--bd-00469b:#00469b;--bd-102657:#102657;--bd-6d6d6d:#6d6d6d;--bd-d1d1d1:#d1d1d1;--bd-e2eef8:#e2eef8;--bd-e7e7e7:#e7e7e7;--bd-f6f6f6:#f6f6f6;--bg-00469b:#00469b;--bg-0c1838:#0c1838;--bg-d1d1d1:#d1d1d1;--bg-e2eef8:#e2eef8;--bg-e2f6e3:#e2f6e3;--bg-f2f6fc:#f2f6fc;--bg-f6f6f6:#f6f6f6;--bg-ffffff:#ffffff;--fg-00469b:#00469b;--fg-0c1838:#0c1838;--fg-0e3578:#0e3578;--fg-262626:#262626;--fg-2a6b2d:#2a6b2d;--fg-3b3b3b:#3b3b3b;--fg-4f4f4f:#4f4f4f;--fg-6d6d6d:#6d6d6d;--fg-cee3f4:#cee3f4;--fg-ffffff:#ffffff}
+.theme.dark{--bd-00469b:#9ec8e9;--bd-102657:#0e3578;--bd-6d6d6d:#888888;--bd-d1d1d1:#0e3578;--bd-e2eef8:#102657;--bd-e7e7e7:#102657;--bd-f6f6f6:#102657;--bg-00469b:#3771b8;--bg-0c1838:#060b1b;--bg-d1d1d1:#0e3578;--bg-e2eef8:#0e3578;--bg-e2f6e3:#0d260f;--bg-f2f6fc:#0c1838;--bg-f6f6f6:#060b1b;--bg-ffffff:#091129;--fg-00469b:#9ec8e9;--fg-0c1838:#ffffff;--fg-0e3578:#cee3f4;--fg-262626:#e7e7e7;--fg-2a6b2d:#9bda9e;--fg-3b3b3b:#d1d1d1;--fg-4f4f4f:#d1d1d1;--fg-6d6d6d:#b0b0b0;--fg-cee3f4:#cee3f4;--fg-ffffff:#ffffff}
+.theme a{color:var(--fg-00469b)}.theme a:hover{color:var(--fg-0e3578)}
+.theme.dark .g-card,.theme.dark .stats{background:#102657!important}
+.theme.dark .g-card:hover{box-shadow:0 0 0 2px #3771b8}
+.theme.dark .fade-img,.theme.dark .hero-photo{opacity:0.85}
+.theme.dark a:focus-visible{outline-color:#9ec8e9}
+
+.theme{--hover-bg:#f2f6fc;--hover-line:#cee3f4;--focus:#007bff;--btn-hover:#0e3578;--btn-out-hover:#e2eef8}
+.theme.dark{--hover-bg:#102657;--hover-line:#3771b8;--focus:#9ec8e9;--btn-hover:#00469b;--btn-out-hover:#102657}
+.nav-link{transition:background 0.15s,border-color 0.15s,color 0.15s}
+.nav-link:hover{background:var(--hover-bg);color:var(--fg-0e3578)!important}
+.nav-link:not([aria-current]):hover{border-bottom-color:var(--hover-line)!important}
+.m-link:hover{background:var(--hover-bg)!important}
+.search-input{outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin:0 2px 0 10px;cursor:pointer;background-color:var(--fg-00469b);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z'/%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z'/%3E%3C/svg%3E") center/16px 16px no-repeat}
+.search-input:hover{border-color:var(--fg-262626)!important}
+.search-input:focus,.search-input:focus-visible{border-color:var(--bd-00469b)!important;outline:none!important;box-shadow:none}
+.search-btn,.btn-primary,.btn-outline,.icon-btn{transition:background 0.15s}
+.search-btn:hover,.btn-primary:hover{background:var(--btn-hover)!important;color:#ffffff!important}
+.btn-outline:hover{background:var(--btn-out-hover)!important}
+.icon-btn:hover{background:var(--hover-bg)!important}
+.f-link:hover{color:#ffffff!important}
+.theme a:focus-visible,.theme button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.theme-switch:focus-visible{border-radius:999px}
+
+.theme{--line-soft:#cee3f4}.theme.dark{--line-soft:#102657}
+.theme .kat-check{accent-color:var(--bd-00469b)}
+.opt-row:hover{background:var(--hover-bg)}
+.theme.dark .filters{background:#0c1838!important}
+.chip{transition:background 0.15s}.chip:hover{background:var(--btn-out-hover)!important}
+.pg-btn{transition:background 0.15s}.pg-btn:not([disabled]):not([aria-current="page"]):hover{background:var(--hover-bg)!important}
+.theme.dark .series-badge{background:#0e3578!important;color:#cee3f4!important}
+.res-card{height:156px}.res-card.series{height:186px}
+.fm{padding:3px 8px;border-radius:4px;font-size:12px;line-height:18px;font-weight:500}
+.fm-0{background:#e2f6e3;color:#2a6b2d}.fm-1{background:#f2f6fc;color:#0e3578}.fm-2{background:#e7e7e7;color:#4f4f4f}
+.theme.dark .fm-0{background:#0d260f;color:#9bda9e}.theme.dark .fm-1{background:#0c1838;color:#cee3f4}.theme.dark .fm-2{background:#1b2440;color:#d1d1d1}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.theme.dark .res-card{background:#091129!important;border-color:#102657!important}
+.theme.dark .res-card:hover{background:#0c1838!important}
+@media (max-width: 760px){
+.filters{display:none;flex-basis:100%!important}
+.filters.open{display:block}
+.kat-h1{font-size:32px!important}
+.res-card{flex-direction:column;align-items:stretch!important;gap:12px!important;padding:16px!important;height:216px!important}
+.res-card.series{height:246px!important}
+.res-title{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:18px!important;line-height:24px!important;height:48px!important}
+.res-tags{width:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow:hidden}
+.res-side{justify-content:space-between}
+.res-side>span{justify-content:flex-start!important;max-width:none!important}
+}
+.kv>div{display:grid;grid-template-columns:minmax(140px,40%) 1fr;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--bd-e7e7e7)}
+.kv dt{font-weight:500;color:var(--fg-0c1838)}.kv dd{margin:0;color:var(--fg-262626)}
+.kv-wide>div{grid-template-columns:240px 1fr;padding:12px 0}
+.brk{overflow-wrap:anywhere}
+.det-more>summary::-webkit-details-marker{display:none}
+.det-more>summary svg{transition:transform 0.15s}.det-more[open]>summary svg{transform:rotate(180deg)}
+.det-more>summary:hover{background:var(--hover-bg)}
+.kw:hover{background:var(--btn-out-hover)!important}
+.part-of:hover{background:var(--btn-out-hover)!important}
+.theme.dark .part-of{background:#0e3578!important;color:#cee3f4!important}
+.theme.dark .side-card{background:#0c1838!important}
+.theme.dark .dist-card,.theme.dark .part-card,.theme.dark .guide-card{background:#091129!important;border-color:#102657!important}
+.theme.dark .part-card:hover,.theme.dark .guide-card:hover{background:#0c1838!important}
+.theme.dark .lic-ok{background:#0d260f!important;color:#9bda9e!important}
+.theme.dark .det-more>summary,.theme.dark .dist-card>div{border-color:#102657!important}
+.theme.dark .dist-card>div:nth-child(2){background:#0c1838!important}
+.theme.dark .kv>div{border-color:#102657}
+.kv-side>div{grid-template-columns:1fr!important;gap:2px!important;padding:10px 0!important;border-color:var(--line-soft)!important}
+.kv-side dt{font-size:14px;font-weight:500;color:var(--fg-4f4f4f)!important}
+.theme.dark .article-link{background:#091129!important;border-color:#102657!important}.theme.dark .article-link:hover{background:#0c1838!important}.theme.dark .art-ic{background:#0e3578!important;color:#cee3f4!important}
+.lic-list.stack{grid-template-columns:1fr!important;gap:10px!important}
+.theme.dark .child-card{background:#091129!important;border-color:#102657!important}.theme.dark .child-card:hover{background:#0c1838!important}
+.kv-empty{color:var(--fg-6d6d6d)!important;font-style:italic}
+.info-ic{color:var(--fg-00469b)}
+.theme.dark .ok-ic{color:#9bda9e!important}
+.theme.dark .lic{background:#0c1838!important;border-color:#102657!important}
+.theme.dark .det-aside{background:#0c1838!important}
+.theme.dark .kw{background:#091129!important;color:#cee3f4!important}
+@media (max-width: 760px){
+.det-grid{flex-direction:column!important;align-items:stretch!important;padding-top:32px!important;gap:40px!important}
+.det-aside{flex-basis:auto!important}
+.dist-top{flex-wrap:wrap;padding:16px!important;gap:12px 16px!important}
+.dist-btn{width:100%}
+.kv>div,.kv-wide>div{grid-template-columns:1fr}
+.lic-list{grid-template-columns:1fr!important}
+.dist-top{flex-wrap:wrap}
+.dist-mid{flex:1 1 calc(100% - 120px)!important}
+.dist-right{width:100%}
+.fm-xl{font-size:18px!important;min-width:72px!important;padding:8px 12px!important}
+.det-meta>a{width:100%;justify-content:center}
+.part-tags{width:auto!important;justify-content:flex-start!important;order:3;flex-basis:100%}
+.det-meta{font-size:15px!important}
+.sec-h2{font-size:24px!important}
+}
+</style>
+</helmet>
+<div class="theme {{themeCls}}" style="font-family: Roboto, Arial, sans-serif; color: var(--fg-262626); background: var(--bg-ffffff); min-width: 320px">
+<!-- HLAVIČKA -->
+<a href="#obsah" class="skip">Přeskočit na obsah</a>
+<header style="background: var(--bg-ffffff)">
+<div style="border-bottom: 1px solid var(--bd-e7e7e7)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+<a href="Main.dc.html" class="logo-link" aria-label="Portál otevřených dat Ministerstva financí – úvodní stránka" style="display: flex; align-items: center; gap: 20px; text-decoration: none">
+<sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><img src="../shared/assets/logo-mf-svetle.png" alt="Ministerstvo financí" class="logo-img" style="height: 64px; width: auto; display: block"></sc-if><sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><img src="../shared/assets/logo-mf-negativ.png" alt="Ministerstvo financí" class="logo-img" style="height: 64px; width: auto; display: block"></sc-if>
+<span aria-hidden="true" style="width: 1px; height: 40px; background: var(--bg-d1d1d1)"></span>
+<span class="logo-name" style="font-size: 20px; font-weight: 700; color: var(--fg-0e3578)">Portál otevřených dat</span>
+</a>
+<form role="search" class="only-desk" onsubmit="return false" style="flex: 1 1 400px; max-width: 640px; margin-left: 24px; display: flex; height: 48px; min-width: 0">
+<label for="header-search" class="sr">Hledat na celém portálu</label>
+<input id="header-search" type="search" placeholder="Hledat na celém portálu" class="search-input" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--bd-6d6d6d); border-right: 0; border-radius: 6px 0 0 6px; font-family: inherit; font-size: 16px; color: var(--fg-262626); background: var(--bg-ffffff)">
+<a href="Vyhledavani.dc.html" class="search-btn" aria-label="Hledat na celém portálu" style="width: 52px; height: 48px; flex: none; border: 0; border-radius: 0 6px 6px 0; background: var(--bg-00469b); color: var(--fg-ffffff); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+</a>
+</form>
+<button type="button" class="only-desk theme-switch" role="switch" aria-checked="{{dark}}" aria-label="Tmavý režim" onClick="{{toggleTheme}}" style="margin-left: auto; height: 44px; padding: 0 2px; border: 0; background: transparent; display: flex; align-items: center; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; flex: none; width: 40px; height: 24px; border-radius: 999px; background: {{trackBg}}; transition: background 0.2s"><span style="position: absolute; top: 1px; left: {{knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-ffffff); box-shadow: 0 1px 3px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; color: var(--fg-3b3b3b); transition: left 0.2s"><sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 12 16.5 C 10.81 16.5 9.66 16.03 8.82 15.18 C 7.97 14.34 7.5 13.19 7.5 12 C 7.5 10.81 7.97 9.66 8.82 8.82 C 9.66 7.97 10.81 7.5 12 7.5 C 13.19 7.5 14.34 7.97 15.18 8.82 C 16.03 9.66 16.5 10.81 16.5 12 C 16.5 13.19 16.03 14.34 15.18 15.18 C 14.34 16.03 13.19 16.5 12 16.5 Z M 12 18 C 13.59 18 15.12 17.37 16.24 16.24 C 17.37 15.12 18 13.59 18 12 C 18 10.41 17.37 8.88 16.24 7.76 C 15.12 6.63 13.59 6 12 6 C 10.41 6 8.88 6.63 7.76 7.76 C 6.63 8.88 6 10.41 6 12 C 6 13.59 6.63 15.12 7.76 16.24 C 8.88 17.37 10.41 18 12 18 Z M 12 0 C 12.2 0 12.39 0.08 12.53 0.22 C 12.67 0.36 12.75 0.55 12.75 0.75 L 12.75 3.75 C 12.75 3.95 12.67 4.14 12.53 4.28 C 12.39 4.42 12.2 4.5 12 4.5 C 11.8 4.5 11.61 4.42 11.47 4.28 C 11.33 4.14 11.25 3.95 11.25 3.75 L 11.25 0.75 C 11.25 0.55 11.33 0.36 11.47 0.22 C 11.61 0.08 11.8 0 12 0 Z M 12 19.5 C 12.2 19.5 12.39 19.58 12.53 19.72 C 12.67 19.86 12.75 20.05 12.75 20.25 L 12.75 23.25 C 12.75 23.45 12.67 23.64 12.53 23.78 C 12.39 23.92 12.2 24 12 24 C 11.8 24 11.61 23.92 11.47 23.78 C 11.33 23.64 11.25 23.45 11.25 23.25 L 11.25 20.25 C 11.25 20.05 11.33 19.86 11.47 19.72 C 11.61 19.58 11.8 19.5 12 19.5 Z M 24 12 C 24 12.2 23.92 12.39 23.78 12.53 C 23.64 12.67 23.45 12.75 23.25 12.75 L 20.25 12.75 C 20.05 12.75 19.86 12.67 19.72 12.53 C 19.58 12.39 19.5 12.2 19.5 12 C 19.5 11.8 19.58 11.61 19.72 11.47 C 19.86 11.33 20.05 11.25 20.25 11.25 L 23.25 11.25 C 23.45 11.25 23.64 11.33 23.78 11.47 C 23.92 11.61 24 11.8 24 12 Z M 4.5 12 C 4.5 12.2 4.42 12.39 4.28 12.53 C 4.14 12.67 3.95 12.75 3.75 12.75 L 0.75 12.75 C 0.55 12.75 0.36 12.67 0.22 12.53 C 0.08 12.39 0 12.2 0 12 C 0 11.8 0.08 11.61 0.22 11.47 C 0.36 11.33 0.55 11.25 0.75 11.25 L 3.75 11.25 C 3.95 11.25 4.14 11.33 4.28 11.47 C 4.42 11.61 4.5 11.8 4.5 12 Z M 20.49 3.51 C 20.63 3.66 20.71 3.85 20.71 4.04 C 20.71 4.24 20.63 4.43 20.49 4.57 L 18.36 6.7 C 18.29 6.77 18.21 6.82 18.12 6.86 C 18.03 6.9 17.93 6.92 17.83 6.92 C 17.63 6.92 17.44 6.84 17.3 6.7 C 17.23 6.63 17.18 6.54 17.14 6.45 C 17.1 6.36 17.08 6.26 17.08 6.17 C 17.08 5.97 17.16 5.78 17.3 5.64 L 19.42 3.51 C 19.57 3.37 19.76 3.29 19.96 3.29 C 20.15 3.29 20.34 3.37 20.49 3.51 Z M 6.7 17.3 C 6.84 17.44 6.92 17.64 6.92 17.83 C 6.92 18.03 6.84 18.22 6.7 18.36 L 4.57 20.49 C 4.43 20.62 4.24 20.7 4.05 20.7 C 3.85 20.69 3.66 20.62 3.52 20.48 C 3.38 20.34 3.31 20.15 3.3 19.95 C 3.3 19.76 3.38 19.57 3.51 19.42 L 5.64 17.3 C 5.78 17.16 5.97 17.08 6.17 17.08 C 6.36 17.08 6.56 17.16 6.7 17.3 Z M 20.49 20.49 C 20.34 20.63 20.15 20.71 19.96 20.71 C 19.76 20.71 19.57 20.63 19.42 20.49 L 17.3 18.36 C 17.17 18.22 17.09 18.03 17.09 17.84 C 17.1 17.64 17.17 17.45 17.31 17.31 C 17.45 17.17 17.64 17.1 17.84 17.09 C 18.03 17.09 18.22 17.17 18.36 17.3 L 20.49 19.42 C 20.63 19.57 20.71 19.76 20.71 19.96 C 20.71 20.15 20.63 20.34 20.49 20.49 Z M 6.7 6.7 C 6.56 6.84 6.36 6.92 6.17 6.92 C 5.97 6.92 5.78 6.84 5.64 6.7 L 3.51 4.57 C 3.44 4.51 3.39 4.42 3.35 4.33 C 3.31 4.24 3.29 4.14 3.29 4.04 C 3.28 3.94 3.3 3.84 3.34 3.75 C 3.38 3.66 3.43 3.58 3.51 3.51 C 3.58 3.43 3.66 3.38 3.75 3.34 C 3.84 3.3 3.94 3.28 4.04 3.29 C 4.14 3.29 4.24 3.31 4.33 3.35 C 4.42 3.39 4.51 3.44 4.57 3.51 L 6.7 5.64 C 6.77 5.71 6.82 5.79 6.86 5.88 C 6.9 5.97 6.92 6.07 6.92 6.17 C 6.92 6.27 6.9 6.36 6.86 6.45 C 6.82 6.55 6.77 6.63 6.7 6.7 Z"></path></svg></sc-if><sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 9 0.42 C 9.15 0.59 9.24 0.81 9.26 1.04 C 9.28 1.27 9.23 1.5 9.12 1.7 C 8.25 3.3 7.8 5.08 7.8 6.89 C 7.8 12.93 12.72 17.81 18.78 17.81 C 19.57 17.81 20.34 17.73 21.08 17.57 C 21.31 17.52 21.54 17.54 21.76 17.62 C 21.97 17.71 22.16 17.85 22.29 18.04 C 22.44 18.24 22.51 18.48 22.5 18.72 C 22.49 18.96 22.4 19.2 22.25 19.38 C 21.07 20.83 19.59 21.99 17.9 22.79 C 16.22 23.59 14.38 24 12.52 24 C 5.6 24 0 18.43 0 11.56 C 0 6.4 3.17 1.97 7.69 0.09 C 7.91 -0.01 8.16 -0.03 8.4 0.03 C 8.63 0.09 8.85 0.23 9 0.42 Z M 7.29 1.97 C 5.55 2.9 4.1 4.28 3.09 5.97 C 2.08 7.66 1.54 9.59 1.54 11.56 C 1.54 17.59 6.46 22.48 12.52 22.48 C 13.97 22.48 15.4 22.2 16.74 21.64 C 18.08 21.08 19.3 20.27 20.32 19.24 C 19.82 19.3 19.3 19.33 18.78 19.33 C 11.87 19.33 6.27 13.76 6.27 6.9 C 6.27 5.14 6.63 3.48 7.29 1.97 Z"></path></svg></sc-if></span></span></button>
+<button type="button" class="only-mob icon-btn" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" aria-controls="mobilni-menu" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border: 1px solid var(--bd-d1d1d1); border-radius: 6px; background: var(--bg-ffffff); color: var(--fg-0e3578); align-items: center; justify-content: center; cursor: pointer">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z"></path></svg></sc-if>
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 3.75 18 C 3.75 17.8 3.83 17.61 3.97 17.47 C 4.11 17.33 4.3 17.25 4.5 17.25 L 19.5 17.25 C 19.7 17.25 19.89 17.33 20.03 17.47 C 20.17 17.61 20.25 17.8 20.25 18 C 20.25 18.2 20.17 18.39 20.03 18.53 C 19.89 18.67 19.7 18.75 19.5 18.75 L 4.5 18.75 C 4.3 18.75 4.11 18.67 3.97 18.53 C 3.83 18.39 3.75 18.2 3.75 18 Z M 3.75 12 C 3.75 11.8 3.83 11.61 3.97 11.47 C 4.11 11.33 4.3 11.25 4.5 11.25 L 19.5 11.25 C 19.7 11.25 19.89 11.33 20.03 11.47 C 20.17 11.61 20.25 11.8 20.25 12 C 20.25 12.2 20.17 12.39 20.03 12.53 C 19.89 12.67 19.7 12.75 19.5 12.75 L 4.5 12.75 C 4.3 12.75 4.11 12.67 3.97 12.53 C 3.83 12.39 3.75 12.2 3.75 12 Z M 3.75 6 C 3.75 5.8 3.83 5.61 3.97 5.47 C 4.11 5.33 4.3 5.25 4.5 5.25 L 19.5 5.25 C 19.7 5.25 19.89 5.33 20.03 5.47 C 20.17 5.61 20.25 5.8 20.25 6 C 20.25 6.2 20.17 6.39 20.03 6.53 C 19.89 6.67 19.7 6.75 19.5 6.75 L 4.5 6.75 C 4.3 6.75 4.11 6.67 3.97 6.53 C 3.83 6.39 3.75 6.2 3.75 6 Z"></path></svg></sc-if>
+</button>
+</div>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav id="mobilni-menu" class="only-mob" aria-label="Hlavní navigace" style="flex-direction: column; border-bottom: 1px solid var(--bd-e7e7e7); background: var(--bg-ffffff); padding: 8px 0 16px">
+<form role="search" onsubmit="return false" style="display: flex; height: 48px; margin: 8px 16px 12px">
+<label for="mobile-search" class="sr">Hledat na celém portálu</label>
+<input id="mobile-search" type="search" placeholder="Hledat na celém portálu" class="search-input" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--bd-6d6d6d); border-right: 0; border-radius: 6px 0 0 6px; font-family: inherit; font-size: 16px; color: var(--fg-262626); background: var(--bg-ffffff)">
+<a href="Vyhledavani.dc.html" class="search-btn" aria-label="Hledat na celém portálu" style="width: 52px; height: 48px; flex: none; border: 0; border-radius: 0 6px 6px 0; background: var(--bg-00469b); color: var(--fg-ffffff); display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+</a>
+</form>
+
+<a href="Katalog.dc.html" class="m-link" aria-current="page" style="padding: 14px 16px; font-size: 18px; font-weight: 500; color: var(--fg-00469b); text-decoration: none; border-left: 4px solid var(--bd-00469b); background: var(--bg-f2f6fc)">Katalog datových sad</a>
+<a href="Pruvodce.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 1px solid var(--bd-f6f6f6)">Průvodce daty</a>
+<a href="Navody.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 1px solid var(--bd-f6f6f6)">Návody a analýzy</a>
+<a href="Api.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 1px solid var(--bd-f6f6f6)">API</a>
+<a href="Stranka.dc.html" class="m-link" style="padding: 14px 16px 14px 20px; font-size: 18px; font-weight: 500; color: var(--fg-262626); text-decoration: none">O portálu</a>
+<button type="button" role="switch" aria-checked="{{dark}}" onClick="{{toggleTheme}}" style="margin: 12px 16px 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--fg-262626); font-family: inherit; font-size: 18px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left"><span>Tmavý režim</span><span aria-hidden="true" style="position: relative; display: block; flex: none; width: 40px; height: 24px; border-radius: 999px; background: {{trackBg}}; transition: background 0.2s"><span style="position: absolute; top: 1px; left: {{knobLeft}}; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-ffffff); box-shadow: 0 1px 3px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; color: var(--fg-3b3b3b); transition: left 0.2s"><sc-if value="{{light}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 12 16.5 C 10.81 16.5 9.66 16.03 8.82 15.18 C 7.97 14.34 7.5 13.19 7.5 12 C 7.5 10.81 7.97 9.66 8.82 8.82 C 9.66 7.97 10.81 7.5 12 7.5 C 13.19 7.5 14.34 7.97 15.18 8.82 C 16.03 9.66 16.5 10.81 16.5 12 C 16.5 13.19 16.03 14.34 15.18 15.18 C 14.34 16.03 13.19 16.5 12 16.5 Z M 12 18 C 13.59 18 15.12 17.37 16.24 16.24 C 17.37 15.12 18 13.59 18 12 C 18 10.41 17.37 8.88 16.24 7.76 C 15.12 6.63 13.59 6 12 6 C 10.41 6 8.88 6.63 7.76 7.76 C 6.63 8.88 6 10.41 6 12 C 6 13.59 6.63 15.12 7.76 16.24 C 8.88 17.37 10.41 18 12 18 Z M 12 0 C 12.2 0 12.39 0.08 12.53 0.22 C 12.67 0.36 12.75 0.55 12.75 0.75 L 12.75 3.75 C 12.75 3.95 12.67 4.14 12.53 4.28 C 12.39 4.42 12.2 4.5 12 4.5 C 11.8 4.5 11.61 4.42 11.47 4.28 C 11.33 4.14 11.25 3.95 11.25 3.75 L 11.25 0.75 C 11.25 0.55 11.33 0.36 11.47 0.22 C 11.61 0.08 11.8 0 12 0 Z M 12 19.5 C 12.2 19.5 12.39 19.58 12.53 19.72 C 12.67 19.86 12.75 20.05 12.75 20.25 L 12.75 23.25 C 12.75 23.45 12.67 23.64 12.53 23.78 C 12.39 23.92 12.2 24 12 24 C 11.8 24 11.61 23.92 11.47 23.78 C 11.33 23.64 11.25 23.45 11.25 23.25 L 11.25 20.25 C 11.25 20.05 11.33 19.86 11.47 19.72 C 11.61 19.58 11.8 19.5 12 19.5 Z M 24 12 C 24 12.2 23.92 12.39 23.78 12.53 C 23.64 12.67 23.45 12.75 23.25 12.75 L 20.25 12.75 C 20.05 12.75 19.86 12.67 19.72 12.53 C 19.58 12.39 19.5 12.2 19.5 12 C 19.5 11.8 19.58 11.61 19.72 11.47 C 19.86 11.33 20.05 11.25 20.25 11.25 L 23.25 11.25 C 23.45 11.25 23.64 11.33 23.78 11.47 C 23.92 11.61 24 11.8 24 12 Z M 4.5 12 C 4.5 12.2 4.42 12.39 4.28 12.53 C 4.14 12.67 3.95 12.75 3.75 12.75 L 0.75 12.75 C 0.55 12.75 0.36 12.67 0.22 12.53 C 0.08 12.39 0 12.2 0 12 C 0 11.8 0.08 11.61 0.22 11.47 C 0.36 11.33 0.55 11.25 0.75 11.25 L 3.75 11.25 C 3.95 11.25 4.14 11.33 4.28 11.47 C 4.42 11.61 4.5 11.8 4.5 12 Z M 20.49 3.51 C 20.63 3.66 20.71 3.85 20.71 4.04 C 20.71 4.24 20.63 4.43 20.49 4.57 L 18.36 6.7 C 18.29 6.77 18.21 6.82 18.12 6.86 C 18.03 6.9 17.93 6.92 17.83 6.92 C 17.63 6.92 17.44 6.84 17.3 6.7 C 17.23 6.63 17.18 6.54 17.14 6.45 C 17.1 6.36 17.08 6.26 17.08 6.17 C 17.08 5.97 17.16 5.78 17.3 5.64 L 19.42 3.51 C 19.57 3.37 19.76 3.29 19.96 3.29 C 20.15 3.29 20.34 3.37 20.49 3.51 Z M 6.7 17.3 C 6.84 17.44 6.92 17.64 6.92 17.83 C 6.92 18.03 6.84 18.22 6.7 18.36 L 4.57 20.49 C 4.43 20.62 4.24 20.7 4.05 20.7 C 3.85 20.69 3.66 20.62 3.52 20.48 C 3.38 20.34 3.31 20.15 3.3 19.95 C 3.3 19.76 3.38 19.57 3.51 19.42 L 5.64 17.3 C 5.78 17.16 5.97 17.08 6.17 17.08 C 6.36 17.08 6.56 17.16 6.7 17.3 Z M 20.49 20.49 C 20.34 20.63 20.15 20.71 19.96 20.71 C 19.76 20.71 19.57 20.63 19.42 20.49 L 17.3 18.36 C 17.17 18.22 17.09 18.03 17.09 17.84 C 17.1 17.64 17.17 17.45 17.31 17.31 C 17.45 17.17 17.64 17.1 17.84 17.09 C 18.03 17.09 18.22 17.17 18.36 17.3 L 20.49 19.42 C 20.63 19.57 20.71 19.76 20.71 19.96 C 20.71 20.15 20.63 20.34 20.49 20.49 Z M 6.7 6.7 C 6.56 6.84 6.36 6.92 6.17 6.92 C 5.97 6.92 5.78 6.84 5.64 6.7 L 3.51 4.57 C 3.44 4.51 3.39 4.42 3.35 4.33 C 3.31 4.24 3.29 4.14 3.29 4.04 C 3.28 3.94 3.3 3.84 3.34 3.75 C 3.38 3.66 3.43 3.58 3.51 3.51 C 3.58 3.43 3.66 3.38 3.75 3.34 C 3.84 3.3 3.94 3.28 4.04 3.29 C 4.14 3.29 4.24 3.31 4.33 3.35 C 4.42 3.39 4.51 3.44 4.57 3.51 L 6.7 5.64 C 6.77 5.71 6.82 5.79 6.86 5.88 C 6.9 5.97 6.92 6.07 6.92 6.17 C 6.92 6.27 6.9 6.36 6.86 6.45 C 6.82 6.55 6.77 6.63 6.7 6.7 Z"></path></svg></sc-if><sc-if value="{{dark}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M 9 0.42 C 9.15 0.59 9.24 0.81 9.26 1.04 C 9.28 1.27 9.23 1.5 9.12 1.7 C 8.25 3.3 7.8 5.08 7.8 6.89 C 7.8 12.93 12.72 17.81 18.78 17.81 C 19.57 17.81 20.34 17.73 21.08 17.57 C 21.31 17.52 21.54 17.54 21.76 17.62 C 21.97 17.71 22.16 17.85 22.29 18.04 C 22.44 18.24 22.51 18.48 22.5 18.72 C 22.49 18.96 22.4 19.2 22.25 19.38 C 21.07 20.83 19.59 21.99 17.9 22.79 C 16.22 23.59 14.38 24 12.52 24 C 5.6 24 0 18.43 0 11.56 C 0 6.4 3.17 1.97 7.69 0.09 C 7.91 -0.01 8.16 -0.03 8.4 0.03 C 8.63 0.09 8.85 0.23 9 0.42 Z M 7.29 1.97 C 5.55 2.9 4.1 4.28 3.09 5.97 C 2.08 7.66 1.54 9.59 1.54 11.56 C 1.54 17.59 6.46 22.48 12.52 22.48 C 13.97 22.48 15.4 22.2 16.74 21.64 C 18.08 21.08 19.3 20.27 20.32 19.24 C 19.82 19.3 19.3 19.33 18.78 19.33 C 11.87 19.33 6.27 13.76 6.27 6.9 C 6.27 5.14 6.63 3.48 7.29 1.97 Z"></path></svg></sc-if></span></span></button>
+</nav>
+</sc-if>
+<nav class="only-desk" aria-label="Hlavní navigace" style="border-bottom: 1px solid var(--bd-e7e7e7)">
+<div style="max-width: 1232px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 0 24px; justify-content: {{navAlign}}; padding-left: {{navOffset}}; box-sizing: border-box">
+<a href="Katalog.dc.html" class="nav-link" aria-current="page" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-00469b); text-decoration: none; border-bottom: 3px solid var(--bd-00469b)">Katalog datových sad</a>
+<a href="Pruvodce.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">Průvodce daty</a>
+<a href="Navody.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">Návody a analýzy</a>
+<a href="Api.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">API</a>
+<a href="Stranka.dc.html" class="nav-link" style="padding: 12px 16px 10px; font-size: 16px; font-weight: 500; color: var(--fg-262626); text-decoration: none; border-bottom: 3px solid transparent">O portálu</a>
+</div>
+</nav>
+</header>
+
+<!-- ZÁHLAVÍ DATOVÉ SADY -->
+<section id="obsah" style="background: var(--bg-f2f6fc); border-bottom: 1px solid var(--bd-e2eef8)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Drobečková navigace">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px">
+<sc-for list="{{crumbs}}" as="c" hint-placeholder-count="2"><li style="display: flex; align-items: center; gap: 8px"><a href="{{c.href}}" style="color: var(--fg-00469b)">{{c.label}}</a><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg-6d6d6d)" aria-hidden="true"><path d="M 6.97 2.47 C 7.04 2.4 7.12 2.34 7.21 2.31 C 7.3 2.27 7.4 2.25 7.5 2.25 C 7.6 2.25 7.7 2.27 7.79 2.31 C 7.88 2.34 7.96 2.4 8.03 2.47 L 17.03 11.47 C 17.1 11.54 17.16 11.62 17.19 11.71 C 17.23 11.8 17.25 11.9 17.25 12 C 17.25 12.1 17.23 12.2 17.19 12.29 C 17.16 12.38 17.1 12.46 17.03 12.53 L 8.03 21.53 C 7.89 21.67 7.7 21.75 7.5 21.75 C 7.3 21.75 7.11 21.67 6.97 21.53 C 6.83 21.39 6.75 21.2 6.75 21 C 6.75 20.8 6.83 20.61 6.97 20.47 L 15.44 12 L 6.97 3.53 C 6.9 3.46 6.84 3.38 6.81 3.29 C 6.77 3.2 6.75 3.1 6.75 3 C 6.75 2.9 6.77 2.8 6.81 2.71 C 6.84 2.62 6.9 2.54 6.97 2.47 Z"></path></svg></li></sc-for>
+<li aria-current="page" style="color: var(--fg-4f4f4f)">{{title}}</li>
+</ol>
+</nav>
+<sc-if value="{{isChild}}" hint-placeholder-val="{{ false }}"><a href="Nadrazena.dc.html" class="part-of" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 14px; box-sizing: border-box; border-radius: 999px; background: var(--bg-e2eef8); color: var(--fg-0e3578); font-size: 15px; font-weight: 500; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 1.5 5.25 C 1.5 4.65 1.74 4.08 2.16 3.66 C 2.58 3.24 3.15 3 3.75 3 L 7.9 3 C 9.33 3 10.54 3.84 11.36 4.78 C 11.98 5.47 12.72 6 13.5 6 L 20.25 6 C 20.85 6 21.42 6.24 21.84 6.66 C 22.26 7.08 22.5 7.65 22.5 8.25 L 22.5 9.21 C 23.35 9.61 23.91 10.52 23.78 11.53 L 22.82 19.22 C 22.71 20.12 22.27 20.96 21.58 21.56 C 20.9 22.17 20.01 22.5 19.1 22.5 L 4.9 22.5 C 3.98 22.5 3.1 22.17 2.42 21.56 C 1.73 20.96 1.29 20.12 1.18 19.22 L 0.22 11.53 C 0.16 11.06 0.25 10.58 0.48 10.16 C 0.71 9.74 1.07 9.41 1.5 9.21 L 1.5 5.25 Z M 3 9 L 21 9 L 21 8.25 C 21 8.05 20.92 7.86 20.78 7.72 C 20.64 7.58 20.45 7.5 20.25 7.5 L 13.5 7.5 C 12.05 7.5 10.94 6.56 10.24 5.77 C 9.56 5 8.73 4.5 7.9 4.5 L 3.75 4.5 C 3.55 4.5 3.36 4.58 3.22 4.72 C 3.08 4.86 3 5.05 3 5.25 L 3 9 Z M 2.45 10.5 C 2.34 10.5 2.24 10.52 2.14 10.57 C 2.04 10.61 1.96 10.67 1.89 10.75 C 1.82 10.83 1.76 10.93 1.73 11.03 C 1.7 11.13 1.69 11.24 1.71 11.34 L 2.67 19.03 C 2.73 19.57 3 20.07 3.41 20.44 C 3.82 20.8 4.35 21 4.9 21 L 19.1 21 C 19.65 21 20.18 20.8 20.59 20.44 C 21 20.07 21.27 19.57 21.33 19.03 L 22.29 11.34 C 22.31 11.24 22.3 11.13 22.27 11.03 C 22.24 10.93 22.18 10.83 22.11 10.75 C 22.04 10.67 21.96 10.61 21.86 10.57 C 21.76 10.52 21.66 10.5 21.55 10.5 L 2.45 10.5 Z"></path></svg>Součást: {{parentTitle}}</a></sc-if>
+<h1 class="kat-h1" style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 700; color: var(--fg-0c1838); max-width: 960px">{{title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: var(--fg-4f4f4f); max-width: 820px">{{desc}}</p>
+<div class="det-meta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; font-size: 16px; color: var(--fg-4f4f4f)">
+<a href="#" class="btn-outline" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; box-sizing: border-box; border: 1px solid var(--bd-00469b); border-radius: 6px; color: var(--fg-00469b); font-size: 16px; font-weight: 500; text-decoration: none">Otevřít dokumentaci<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 12.95 5.25 C 12.95 5.05 12.87 4.86 12.73 4.72 C 12.59 4.58 12.4 4.5 12.2 4.5 L 2.25 4.5 C 1.65 4.5 1.08 4.74 0.66 5.16 C 0.24 5.58 0 6.15 0 6.75 L 0 21.75 C 0 22.35 0.24 22.92 0.66 23.34 C 1.08 23.76 1.65 24 2.25 24 L 17.25 24 C 17.85 24 18.42 23.76 18.84 23.34 C 19.26 22.92 19.5 22.35 19.5 21.75 L 19.5 11.8 C 19.5 11.6 19.42 11.41 19.28 11.27 C 19.14 11.13 18.95 11.05 18.75 11.05 C 18.55 11.05 18.36 11.13 18.22 11.27 C 18.08 11.41 18 11.6 18 11.8 L 18 21.75 C 18 21.95 17.92 22.14 17.78 22.28 C 17.64 22.42 17.45 22.5 17.25 22.5 L 2.25 22.5 C 2.05 22.5 1.86 22.42 1.72 22.28 C 1.58 22.14 1.5 21.95 1.5 21.75 L 1.5 6.75 C 1.5 6.55 1.58 6.36 1.72 6.22 C 1.86 6.08 2.05 6 2.25 6 L 12.2 6 C 12.4 6 12.59 5.92 12.73 5.78 C 12.87 5.64 12.95 5.45 12.95 5.25 Z M 24 0.75 C 24 0.55 23.92 0.36 23.78 0.22 C 23.64 0.08 23.45 0 23.25 0 L 15.75 0 C 15.55 0 15.36 0.08 15.22 0.22 C 15.08 0.36 15 0.55 15 0.75 C 15 0.95 15.08 1.14 15.22 1.28 C 15.36 1.42 15.55 1.5 15.75 1.5 L 21.44 1.5 L 9.22 13.72 C 9.15 13.79 9.09 13.87 9.06 13.96 C 9.02 14.05 9 14.15 9 14.25 C 9 14.35 9.02 14.45 9.06 14.54 C 9.09 14.63 9.15 14.71 9.22 14.78 C 9.29 14.85 9.37 14.91 9.46 14.94 C 9.55 14.98 9.65 15 9.75 15 C 9.85 15 9.95 14.98 10.04 14.94 C 10.13 14.91 10.21 14.85 10.28 14.78 L 22.5 2.56 L 22.5 8.25 C 22.5 8.45 22.58 8.64 22.72 8.78 C 22.86 8.92 23.05 9 23.25 9 C 23.45 9 23.64 8.92 23.78 8.78 C 23.92 8.64 24 8.45 24 8.25 L 24 0.75 Z"></path></svg></a>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg-00469b)" aria-hidden="true"><path d="M 17.3 10.5 L 23.2 10.5 C 23.27 10.5 23.34 10.52 23.4 10.56 C 23.46 10.6 23.51 10.65 23.54 10.72 C 23.57 10.78 23.58 10.85 23.57 10.92 C 23.56 10.99 23.53 11.06 23.49 11.12 L 20.54 14.66 C 20.5 14.7 20.46 14.73 20.41 14.75 C 20.36 14.78 20.3 14.79 20.25 14.79 C 20.2 14.79 20.14 14.78 20.09 14.75 C 20.04 14.73 20 14.7 19.96 14.66 L 17.01 11.12 C 16.97 11.06 16.94 10.99 16.93 10.92 C 16.92 10.85 16.93 10.78 16.96 10.72 C 16.99 10.65 17.04 10.6 17.1 10.56 C 17.16 10.52 17.23 10.5 17.3 10.5 Z M 0.8 13.5 L 6.7 13.5 C 6.77 13.5 6.84 13.48 6.9 13.44 C 6.96 13.4 7.01 13.35 7.04 13.28 C 7.07 13.22 7.08 13.15 7.07 13.08 C 7.06 13.01 7.03 12.94 6.99 12.89 L 4.04 9.35 C 4 9.3 3.96 9.27 3.91 9.25 C 3.86 9.22 3.8 9.21 3.75 9.21 C 3.7 9.21 3.64 9.22 3.59 9.25 C 3.54 9.27 3.5 9.3 3.46 9.35 L 0.51 12.89 C 0.47 12.94 0.44 13.01 0.43 13.08 C 0.42 13.15 0.43 13.22 0.46 13.28 C 0.49 13.35 0.54 13.4 0.6 13.44 C 0.66 13.48 0.73 13.5 0.8 13.5 Z M 12 4.5 C 9.67 4.5 7.59 5.56 6.21 7.23 C 6.15 7.31 6.08 7.37 5.99 7.42 C 5.9 7.47 5.8 7.5 5.7 7.51 C 5.6 7.53 5.5 7.52 5.41 7.49 C 5.31 7.46 5.22 7.41 5.14 7.35 C 5.07 7.28 5 7.2 4.96 7.12 C 4.91 7.03 4.88 6.93 4.87 6.83 C 4.87 6.73 4.88 6.63 4.91 6.53 C 4.94 6.44 4.99 6.35 5.06 6.27 C 6.16 4.94 7.61 3.96 9.26 3.43 C 10.9 2.91 12.66 2.86 14.32 3.31 C 15.99 3.75 17.49 4.67 18.65 5.94 C 19.82 7.22 20.59 8.8 20.88 10.5 L 19.35 10.5 C 19 8.81 18.08 7.28 16.74 6.19 C 15.4 5.1 13.73 4.5 12 4.5 Z M 4.65 13.5 C 4.93 14.89 5.6 16.17 6.58 17.19 C 7.56 18.21 8.81 18.93 10.19 19.28 C 11.56 19.62 13 19.56 14.35 19.12 C 15.69 18.68 16.88 17.86 17.79 16.77 C 17.85 16.69 17.92 16.63 18.01 16.58 C 18.1 16.53 18.2 16.5 18.3 16.49 C 18.4 16.47 18.5 16.48 18.59 16.51 C 18.69 16.54 18.78 16.59 18.86 16.65 C 18.93 16.72 19 16.8 19.04 16.88 C 19.09 16.97 19.12 17.07 19.13 17.17 C 19.13 17.27 19.12 17.37 19.09 17.47 C 19.06 17.56 19.01 17.65 18.94 17.73 C 17.84 19.06 16.39 20.04 14.74 20.57 C 13.1 21.09 11.34 21.14 9.68 20.69 C 8.01 20.25 6.51 19.33 5.35 18.06 C 4.18 16.78 3.41 15.2 3.12 13.5 L 4.65 13.5 Z"></path></svg>Frekvence aktualizace: {{freq}}</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: var(--fg-00469b)" aria-hidden="true"><path d="M 1.5 5.25 C 1.5 4.65 1.74 4.08 2.16 3.66 C 2.58 3.24 3.15 3 3.75 3 L 7.9 3 C 9.33 3 10.54 3.84 11.36 4.78 C 11.98 5.47 12.72 6 13.5 6 L 20.25 6 C 20.85 6 21.42 6.24 21.84 6.66 C 22.26 7.08 22.5 7.65 22.5 8.25 L 22.5 9.21 C 23.35 9.61 23.91 10.52 23.78 11.53 L 22.82 19.22 C 22.71 20.12 22.27 20.96 21.58 21.56 C 20.9 22.17 20.01 22.5 19.1 22.5 L 4.9 22.5 C 3.98 22.5 3.1 22.17 2.42 21.56 C 1.73 20.96 1.29 20.12 1.18 19.22 L 0.22 11.53 C 0.16 11.06 0.25 10.58 0.48 10.16 C 0.71 9.74 1.07 9.41 1.5 9.21 L 1.5 5.25 Z M 3 9 L 21 9 L 21 8.25 C 21 8.05 20.92 7.86 20.78 7.72 C 20.64 7.58 20.45 7.5 20.25 7.5 L 13.5 7.5 C 12.05 7.5 10.94 6.56 10.24 5.77 C 9.56 5 8.73 4.5 7.9 4.5 L 3.75 4.5 C 3.55 4.5 3.36 4.58 3.22 4.72 C 3.08 4.86 3 5.05 3 5.25 L 3 9 Z M 2.45 10.5 C 2.34 10.5 2.24 10.52 2.14 10.57 C 2.04 10.61 1.96 10.67 1.89 10.75 C 1.82 10.83 1.76 10.93 1.73 11.03 C 1.7 11.13 1.69 11.24 1.71 11.34 L 2.67 19.03 C 2.73 19.57 3 20.07 3.41 20.44 C 3.82 20.8 4.35 21 4.9 21 L 19.1 21 C 19.65 21 20.18 20.8 20.59 20.44 C 21 20.07 21.27 19.57 21.33 19.03 L 22.29 11.34 C 22.31 11.24 22.3 11.13 22.27 11.03 C 22.24 10.93 22.18 10.83 22.11 10.75 C 22.04 10.67 21.96 10.61 21.86 10.57 C 21.76 10.52 21.66 10.5 21.55 10.5 L 2.45 10.5 Z"></path></svg>{{childCount}}</span>
+</div>
+<sc-if value="{{hasArticle}}" hint-placeholder-val="{{ true }}">
+<a href="Clanek.dc.html" class="g-card article-link" style="align-self: flex-start; width: 100%; max-width: 820px; box-sizing: border-box; display: flex; align-items: center; gap: 16px; margin-top: 8px; padding: 16px 20px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--bg-ffffff); text-decoration: none; color: var(--fg-262626)">
+<span class="art-ic" style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--bg-e2eef8); color: var(--fg-00469b); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 7.5 15.75 C 7.5 15.55 7.58 15.36 7.72 15.22 C 7.86 15.08 8.05 15 8.25 15 L 11.25 15 C 11.45 15 11.64 15.08 11.78 15.22 C 11.92 15.36 12 15.55 12 15.75 C 12 15.95 11.92 16.14 11.78 16.28 C 11.64 16.42 11.45 16.5 11.25 16.5 L 8.25 16.5 C 8.05 16.5 7.86 16.42 7.72 16.28 C 7.58 16.14 7.5 15.95 7.5 15.75 Z M 7.5 12.75 C 7.5 12.55 7.58 12.36 7.72 12.22 C 7.86 12.08 8.05 12 8.25 12 L 15.75 12 C 15.95 12 16.14 12.08 16.28 12.22 C 16.42 12.36 16.5 12.55 16.5 12.75 C 16.5 12.95 16.42 13.14 16.28 13.28 C 16.14 13.42 15.95 13.5 15.75 13.5 L 8.25 13.5 C 8.05 13.5 7.86 13.42 7.72 13.28 C 7.58 13.14 7.5 12.95 7.5 12.75 Z M 7.5 9.75 C 7.5 9.55 7.58 9.36 7.72 9.22 C 7.86 9.08 8.05 9 8.25 9 L 15.75 9 C 15.95 9 16.14 9.08 16.28 9.22 C 16.42 9.36 16.5 9.55 16.5 9.75 C 16.5 9.95 16.42 10.14 16.28 10.28 C 16.14 10.42 15.95 10.5 15.75 10.5 L 8.25 10.5 C 8.05 10.5 7.86 10.42 7.72 10.28 C 7.58 10.14 7.5 9.95 7.5 9.75 Z M 7.5 6.75 C 7.5 6.55 7.58 6.36 7.72 6.22 C 7.86 6.08 8.05 6 8.25 6 L 15.75 6 C 15.95 6 16.14 6.08 16.28 6.22 C 16.42 6.36 16.5 6.55 16.5 6.75 C 16.5 6.95 16.42 7.14 16.28 7.28 C 16.14 7.42 15.95 7.5 15.75 7.5 L 8.25 7.5 C 8.05 7.5 7.86 7.42 7.72 7.28 C 7.58 7.14 7.5 6.95 7.5 6.75 Z M 4.5 0 L 19.5 0 C 20.3 0 21.06 0.32 21.62 0.88 C 22.18 1.44 22.5 2.2 22.5 3 L 22.5 21 C 22.5 21.8 22.18 22.56 21.62 23.12 C 21.06 23.68 20.3 24 19.5 24 L 4.5 24 C 3.7 24 2.94 23.68 2.38 23.12 C 1.82 22.56 1.5 21.8 1.5 21 L 1.5 19.5 L 3 19.5 L 3 21 C 3 21.4 3.16 21.78 3.44 22.06 C 3.72 22.34 4.1 22.5 4.5 22.5 L 19.5 22.5 C 19.9 22.5 20.28 22.34 20.56 22.06 C 20.84 21.78 21 21.4 21 21 L 21 3 C 21 2.6 20.84 2.22 20.56 1.94 C 20.28 1.66 19.9 1.5 19.5 1.5 L 4.5 1.5 C 4.1 1.5 3.72 1.66 3.44 1.94 C 3.16 2.22 3 2.6 3 3 L 3 4.5 L 1.5 4.5 L 1.5 3 C 1.5 2.2 1.82 1.44 2.38 0.88 C 2.94 0.32 3.7 0 4.5 0 Z M 1.5 7.5 L 1.5 6.75 C 1.5 6.55 1.58 6.36 1.72 6.22 C 1.86 6.08 2.05 6 2.25 6 C 2.45 6 2.64 6.08 2.78 6.22 C 2.92 6.36 3 6.55 3 6.75 L 3 7.5 L 3.75 7.5 C 3.95 7.5 4.14 7.58 4.28 7.72 C 4.42 7.86 4.5 8.05 4.5 8.25 C 4.5 8.45 4.42 8.64 4.28 8.78 C 4.14 8.92 3.95 9 3.75 9 L 0.75 9 C 0.55 9 0.36 8.92 0.22 8.78 C 0.08 8.64 0 8.45 0 8.25 C 0 8.05 0.08 7.86 0.22 7.72 C 0.36 7.58 0.55 7.5 0.75 7.5 L 1.5 7.5 Z M 1.5 12 L 1.5 11.25 C 1.5 11.05 1.58 10.86 1.72 10.72 C 1.86 10.58 2.05 10.5 2.25 10.5 C 2.45 10.5 2.64 10.58 2.78 10.72 C 2.92 10.86 3 11.05 3 11.25 L 3 12 L 3.75 12 C 3.95 12 4.14 12.08 4.28 12.22 C 4.42 12.36 4.5 12.55 4.5 12.75 C 4.5 12.95 4.42 13.14 4.28 13.28 C 4.14 13.42 3.95 13.5 3.75 13.5 L 0.75 13.5 C 0.55 13.5 0.36 13.42 0.22 13.28 C 0.08 13.14 0 12.95 0 12.75 C 0 12.55 0.08 12.36 0.22 12.22 C 0.36 12.08 0.55 12 0.75 12 L 1.5 12 Z M 1.5 16.5 L 1.5 15.75 C 1.5 15.55 1.58 15.36 1.72 15.22 C 1.86 15.08 2.05 15 2.25 15 C 2.45 15 2.64 15.08 2.78 15.22 C 2.92 15.36 3 15.55 3 15.75 L 3 16.5 L 3.75 16.5 C 3.95 16.5 4.14 16.58 4.28 16.72 C 4.42 16.86 4.5 17.05 4.5 17.25 C 4.5 17.45 4.42 17.64 4.28 17.78 C 4.14 17.92 3.95 18 3.75 18 L 0.75 18 C 0.55 18 0.36 17.92 0.22 17.78 C 0.08 17.64 0 17.45 0 17.25 C 0 17.05 0.08 16.86 0.22 16.72 C 0.36 16.58 0.55 16.5 0.75 16.5 L 1.5 16.5 Z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; color: var(--fg-4f4f4f)">Více o těchto datech v Průvodci daty</span>
+<span style="font-size: 18px; line-height: 1.35; font-weight: 500; color: var(--fg-0e3578)">{{articleTitle}}</span>
+</span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex: none; color: var(--fg-00469b)" aria-hidden="true"><path d="M 1.5 12 C 1.5 11.8 1.58 11.61 1.72 11.47 C 1.86 11.33 2.05 11.25 2.25 11.25 L 19.94 11.25 L 15.22 6.53 C 15.08 6.39 15 6.2 15 6 C 15 5.8 15.08 5.61 15.22 5.47 C 15.36 5.33 15.55 5.25 15.75 5.25 C 15.95 5.25 16.14 5.33 16.28 5.47 L 22.28 11.47 C 22.35 11.54 22.41 11.62 22.44 11.71 C 22.48 11.8 22.5 11.9 22.5 12 C 22.5 12.1 22.48 12.2 22.44 12.29 C 22.41 12.38 22.35 12.46 22.28 12.53 L 16.28 18.53 C 16.14 18.67 15.95 18.75 15.75 18.75 C 15.55 18.75 15.36 18.67 15.22 18.53 C 15.08 18.39 15 18.2 15 18 C 15 17.8 15.08 17.61 15.22 17.47 L 19.94 12.75 L 2.25 12.75 C 2.05 12.75 1.86 12.67 1.72 12.53 C 1.58 12.39 1.5 12.2 1.5 12 Z"></path></svg>
+</a>
+</sc-if>
+</div>
+</section>
+
+<!-- OBSAH DETAILU -->
+<section aria-label="Obsah datové sady" style="background: var(--bg-ffffff)">
+<div class="wrap det-grid" style="max-width: 1232px; margin: 0 auto; padding: 40px 24px 72px; display: flex; align-items: flex-start; gap: 40px">
+
+<section class="det-main" aria-labelledby="h-podrizene" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<h2 id="h-podrizene" class="sec-h2" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--fg-0c1838)">Podřízené datové sady</h2>
+<div class="child-filter" style="position: relative; flex: 0 1 320px; min-width: 220px; width: 334px">
+<label class="sr" for="child-find">Filtrovat podřízené datové sady</label>
+<input id="child-find" type="search" class="search-input" placeholder="Filtrovat podle názvu" autocomplete="off" value="{{term}}" onChange="{{onTerm}}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 12px 0 40px; border: 1px solid var(--bd-6d6d6d); border-radius: 6px; font-family: inherit; font-size: 16px; color: var(--fg-262626); background: var(--bg-ffffff)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="position: absolute; left: 14px; top: 14px; color: var(--fg-6d6d6d); pointer-events: none" aria-hidden="true"><path d="M 17.61 15.52 C 19.07 13.53 19.72 11.08 19.43 8.64 C 19.15 6.19 17.96 3.95 16.09 2.35 C 14.23 0.75 11.83 -0.08 9.37 0.01 C 6.92 0.1 4.59 1.12 2.85 2.86 C 1.12 4.6 0.1 6.93 0.01 9.38 C -0.09 11.84 0.75 14.24 2.35 16.1 C 3.95 17.97 6.2 19.16 8.64 19.44 C 11.08 19.72 13.54 19.07 15.52 17.61 L 15.52 17.61 C 15.56 17.67 15.61 17.73 15.66 17.79 L 21.44 23.56 C 21.72 23.84 22.1 24 22.5 24 C 22.9 24 23.28 23.84 23.56 23.56 C 23.84 23.28 24 22.9 24 22.5 C 24 22.1 23.84 21.72 23.56 21.44 L 17.79 15.66 C 17.73 15.61 17.67 15.56 17.61 15.52 Z M 18 9.75 C 18 10.83 17.79 11.91 17.37 12.91 C 16.96 13.91 16.35 14.82 15.58 15.58 C 14.82 16.35 13.91 16.96 12.91 17.37 C 11.91 17.79 10.83 18 9.75 18 C 8.67 18 7.59 17.79 6.59 17.37 C 5.59 16.96 4.68 16.35 3.92 15.58 C 3.15 14.82 2.54 13.91 2.13 12.91 C 1.71 11.91 1.5 10.83 1.5 9.75 C 1.5 7.56 2.37 5.46 3.92 3.92 C 5.46 2.37 7.56 1.5 9.75 1.5 C 11.94 1.5 14.04 2.37 15.58 3.92 C 17.13 5.46 18 7.56 18 9.75 Z"></path></svg>
+</div>
+</div>
+
+<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px; border: 1px dashed var(--bd-d1d1d1); border-radius: 16px; font-size: 16px; color: var(--fg-4f4f4f)">Žádná podřízená datová sada neodpovídá zadanému textu.</p></sc-if>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{children}}" as="ch" hint-placeholder-count="6">
+<li><a href="Detail.dc.html" class="g-card child-card" style="display: flex; align-items: center; gap: 20px; padding: 20px 24px; border: 1px solid var(--bd-e7e7e7); border-radius: 16px; background: var(--bg-ffffff); text-decoration: none; color: var(--fg-262626)">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{ch.series}}" hint-placeholder-val="{{ false }}"><span class="series-badge" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; box-sizing: border-box; border-radius: 999px; background: var(--bg-e2eef8); color: var(--fg-0e3578); font-size: 14px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 1.5 5.25 C 1.5 4.65 1.74 4.08 2.16 3.66 C 2.58 3.24 3.15 3 3.75 3 L 7.9 3 C 9.33 3 10.54 3.84 11.36 4.78 C 11.98 5.47 12.72 6 13.5 6 L 20.25 6 C 20.85 6 21.42 6.24 21.84 6.66 C 22.26 7.08 22.5 7.65 22.5 8.25 L 22.5 9.21 C 23.35 9.61 23.91 10.52 23.78 11.53 L 22.82 19.22 C 22.71 20.12 22.27 20.96 21.58 21.56 C 20.9 22.17 20.01 22.5 19.1 22.5 L 4.9 22.5 C 3.98 22.5 3.1 22.17 2.42 21.56 C 1.73 20.96 1.29 20.12 1.18 19.22 L 0.22 11.53 C 0.16 11.06 0.25 10.58 0.48 10.16 C 0.71 9.74 1.07 9.41 1.5 9.21 L 1.5 5.25 Z M 3 9 L 21 9 L 21 8.25 C 21 8.05 20.92 7.86 20.78 7.72 C 20.64 7.58 20.45 7.5 20.25 7.5 L 13.5 7.5 C 12.05 7.5 10.94 6.56 10.24 5.77 C 9.56 5 8.73 4.5 7.9 4.5 L 3.75 4.5 C 3.55 4.5 3.36 4.58 3.22 4.72 C 3.08 4.86 3 5.05 3 5.25 L 3 9 Z M 2.45 10.5 C 2.34 10.5 2.24 10.52 2.14 10.57 C 2.04 10.61 1.96 10.67 1.89 10.75 C 1.82 10.83 1.76 10.93 1.73 11.03 C 1.7 11.13 1.69 11.24 1.71 11.34 L 2.67 19.03 C 2.73 19.57 3 20.07 3.41 20.44 C 3.82 20.8 4.35 21 4.9 21 L 19.1 21 C 19.65 21 20.18 20.8 20.59 20.44 C 21 20.07 21.27 19.57 21.33 19.03 L 22.29 11.34 C 22.31 11.24 22.3 11.13 22.27 11.03 C 22.24 10.93 22.18 10.83 22.11 10.75 C 22.04 10.67 21.96 10.61 21.86 10.57 C 21.76 10.52 21.66 10.5 21.55 10.5 L 2.45 10.5 Z"></path></svg>Obsahuje další datové sady</span></sc-if>
+<span style="font-size: 20px; line-height: 1.35; font-weight: 500; color: var(--fg-0e3578)">{{ch.title}}</span>
+<span class="clamp2" style="font-size: 16px; line-height: 1.5; color: var(--fg-4f4f4f)">{{ch.desc}}</span>
+</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex: none; color: var(--fg-00469b)" aria-hidden="true"><path d="M 6.97 2.47 C 7.04 2.4 7.12 2.34 7.21 2.31 C 7.3 2.27 7.4 2.25 7.5 2.25 C 7.6 2.25 7.7 2.27 7.79 2.31 C 7.88 2.34 7.96 2.4 8.03 2.47 L 17.03 11.47 C 17.1 11.54 17.16 11.62 17.19 11.71 C 17.23 11.8 17.25 11.9 17.25 12 C 17.25 12.1 17.23 12.2 17.19 12.29 C 17.16 12.38 17.1 12.46 17.03 12.53 L 8.03 21.53 C 7.89 21.67 7.7 21.75 7.5 21.75 C 7.3 21.75 7.11 21.67 6.97 21.53 C 6.83 21.39 6.75 21.2 6.75 21 C 6.75 20.8 6.83 20.61 6.97 20.47 L 15.44 12 L 6.97 3.53 C 6.9 3.46 6.84 3.38 6.81 3.29 C 6.77 3.2 6.75 3.1 6.75 3 C 6.75 2.9 6.77 2.8 6.81 2.71 C 6.84 2.62 6.9 2.54 6.97 2.47 Z"></path></svg>
+</a></li>
+</sc-for>
+</ul>
+</section>
+
+<aside class="det-aside" aria-labelledby="h-metadata" style="flex: 0 0 400px; min-width: 0; box-sizing: border-box; padding: 24px; border-radius: 16px; background: var(--bg-f2f6fc)">
+<h2 id="h-metadata" style="margin: 0 0 4px; font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--fg-0c1838)">Metadata datové sady</h2>
+<dl class="kv kv-side" style="margin: 0; font-size: 15px">
+<sc-for list="{{md}}" as="m" hint-placeholder-count="8"><div><dt>{{m.k}}</dt><dd class="brk {{m.cls}}"><sc-if value="{{m.isLink}}" hint-placeholder-val="{{ false }}"><a href="#">{{m.v}}</a></sc-if><sc-if value="{{m.isText}}" hint-placeholder-val="{{ true }}">{{m.v}}</sc-if><sc-if value="{{m.isTags}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.tags}}" as="t" hint-placeholder-count="2"><a href="#" class="kw" style="padding: 2px 10px; border-radius: 999px; background: var(--bg-ffffff); color: var(--fg-0e3578); font-size: 14px; text-decoration: none">{{t}}</a></sc-for></span></sc-if><sc-if value="{{m.isIri}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: flex-start; gap: 8px"><span style="flex: 1; min-width: 0">{{m.v}}</span><button type="button" class="icon-btn" onClick="{{copyIri}}" aria-label="{{copyLabel}}" title="{{copyLabel}}" style="flex: none; width: 32px; height: 32px; margin-top: -6px; border: 0; border-radius: 6px; background: transparent; color: var(--fg-00469b); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M 6 3 C 6 2.2 6.32 1.44 6.88 0.88 C 7.44 0.32 8.2 0 9 0 L 21 0 C 21.8 0 22.56 0.32 23.12 0.88 C 23.68 1.44 24 2.2 24 3 L 24 15 C 24 15.8 23.68 16.56 23.12 17.12 C 22.56 17.68 21.8 18 21 18 L 9 18 C 8.2 18 7.44 17.68 6.88 17.12 C 6.32 16.56 6 15.8 6 15 L 6 3 Z M 9 1.5 C 8.6 1.5 8.22 1.66 7.94 1.94 C 7.66 2.22 7.5 2.6 7.5 3 L 7.5 15 C 7.5 15.4 7.66 15.78 7.94 16.06 C 8.22 16.34 8.6 16.5 9 16.5 L 21 16.5 C 21.4 16.5 21.78 16.34 22.06 16.06 C 22.34 15.78 22.5 15.4 22.5 15 L 22.5 3 C 22.5 2.6 22.34 2.22 22.06 1.94 C 21.78 1.66 21.4 1.5 21 1.5 L 9 1.5 Z M 3 7.5 C 2.6 7.5 2.22 7.66 1.94 7.94 C 1.66 8.22 1.5 8.6 1.5 9 L 1.5 21 C 1.5 21.4 1.66 21.78 1.94 22.06 C 2.22 22.34 2.6 22.5 3 22.5 L 15 22.5 C 15.4 22.5 15.78 22.34 16.06 22.06 C 16.34 21.78 16.5 21.4 16.5 21 L 16.5 19.5 L 18 19.5 L 18 21 C 18 21.8 17.68 22.56 17.12 23.12 C 16.56 23.68 15.8 24 15 24 L 3 24 C 2.2 24 1.44 23.68 0.88 23.12 C 0.32 22.56 0 21.8 0 21 L 0 9 C 0 8.2 0.32 7.44 0.88 6.88 C 1.44 6.32 2.2 6 3 6 L 4.5 6 L 4.5 7.5 L 3 7.5 Z"></path></svg></button></span></sc-if></dd></div></sc-for>
+</dl>
+</aside>
+
+</div>
+</section>
+
+<!-- PATIČKA -->
+<footer style="background: var(--bg-0c1838); color: var(--fg-ffffff)">
+<div class="wrap" style="max-width: 1232px; margin: 0 auto; padding: 56px 24px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">Kontakt</span>
+<span>Ministerstvo financí ČR</span>
+<span>Letenská 15, 118 10 Praha 1</span>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">otevrenadata@mf.gov.cz</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">Portál</span>
+<a href="Katalog.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Katalog datových sad</a>
+<a href="Pruvodce.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Průvodce daty</a>
+<a href="Navody.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Návody a analýzy</a>
+<a href="Api.dc.html" class="f-link" style="color: var(--fg-cee3f4)">API</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">Informační systémy</span>
+<a href="ClanekAres.dc.html" class="f-link" style="color: var(--fg-cee3f4)">ARES</a>
+<a href="ClanekMonitor.dc.html" class="f-link" style="color: var(--fg-cee3f4)">MONITOR</a>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">Registr dotací</a>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">Faktury a smlouvy</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5">
+<span style="font-size: 16px; font-weight: 700; margin-bottom: 4px">O portálu</span>
+<a href="Pristupnost.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Prohlášení o přístupnosti</a>
+<a href="StrankaPodminky.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Podmínky užití dat</a>
+<a href="#" class="f-link" style="color: var(--fg-cee3f4)">Aktuální stav služeb</a>
+<a href="StrankaMapa.dc.html" class="f-link" style="color: var(--fg-cee3f4)">Mapa stránek</a>
+</div>
+</div>
+<div style="border-top: 1px solid var(--bd-102657); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--fg-cee3f4)">
+<span>© Ministerstvo financí České republiky</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;tmavyRezim&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false}, &quot;prazdneUdaje&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;zobrazit jako neuvedeno&quot;, &quot;skrýt&quot;], &quot;default&quot;: &quot;zobrazit jako neuvedeno&quot;}, &quot;clanek&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true}, &quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 2000}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menuOpen: false, dark: null, copied: false, term: '' };
+    this.DS = {
+      title: 'Číselníky aplikace MONITOR Státní pokladny',
+      desc: 'Číselníky aplikace MONITOR Státní pokladny',
+      parent: 'MONITOR Státní pokladny',
+      iri: 'https://monitor.statnipokladna.gov.cz/api/opendata/monitor/ciselniky',
+      prov: 'Ministerstvo financí',
+      doc: 'https://data.mf.gov.cz/topics/monitor',
+      contact: '',
+      keywords: ['rozpočet', 'státní pokladna', 'účetní data', 'číselník'],
+      tema: 'MONITOR Státní pokladny',
+      freq: 'nepravidelný',
+      temporal: '', resolution: '',
+      spatial: 'https://linked.cuzk.cz/resource/ruian/stat/1',
+      spec: '', eurovoc: '',
+      children: [
+        { title: 'Akce EDS/SMVS/ZED', desc: 'Akce EDS/SMVS/ZED představuje nejnižší úroveň členění výdajů z hlediska jejich příslušnosti k programům podle § 12 a § 13 rozpočtových pravidel. Každá akce je označena unikátním identifikačním číslem (13 znaků). Akce jsou administrovány v systémech programového financování, což určuje typ akce EDS/SMVS/ZED: D - dotační akce v Evidenčním dotačním systému (EDS), V - výdajová akce v systému Správa majetku ve vlastnictví státu (SMVS), Z – dotační akce v systému Zjednodušená evidence dotací (ZED).' },
+        { title: 'Aktivní organizace', desc: 'Číselník stavů organizací' },
+        { title: 'Číselník výkazů a tabulek', desc: 'Číselník všech zasílaných výkazů do systému CSÚIS. Výkaz se může dále členit na tabulky.' },
+        { title: 'Zdroj', desc: 'Zdrojové třídění, sestává z třídění podkladového, prostorového a nástrojového.' },
+        { title: 'Zdroj financování organizací', desc: 'Číselník zdrojů financování organizací.' },
+        { title: 'Způsob odměňování', desc: 'Atribut, který určuje způsob odměňování podle § 109 zákoníku práce.' }
+      ]
+    };
+  }
+
+  norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  plural(n, a, b, c) { return n === 1 ? a : (n >= 2 && n <= 4 ? b : c); }
+
+  row(k, v, type, showEmpty) {
+    const empty = type === 'tags' ? !(v && v.length) : !v;
+    if (empty && !showEmpty) return null;
+    return {
+      k: k, v: empty ? 'neuvedeno' : (type === 'tags' ? '' : v), tags: type === 'tags' && !empty ? v : [],
+      cls: empty ? 'kv-empty' : '',
+      isLink: !empty && type === 'link', isTags: !empty && type === 'tags', isIri: !empty && type === 'iri',
+      isText: empty || type === 'text'
+    };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const dark = (st.dark !== null && st.dark !== undefined) ? st.dark : !!this.props.tmavyRezim;
+    const open = !!st.menuOpen;
+    const showEmpty = this.props.prazdneUdaje !== 'skrýt';
+    const d = this.DS;
+    const t = this.norm(st.term.trim());
+    const kids = d.children.filter((c) => !t || this.norm(c.title).indexOf(t) !== -1).map((c) => ({ title: c.title, desc: c.desc, series: !!c.series }));
+    const all = d.children.length;
+    const md = [
+      this.row('IRI', d.iri, 'iri', showEmpty),
+      this.row('Název', d.title, 'text', showEmpty),
+      this.row('Poskytovatel', d.prov, 'link', showEmpty),
+      this.row('Dokumentace', d.doc, 'link', showEmpty),
+      this.row('Kontaktní bod', d.contact, 'text', showEmpty),
+      this.row('Klíčová slova', d.keywords, 'tags', showEmpty),
+      this.row('Témata', d.tema, 'link', showEmpty),
+      this.row('Frekvence aktualizace', d.freq, 'text', showEmpty),
+      this.row('Časové pokrytí', d.temporal, 'text', showEmpty),
+      this.row('Časové rozlišení', d.resolution, 'text', showEmpty),
+      this.row('Související území', d.spatial, 'link', showEmpty),
+      this.row('Specifikace', d.spec, 'link', showEmpty),
+      this.row('Klasifikace dle EuroVoc', d.eurovoc, 'text', showEmpty)
+    ].filter(Boolean);
+    return {
+      menuOpen: open, menuClosed: !open, menuLabel: open ? 'Zavřít menu' : 'Otevřít menu',
+      toggleMenu: () => this.setState({ menuOpen: !open }),
+      dark: dark, light: !dark, themeCls: dark ? 'dark' : '',
+      trackBg: dark ? '#3771b8' : '#888888', knobLeft: dark ? '17px' : '1px',
+      toggleTheme: () => this.setState({ dark: !dark }),
+      themeText: dark ? 'Světlý režim' : 'Tmavý režim',
+      navAlign: 'center', navOffset: '24px',
+      title: d.title, desc: d.desc, freq: d.freq,
+      isChild: !!d.parent, parentTitle: d.parent,
+      crumbs: ['Úvod', 'Katalog datových sad'].concat(d.parent ? [d.parent] : []).map((l) => ({ label: l, href: ({ 'Úvod': 'Main.dc.html', 'Katalog datových sad': 'Katalog.dc.html', 'Průvodce daty': 'Pruvodce.dc.html', 'Návody a analýzy': 'Navody.dc.html', 'O portálu': 'Stranka.dc.html', '[Nadřazená datová sada]': 'Nadrazena.dc.html' })[l] || '#' })),
+      childCount: all + ' ' + this.plural(all, 'podřízená datová sada', 'podřízené datové sady', 'podřízených datových sad'),
+      term: st.term, onTerm: (e) => this.setState({ term: e.target.value }),
+      children: kids, noMatch: kids.length === 0,
+      countText: t ? 'Zobrazeno ' + kids.length + ' z ' + all : 'Seřazeno podle názvu',
+      hasArticle: this.props.clanek !== false, articleTitle: '[Název článku v Průvodci daty]',
+      md: md,
+      copyLabel: st.copied ? 'IRI zkopírováno' : 'Kopírovat IRI',
+      copyIri: () => { try { navigator.clipboard.writeText(d.iri); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2000); }
+    };
+  }
+}
+</script>
+</body>
+</html>

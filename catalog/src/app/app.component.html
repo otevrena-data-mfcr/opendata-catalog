@@ -1,5 +1,33 @@
+
+@switch (state) {
+  @case ('loading') {
+    <div class="catalog-status">
+      <app-message loading role="status">
+        @if (!slow) {
+          Načítáme katalog datových sad…
+        }
+        @if (slow) {
+          Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
+        }
+      </app-message>
+      <app-skeleton-list [count]="3"></app-skeleton-list>
+    </div>
+  }
+  @case ('error') {
+    <div class="catalog-status">
+      <app-load-error what="Katalog datových sad" (retry)="load()"></app-load-error>
+    </div>
+  }
+}
+
+@if (state === 'ready' && showPageHeader) {
+  <app-page-header [header]="pageHeaderService.header()"></app-page-header>
+}
+
 <router-outlet></router-outlet>
-<div *ngIf="errorService.errors.length" class="errors">
-  <h3>Chyba:</h3>
-  <p *ngFor="let error of errorService.errors">{{error}}</p>
-</div>
+
+@if (errorService.errors.length) {
+  <app-message type="error" role="alert" class="catalog-error">
+    Při zobrazení katalogu došlo k chybě. Zkuste prosím stránku načíst znovu.
+  </app-message>
+}

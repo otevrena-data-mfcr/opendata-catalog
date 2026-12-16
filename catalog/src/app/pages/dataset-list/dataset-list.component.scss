@@ -1,6 +1,511 @@
-menu {
-  margin: 0;
+@use "../../styles/tokens" as *;
+
+:host {
+  display: block;
 }
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+// Search form, as on the portal's search page (opendata-portal/_sass/components/site-search.scss)
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 920px;
+  margin: 0 0 32px;
+}
+
+.search-form__label {
+  @include type(title-small);
+  color: token("color-heading");
+}
+
+.search-form__row {
+  display: flex;
+  height: 56px;
+}
+
+.search-form__field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+
+  > .icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    color: token("color-text-subtle");
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  margin: 0;
+  padding: 0 16px 0 48px;
+  @include type(body-large);
+  color: token("color-text");
+  background: token("color-bg");
+  border: 1px solid token("color-border-strong");
+  border-right: 0;
+  border-radius: token("radius-button") 0 0 token("radius-button");
+
+  &::placeholder {
+    color: token("color-text-subtle");
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: token("color-border-input-hover");
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: token("color-link");
+    outline: none;
+    box-shadow: inset 0 0 0 1px token("color-link");
+  }
+
+  // Native clear button, recolored with the gov-icons x-lg icon (as on the portal)
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: auto 2px auto 10px;
+    align-self: center;
+    cursor: pointer;
+    background-color: token("color-link");
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22currentColor%22%3E%3Cpath d=%22M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z%22/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22currentColor%22%3E%3Cpath d=%22M 3.22 4.28 C 3.15 4.21 3.09 4.13 3.06 4.04 C 3.02 3.95 3 3.85 3 3.75 C 3 3.65 3.02 3.55 3.06 3.46 C 3.09 3.37 3.15 3.29 3.22 3.22 C 3.29 3.15 3.37 3.09 3.46 3.06 C 3.55 3.02 3.65 3 3.75 3 C 3.85 3 3.95 3.02 4.04 3.06 C 4.13 3.09 4.21 3.15 4.28 3.22 L 12 10.94 L 19.72 3.22 C 19.79 3.15 19.87 3.09 19.96 3.06 C 20.05 3.02 20.15 3 20.25 3 C 20.35 3 20.45 3.02 20.54 3.06 C 20.63 3.09 20.71 3.15 20.78 3.22 C 20.85 3.29 20.91 3.37 20.94 3.46 C 20.98 3.55 21 3.65 21 3.75 C 21 3.85 20.98 3.95 20.94 4.04 C 20.91 4.13 20.85 4.21 20.78 4.28 L 13.06 12 L 20.78 19.72 C 20.85 19.79 20.91 19.87 20.94 19.96 C 20.98 20.05 21 20.15 21 20.25 C 21 20.35 20.98 20.45 20.94 20.54 C 20.91 20.63 20.85 20.71 20.78 20.78 C 20.71 20.85 20.63 20.91 20.54 20.94 C 20.45 20.98 20.35 21 20.25 21 C 20.15 21 20.05 20.98 19.96 20.94 C 19.87 20.91 19.79 20.85 19.72 20.78 L 12 13.06 L 4.28 20.78 C 4.21 20.85 4.13 20.91 4.04 20.94 C 3.95 20.98 3.85 21 3.75 21 C 3.65 21 3.55 20.98 3.46 20.94 C 3.37 20.91 3.29 20.85 3.22 20.78 C 3.15 20.71 3.09 20.63 3.06 20.54 C 3.02 20.45 3 20.35 3 20.25 C 3 20.15 3.02 20.05 3.06 19.96 C 3.09 19.87 3.15 19.79 3.22 19.72 L 10.94 12 L 3.22 4.28 Z%22/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  }
+}
+
+.search-form__button {
+  flex: none;
+  height: 56px;
+  margin: 0;
+  padding: 0 28px;
+  @include type(title-medium);
+  color: token("color-on-primary");
+  background: token("color-primary");
+  border: 0;
+  border-radius: 0 token("radius-button") token("radius-button") 0;
+  cursor: pointer;
+
+  &:hover {
+    background: token("color-primary-hover");
+  }
+
+  @media (max-width: 760px) {
+    padding: 0 18px;
+  }
+}
+
+// Active filters (chips), after the design (proposal/design/navrh/Katalog.dc.html)
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.chips__label {
+  margin-right: 4px;
+  @include type(body-small);
+  color: token("color-text-muted");
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  @include type(body-small);
+  color: token("color-heading-alt");
+  background: token("color-bg-tint");
+  border: 1px solid token("color-border-soft");
+  border-radius: token("radius-pill");
+  cursor: pointer;
+
+  &:hover {
+    border-color: token("color-link");
+  }
+}
+
+.chip__icon {
+  width: 12px;
+  height: 12px;
+}
+
+.chips__clear {
+  height: 36px;
+  padding: 0 8px;
+  @include type(label-medium);
+  color: token("color-link");
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: token("color-heading-alt");
+  }
+}
+
+// Layout: filters on the left (296 px), results on the right; one column below 760 px
+.catalog {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.catalog__filters {
+  flex: 0 0 296px;
+  min-width: 0;
+}
+
+.catalog__results {
+  flex: 999 1 560px;
+  min-width: 0;
+}
+
+// Mobile: the panel is hidden until "Zobrazit filtry"
+.filters-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  @include type(label-large);
+  color: token("color-link");
+  background: token("color-bg");
+  border: 1px solid token("color-link");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .catalog {
+    gap: 16px;
+  }
+
+  .filters-toggle {
+    display: flex;
+  }
+
+  .catalog__filters {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .catalog__filters--open {
+    display: block;
+  }
+
+  .catalog__results {
+    flex-basis: 100%;
+  }
+}
+
+// Results: cards with 12 px between them (design)
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+// Results header: count, child datasets, sort (design)
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 0 16px;
+}
+
+.results-head__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.results-head__count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 27px;
+  margin: 0;
+  @include type(body-large);
+  color: token("color-text");
+  text-align: left;
+
+  strong {
+    font-weight: 700;
+    color: token("color-heading");
+  }
+}
+
+.results-head__sort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  label {
+    @include type(body-small);
+    color: token("color-text-muted");
+    white-space: nowrap;
+  }
+}
+
+.results-head__select {
+  min-width: 220px;
+  height: 44px;
+  padding: 0 12px;
+  @include type(body-medium);
+  color: token("color-text");
+  background: token("color-bg");
+  border: 1px solid token("color-border-strong");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover {
+    border-color: token("color-border-input-hover");
+  }
+}
+
+// Empty result (design: dashed box)
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 32px;
+  border: 1px dashed token("color-border-strong");
+  border-radius: token("radius-card");
+}
+
+.empty__title {
+  margin: 0;
+  @include type(title-large);
+  color: token("color-heading-alt");
+}
+
+.empty__text {
+  margin: 0;
+  @include type(body-medium);
+  color: token("color-text-muted");
+  text-align: left;
+}
+
+// Pagination (design): 44 px buttons, the current page filled
 .pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pager__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  @include type(label-large);
+  color: token("color-link");
+  background: token("color-bg");
+  border: 1px solid token("color-border");
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover:not(:disabled):not(.pager__button--current) {
+    background: token("color-outline-hover");
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.pager__button--current {
+  color: token("color-on-primary");
+  background: token("color-primary");
+  border-color: token("color-primary");
+  cursor: default;
+}
+
+.pager__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.pager__icon--prev {
+  transform: rotate(180deg);
+}
+
+.pager__gap {
+  min-width: 20px;
+  color: token("color-text-subtle");
   text-align: center;
+}
+
+// Updating: the old results stay, dimmed (design: KatalogStavy.dc.html, state 2)
+.results--updating,
+.pager--updating {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+@keyframes catalog-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// The gov.cz loader icon, as in the loading message (message.component)
+.results-head__spinner {
+  width: 18px;
+  height: 18px;
+  color: token("color-link");
+  animation: catalog-spin 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-head__spinner {
+    animation: none;
+  }
+
+  .results--updating,
+  .pager--updating {
+    transition: none;
+  }
+}
+
+// --- Views: "Soubory datových sad a samostatné sady" / "Jednotlivé datové sady" ---------------
+// The look of the portal's story filter (opendata-portal/_sass/components/story-list.scss)
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.view-switch__button {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  @include type(label-medium);
+  color: token("color-link");
+  text-align: left;
+  background: token("color-bg");
+  border: 1px solid token("color-border");
+  border-radius: token("radius-pill");
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: token("color-outline-hover");
+  }
+
+  &[aria-pressed="true"] {
+    color: token("color-on-primary");
+    background: token("color-primary");
+    border-color: token("color-primary");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// --- "Odpovídající soubory datových sad" (view "datasets" with a search or filter) ---------
+.series-block {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  background: token("color-bg-tint");
+  border: 1px solid token("color-border-soft");
+  border-radius: token("radius-box");
+}
+
+.series-block__title {
+  margin: 0 0 8px;
+  @include type(title-small);
+  color: token("color-heading");
+}
+
+.series-block__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series-block__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  @include type(body-medium);
+}
+
+.series-block__link {
+  color: token("color-link");
+  text-decoration: underline;
+
+  &:hover {
+    color: token("color-heading-alt");
+  }
+}
+
+.series-block__parent {
+  color: token("color-text-muted");
+}
+
+.series-block__parts {
+  @include type(body-small);
+  color: token("color-text-subtle");
+}
+
+.series-block__more {
+  min-height: 40px;
+  margin: 4px 0 -8px;
+  padding: 0;
+  @include type(label-medium);
+  color: token("color-link");
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }

@@ -1,49 +1,154 @@
-<div class="row">
-  <menu class="col-md-4">
+<form role="search" class="search-form" (submit)="$event.preventDefault(); search(searchInput.value)">
+  <label for="catalog-search" class="search-form__label">Hledat v katalogu datových sad</label>
+  <div class="search-form__row">
+    <span class="search-form__field">
+      <app-icon class="icon" name="search"></app-icon>
+      <input #searchInput id="catalog-search" type="search" class="search-form__input" [value]="filter.search ?? ''"
+        placeholder="Název nebo popis datové sady" autocomplete="off" (search)="searchCleared(searchInput.value)">
+    </span>
+    <button type="submit" class="search-form__button">Hledat</button>
+  </div>
+</form>
 
-    <div *ngIf="publishers.length > 1" class="mb-5">
-      <h3>Poskytovatel</h3>
-      <app-nav-filter [options]="publishers" [(selected)]="filter.publisher" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+@if (chips.length) {
+  <div class="chips">
+    <span class="chips__label">Aktivní filtry:</span>
+    @for (chip of chips; track chip.label) {
+      <button type="button" class="chip" (click)="chip.remove()" [attr.aria-label]="'Odebrat filtr ' + chip.label">
+        {{ chip.label }}
+        <app-icon class="chip__icon" name="x-lg"></app-icon>
+      </button>
+    }
+    <button type="button" class="chips__clear" (click)="clearAll()">Zrušit všechny filtry</button>
+  </div>
+}
 
-    <div class="mb-5">
-      <h3>Téma</h3>
-      <app-nav-filter [options]="themes" [(selected)]="filter.theme" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+<div class="catalog">
 
-    <div class="mb-5">
-      <h3>Klíčová slova</h3>
-      <app-nav-filter [options]="keywords" [(selected)]="filter.keyword" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+  <!-- Mobile: the filter panel opens below this button -->
+  <button type="button" class="filters-toggle" [attr.aria-expanded]="filtersOpen" aria-controls="catalog-filters"
+    (click)="filtersOpen = !filtersOpen">
+    <app-icon class="icon" name="sliders"></app-icon>
+    {{ filtersOpen ? "Skrýt filtry" : "Zobrazit filtry" }}@if (filterCount) { ({{ filterCount }})}
+  </button>
 
-    <div class="mb-5">
-      <h3>Formáty</h3>
-      <app-nav-filter [options]="formats" [(selected)]="filter.format" (selectedChange)="updateFilter()"></app-nav-filter>
-    </div>
+  <aside id="catalog-filters" class="catalog__filters" [class.catalog__filters--open]="filtersOpen" aria-label="Filtry">
+    <app-filter-panel [facets]="facets" [total]="loading ? null : count" [totalLabel]="datasetsLabel(count)"
+      (toggle)="toggleValue($event.key, $event.value)" (clear)="clearFacets()" (close)="filtersOpen = false"></app-filter-panel>
+  </aside>
 
-  </menu>
+  <div class="catalog__results" #results>
 
-  <main class="col-md-8">
+    @if (filter.view) {
+      <div class="view-switch" role="group" aria-label="Zobrazit">
+        <button type="button" class="view-switch__button" [attr.aria-pressed]="filter.view === 'series'" (click)="setView('series')">
+          Soubory datových sad a samostatné sady@if (viewCounts.series !== undefined && !updating) { ({{ viewCounts.series }})}
+        </button>
+        <button type="button" class="view-switch__button" [attr.aria-pressed]="filter.view === 'datasets'" (click)="setView('datasets')">
+          Jednotlivé datové sady@if (viewCounts.datasets !== undefined && !updating) { ({{ viewCounts.datasets }})}
+        </button>
+      </div>
+    }
 
-    <div class="info">
-      <p *ngIf="!loading">
-        Nalezeno {{count}} datových sad.
-        <ng-container *ngIf="filter.hideChild">Podřízené datové sady jsou skryté. <a [routerLink]="getFilterLink({hideChild:false})" replaceUrl>Zobrazit</a></ng-container>
-        <ng-container *ngIf="!filter.hideChild"><a [routerLink]="getFilterLink({hideChild:true})" replaceUrl>Skrýt podřízené datové sady.</a></ng-container>
-      </p>
-      <p *ngIf="loading">Načítám...</p>
-    </div>
-
-    <div class="datasets">
-      <div *ngFor="let dataset of datasets" class="dataset">
-        <h4><a [routerLink]="['/datasets',dataset.iri]">{{ dataset.title }}</a></h4>
-        <p>{{dataset.description}}&nbsp;</p>
+    <div class="results-head">
+      <div class="results-head__info">
+        <p class="results-head__count" role="status">
+          @if (updating) {
+            <app-icon class="results-head__spinner" name="loader"></app-icon>
+            {{ slow ? "Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…" : "Aktualizujeme výsledky…" }}
+          } @else if (!loading && !error) {
+            Nalezeno <strong>{{ count }}</strong> {{ datasetsLabel(count) }}@if (filter.search) { pro „{{ filter.search }}“}
+          }
+        </p>
+      </div>
+      <div class="results-head__sort">
+        <label for="catalog-sort">Řadit podle</label>
+        <select id="catalog-sort" class="results-head__select" [value]="sort" (change)="sortBy($any($event.target).value)">
+          <option value="az">Název A–Z</option>
+          <option value="za">Název Z–A</option>
+        </select>
       </div>
     </div>
 
-    <div class="pager">
-      <a *ngIf="datasets.length < count" (click)="loadDatasets(true)" class="btn secondary">Načíst dalších {{limit}}</a>
-    </div>
+    @if (showSeries && series.length) {
+      <section class="series-block" aria-labelledby="catalog-series-title">
+        <h2 class="series-block__title" id="catalog-series-title">Odpovídající soubory datových sad ({{ seriesCount }})</h2>
+        <ul class="series-block__list">
+          @for (item of (seriesExpanded ? series : series.slice(0, seriesShown)); track item.iri) {
+            <li class="series-block__item">
+              <span>
+                @if (item.parentTitle) {
+                  <span class="series-block__parent">{{ item.parentTitle }} › </span>
+                }<a class="series-block__link" [routerLink]="['/datasets', item.iri]">{{ item.title }}</a>
+              </span>
+              <span class="series-block__parts">{{ item.parts }} {{ datasetsLabel(item.parts) }}</span>
+            </li>
+          }
+        </ul>
+        @if (series.length > seriesShown) {
+          <button type="button" class="series-block__more" [attr.aria-expanded]="seriesExpanded" (click)="seriesExpanded = !seriesExpanded">
+            {{ seriesExpanded ? "Zobrazit méně" : "Zobrazit všechny (" + series.length + ")" }}
+          </button>
+        }
+      </section>
+    }
 
-  </main>
+    @if (!loading && !error && count == 0) {
+      <div class="empty">
+        <h2 class="empty__title">Žádná datová sada neodpovídá zadání</h2>
+        <p class="empty__text">Zkuste obecnější hledaný text, zkontrolujte překlepy nebo odeberte některý z filtrů.</p>
+        @if (hasFilters) {
+          <button type="button" class="button button--primary" (click)="clearAll()">Zrušit všechny filtry</button>
+        }
+      </div>
+    }
+
+    @if (datasets.length) {
+      <ul class="results" [class.results--updating]="updating" [attr.aria-busy]="updating">
+        @for (dataset of datasets; track dataset.iri) {
+          <li><app-dataset-result [dataset]="dataset"></app-dataset-result></li>
+        }
+      </ul>
+    }
+
+    @if (loading && !updating) {
+      <div class="status">
+        <app-message loading role="status">
+          @if (!slow) {
+            Načítáme datové sady…
+          }
+          @if (slow) {
+            Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
+          }
+        </app-message>
+        <app-skeleton-list [count]="3"></app-skeleton-list>
+      </div>
+    }
+
+    @if (error) {
+      <div class="status">
+        <app-load-error what="Datové sady" (retry)="loadDatasets()"></app-load-error>
+      </div>
+    }
+
+    @if ((!loading || updating) && !error && pageCount > 1) {
+      <nav class="pager" [class.pager--updating]="updating" aria-label="Stránkování">
+        <button type="button" class="pager__button" aria-label="Předchozí stránka" [disabled]="page === 1" (click)="goToPage(page - 1)">
+          <app-icon class="pager__icon pager__icon--prev" name="chevron-right"></app-icon>
+        </button>
+        @for (n of pages; track $index) {
+          @if (n === null) {
+            <span class="pager__gap" aria-hidden="true">…</span>
+          } @else {
+            <button type="button" class="pager__button" [class.pager__button--current]="n === page"
+              [attr.aria-current]="n === page ? 'page' : null" [attr.aria-label]="'Stránka ' + n" (click)="goToPage(n)">{{ n }}</button>
+          }
+        }
+        <button type="button" class="pager__button" aria-label="Další stránka" [disabled]="page === pageCount" (click)="goToPage(page + 1)">
+          <app-icon class="pager__icon" name="chevron-right"></app-icon>
+        </button>
+      </nav>
+    }
+
+  </div>
 </div>

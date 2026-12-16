@@ -1,0 +1,64 @@
+<div class="filters">
+  <div class="filters__head">
+    <h2 class="filters__title">Filtrovat</h2>
+    @if (selectedCount) {
+      <button type="button" class="link-button" (click)="clear.emit()">Vymazat filtry</button>
+    }
+  </div>
+
+  @for (facet of facets; track facet.key) {
+    <div class="facet">
+      <button type="button" class="facet__toggle" [attr.aria-expanded]="!closed.has(facet.key)"
+        [attr.aria-controls]="'facet-' + facet.key" (click)="switchSet(closed, facet.key)">
+        <span class="facet__label">
+          {{ facet.label }}
+          @if (selected(facet)) {
+            <span class="facet__badge" [attr.aria-label]="'vybráno ' + selected(facet)">{{ selected(facet) }}</span>
+          }
+        </span>
+        <app-icon class="facet__chevron" name="chevron-down"></app-icon>
+      </button>
+
+      @if (!closed.has(facet.key)) {
+        <div class="facet__body" [id]="'facet-' + facet.key">
+          @if (facet.searchLabel) {
+            <div class="facet__find">
+              <label class="visually-hidden" [for]="'facet-find-' + facet.key">{{ facet.searchLabel }}</label>
+              <app-icon class="icon" name="search"></app-icon>
+              <input type="search" [id]="'facet-find-' + facet.key" class="facet__find-input" [placeholder]="facet.searchLabel"
+                autocomplete="off" [value]="terms[facet.key] || ''" (input)="terms[facet.key] = $any($event.target).value">
+            </div>
+          }
+
+          @for (option of visible(facet); track option.value) {
+            <label class="option" [class.option--disabled]="disabled(option)">
+              <input type="checkbox" class="option__check" [checked]="option.checked" [disabled]="disabled(option)"
+                (change)="toggle.emit({ key: facet.key, value: option.value })">
+              <span class="option__label">{{ option.label }}</span>
+              @if (option.count !== null) {
+                <span class="option__count">{{ option.count }}</span>
+              }
+            </label>
+          } @empty {
+            @if (terms[facet.key]?.trim()) {
+              <p class="facet__empty">{{ facet.noMatchText }}</p>
+            }
+          }
+
+          @if (canExpand(facet)) {
+            <button type="button" class="link-button facet__more" [attr.aria-expanded]="expanded.has(facet.key)"
+              (click)="switchSet(expanded, facet.key)">
+              {{ expanded.has(facet.key) ? "Zobrazit méně" : "Zobrazit více (" + hiddenCount(facet) + ")" }}
+              <app-icon class="facet__more-icon" [class.facet__more-icon--up]="expanded.has(facet.key)" name="chevron-down"></app-icon>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Mobile: closes the panel and shows the results -->
+  <button type="button" class="button button--primary button--block filters__show" (click)="close.emit()">
+    @if (total !== null) { Zobrazit {{ total }} {{ totalLabel }} } @else { Zobrazit výsledky }
+  </button>
+</div>

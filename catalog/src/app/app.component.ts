@@ -1,16 +1,43 @@
-import { Component, Input, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewEncapsulation } from '@angular/core';
+import { Component, effect, ElementRef, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Router } from '@angular/router';
+import { PageHeader, PageHeaderFact, PageHeaderService } from './services/page-header.service';
 import { CatalogService } from './services/catalog.service';
 import { Config, ConfigService } from './services/config.service';
 import { ErrorService } from './services/error.service';
 
-import * as packageJSON from "../../../package.json";
+import packageJSON from "../../../package.json";
+
+/** After this time the loading message says the catalog responds slower than usual (as on the portal) */
+export const SLOW_AFTER_MS = 5000;
+
+/**
+ * Detail of the "page-header-change" event: the header of the current catalog page.
+ * - title: the page's title (H1), e.g. the dataset's title
+ * - perex: text below the title, or null
+ * - breadcrumbs: the trail below the catalog's root ("Katalog datových sad"); url is relative
+ *   to the page (e.g. "#/datasets/…"), null for the current page. Empty on the dataset list.
+ * The rest of the header of a dataset's page (empty / null elsewhere):
+ * - partOf: the series the dataset belongs to, "Součást: …" ({ title, url })
+ * - facts: [{ kind: "frequency" | "files" | "children", text }], e.g. "Frekvence aktualizace: měsíční"
+ * - documentation: URL of the documentation ("Otevřít dokumentaci", opens in a new tab)
+ * - guide: { title, url } of the article in the portal's Průvodce daty, instead of documentation
+ */
+export interface PageHeaderChangeDetail {
+  title: string;
+  perex: string | null;
+  breadcrumbs: { title: string; url: string | null }[];
+  partOf: { title: string; url: string } | null;
+  facts: PageHeaderFact[];
+  documentation: string | null;
+  guide: { title: string; url: string } | null;
+}
 
 @Component({
-  selector: 'opendata-catalog',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
-  encapsulation: ViewEncapsulation.ShadowDom
+    selector: 'opendata-catalog',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    encapsulation: ViewEncapsulation.ShadowDom,
+    standalone: false
 })
 export class AppComponent implements OnInit {
 
@@ -48,12 +75,61 @@ export class AppComponent implements OnInit {
    */
   @Input("themes-prefix") themesPrefix?: string;
 
+  /**
+   * Contact e-mail for the error messages: "Pokud potíže trvají, napište nám na …"
+   */
+  @Input("contact-email") contactEmail?: string;
+
+  /**
+   * "false" hides the catalog's own page header (breadcrumbs, title, perex; on a dataset's page
+   * also "Součást", facts, documentation / Průvodce daty), for a website that shows them in its
+   * own page header (from the "page-header-change" event)
+   */
+  @Input("page-header") pageHeader: string = "true";
+
+  get showPageHeader() { return this.pageHeader !== "false"; }
+
+  state: "loading" | "ready" | "error" = "loading";
+
+  /** The loading takes longer than SLOW_AFTER_MS */
+  slow = false;
+
+  private navigated = false;
+
   constructor(
     private router: Router,
     private configService: ConfigService,
     private catalogService: CatalogService,
-    public errorService: ErrorService
-  ) { }
+    public errorService: ErrorService,
+    public pageHeaderService: PageHeaderService,
+    private element: ElementRef<HTMLElement>,
+  ) {
+    // Tell the page where the catalog is, on every change of the page header
+    effect(() => this.emitPageHeader(this.pageHeaderService.header()));
+  }
+
+  /**
+   * Dispatches "page-header-change" on <opendata-catalog>. It bubbles, so the page can listen on
+   * the element or on document. Listen before catalog.js loads, or right after it: the first
+   * event comes after the catalog loads its data.
+   */
+  private emitPageHeader(header: PageHeader) {
+    const crumbs = header.breadcrumbs;
+    const url = (link: any[]) => "#" + this.router.serializeUrl(this.router.createUrlTree(link));
+    const detail: PageHeaderChangeDetail = {
+      title: header.title,
+      perex: header.perex,
+      breadcrumbs: crumbs.map((crumb, i) => ({
+        title: crumb.title,
+        url: crumb.link && i < crumbs.length - 1 ? url(crumb.link) : null,
+      })),
+      partOf: header.partOf ? { title: header.partOf.title, url: url(header.partOf.link) } : null,
+      facts: header.facts ?? [],
+      documentation: header.documentation ?? null,
+      guide: header.guide ?? null,
+    };
+    this.element.nativeElement.dispatchEvent(new CustomEvent("page-header-change", { detail, bubbles: true }));
+  }
 
   ngOnInit(): void {
 
@@ -68,6 +144,7 @@ export class AppComponent implements OnInit {
       corsGateway: this.corsGateway,
       hideChild: this.hideChild ? !!JSON.parse(this.hideChild) : false,
       themesPrefix: this.themesPrefix,
+      contactEmail: this.contactEmail?.trim() || undefined,
     };
 
     this.initApp(config);
@@ -81,8 +158,35 @@ Configuration: ${JSON.stringify(config, undefined, 2)}`, "font-weight:bold", "fo
 
     this.configService.setConfig(config);
 
-    await this.catalogService.loadFilters();
+    await this.load();
+  }
 
-    this.router.initialNavigation();
+  /**
+   * Loads the filters (themes, keywords, formats, publishers) the dataset list needs, then
+   * starts routing. Until then the catalog shows a loading message, on failure a warning with
+   * a retry button.
+   */
+  async load() {
+    this.state = "loading";
+    this.slow = false;
+    const slowTimer = setTimeout(() => this.slow = true, SLOW_AFTER_MS);
+
+    try {
+      await this.catalogService.loadFilters();
+      this.state = "ready";
+    }
+    catch (err) {
+      console.error("Opendata Catalog: loading the catalog failed", err);
+      this.state = "error";
+      return;
+    }
+    finally {
+      clearTimeout(slowTimer);
+    }
+
+    if (!this.navigated) {
+      this.navigated = true;
+      this.router.initialNavigation();
+    }
   }
 }

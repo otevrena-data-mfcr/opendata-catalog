@@ -1,37 +1,69 @@
-<div class="breadcrumbs">
-  <a routerLink="/">Katalog datových sad</a>
-  <span class="item d-block d-lg-inline" *ngFor="let parentDataset of parentDatasets">
-    <span class="d-none d-lg-inline"> / </span>
-    <span class="d-inline d-lg-none"> '- </span>
-    <a [routerLink]="['/datasets',parentDataset.iri]">{{parentDataset.title}}</a>
-  </span>
-  <span class="item d-block d-lg-inline">
-    <span class="d-none d-lg-inline"> / </span>
-    <span class="d-inline d-lg-none"> '- </span>
-    <a>{{dataset?.title}}</a>
-  </span>
-</div>
+@if (loading) {
+  <div class="status">
+    <app-message loading role="status">
+      @if (!slow) {
+        Načítáme datovou sadu…
+      }
+      @if (slow) {
+        Katalog datových sad odpovídá pomaleji než obvykle, ještě chvíli počkejte…
+      }
+    </app-message>
+    <app-skeleton-list [count]="2"></app-skeleton-list>
+  </div>
+}
 
-<div class="description my-4">
-  <h2 class="mb-3">{{dataset?.title}}</h2>
-  <p>{{dataset?.description}}</p>
-</div>
+@if (error) {
+  <div class="status">
+    <app-load-error what="Datovou sadu" [backLink]="true" (retry)="retry()"></app-load-error>
+  </div>
+}
 
-<div *ngIf="dataset?.documentation" class="documentation mb-5">
-  <a class="btn primary" [href]="dataset?.documentation">Otevřít dokumentaci</a>
-</div>
+@if (dataset) {
+  <div class="detail">
+    <div class="detail__main">
 
-<div *ngIf="childDatasets.length" class="childDatasets mb-5">
-  <h3>Podřízené datové sady</h3>
-  <app-dataset-card *ngFor="let childDataset of childDatasets" [dataset]="childDataset" class="mb-3"></app-dataset-card>
-</div>
+      @if (dataset.distributions?.length) {
+        <section class="detail__section" aria-labelledby="detail-files">
+          <h2 id="detail-files" class="detail__title">Datové soubory</h2>
+          @for (distribution of dataset.distributions; track distribution) {
+            <app-distribution-file [iri]="distribution"></app-distribution-file>
+          }
+        </section>
+      }
 
-<div *ngIf="dataset?.distributions?.length" class="distributions mb-5">
-  <h3>Datové soubory</h3>
-  <app-distribution-card *ngFor="let distribution of dataset!.distributions" [iri]="distribution" class="mb-3"></app-distribution-card>
-</div>
+      @if (childDatasets.length) {
+        <section class="detail__section" aria-labelledby="detail-children">
+          <div class="children-head">
+            <h2 id="detail-children" class="detail__title">Podřízené datové sady</h2>
+            <div class="children-find">
+              <label class="visually-hidden" for="children-find">Filtrovat podřízené datové sady</label>
+              <app-icon class="children-find__icon" name="search"></app-icon>
+              <input id="children-find" type="search" class="children-find__input" placeholder="Filtrovat podle názvu"
+                autocomplete="off" [value]="childTerm" (input)="childTerm = $any($event.target).value">
+            </div>
+          </div>
 
-<div class="metadata mb-5">
-  <h3>Metadata</h3>
-  <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
-</div>
+          @if (childTerm.trim()) {
+            <p class="children-count" role="status">Zobrazeno {{ filteredChildren.length }} z {{ childDatasets.length }}</p>
+          }
+
+          @if (filteredChildren.length) {
+            <ul class="detail__children">
+              @for (child of filteredChildren; track child.iri) {
+                <li><app-dataset-result [dataset]="child" variant="part"></app-dataset-result></li>
+              }
+            </ul>
+          } @else {
+            <p class="children-empty">Žádná podřízená datová sada neodpovídá zadanému textu.</p>
+          }
+        </section>
+      }
+
+    </div>
+
+    <aside class="detail__aside" aria-labelledby="detail-metadata">
+      <h2 id="detail-metadata" class="detail__aside-title">Metadata datové sady</h2>
+      <app-dataset-metadata [dataset]="dataset"></app-dataset-metadata>
+    </aside>
+  </div>
+}

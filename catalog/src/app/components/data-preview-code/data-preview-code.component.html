@@ -1,1 +1,11 @@
-<pre class="small">{{data}}</pre>
+@switch (state) {
+  @case ("loading") {
+    <app-message loading role="status">Načítáme ukázku dat…</app-message>
+  }
+  @case ("error") {
+    <app-message type="warning">Ukázku dat se teď nepodařilo načíst. Soubor si můžete stáhnout.</app-message>
+  }
+  @default {
+    <pre class="small">{{ data }}</pre>
+  }
+}

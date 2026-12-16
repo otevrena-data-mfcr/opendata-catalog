@@ -1,0 +1,241 @@
+// Filter panel after the design (proposal/design/navrh/Katalog.dc.html), colors from tokens
+@use "../../styles/tokens" as *;
+
+:host {
+  display: block;
+}
+
+.filters {
+  box-sizing: border-box;
+  padding: 24px;
+  background: token("color-bg-tint");
+  border-radius: token("radius-card");
+}
+
+.filters__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.filters__title {
+  margin: 0;
+  @include type(title-large);
+  font-weight: 700;
+  color: token("color-heading");
+}
+
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  @include type(label-medium);
+  color: token("color-link");
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: token("color-heading-alt");
+  }
+}
+
+// --- One group -------------------------------------------------------------------------
+.facet {
+  padding: 8px 0;
+  border-top: 1px solid token("color-border-soft");
+}
+
+.facet__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px; // touch target
+  padding: 0;
+  @include type(title-medium);
+  color: token("color-heading");
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.facet__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.facet__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  @include type(label-small);
+  font-weight: 700;
+  color: token("color-on-primary");
+  background: token("color-primary");
+  border-radius: token("radius-pill");
+}
+
+.facet__chevron {
+  width: 16px;
+  height: 16px;
+  color: token("color-link");
+  transition: transform 0.15s;
+
+  [aria-expanded="true"] > & {
+    transform: rotate(180deg);
+  }
+}
+
+.facet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 4px;
+}
+
+.facet__find {
+  position: relative;
+  margin: 4px 0 8px;
+
+  .icon {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    color: token("color-text-subtle");
+    pointer-events: none;
+  }
+}
+
+.facet__find-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px 0 40px;
+  @include type(body-medium);
+  color: token("color-text");
+  background: token("color-bg");
+  border: 1px solid token("color-border-strong");
+  border-radius: token("radius-button");
+
+  &::placeholder {
+    color: token("color-text-subtle");
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: token("color-border-input-hover");
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: token("color-link");
+    outline: none;
+    box-shadow: inset 0 0 0 1px token("color-link");
+  }
+}
+
+.facet__empty {
+  margin: 0;
+  padding: 8px 0;
+  @include type(body-small);
+  color: token("color-text-subtle");
+}
+
+// --- One option: checkbox, label, count -------------------------------------------------
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 40px;
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: token("radius-button");
+  cursor: pointer;
+
+  &:hover:not(.option--disabled) {
+    background: token("color-hover-bg");
+  }
+}
+
+.option--disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.option__check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: token("color-primary");
+  cursor: inherit;
+}
+
+.option__label {
+  flex: 1;
+  @include type(body-medium);
+  line-height: 1.4;
+  color: token("color-text");
+}
+
+.option__count {
+  @include type(body-small);
+  line-height: 1.6;
+  color: token("color-text-subtle");
+}
+
+.facet__more {
+  align-self: flex-start;
+  min-height: 40px;
+  text-decoration: none;
+}
+
+.facet__more-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+
+.facet__more-icon--up {
+  transform: rotate(180deg);
+}
+
+// Mobile only: the list hides the panel until "Zobrazit filtry", this button closes it
+.filters__show {
+  display: none;
+  margin-top: 16px;
+
+  @media (max-width: 760px) {
+    display: flex;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facet__chevron,
+  .facet__more-icon {
+    transition: none;
+  }
+}

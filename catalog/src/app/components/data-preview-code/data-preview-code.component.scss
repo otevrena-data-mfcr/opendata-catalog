@@ -1,16 +1,17 @@
+@use "../../styles/tokens" as *;
+
 :host {
   display: block;
   width: 100%;
-  max-height: 20vh;
-  overflow: auto;
-  border-radius: 2px;
-  background-color: #000;
-  padding: 1em;
+}
 
-  pre {
-    font-size: 0.8em;
-    color: #fff;
-    overflow: visible;
-    margin: 0;
-  }
+pre {
+  max-height: 20vh;
+  margin: 0;
+  padding: 1em;
+  overflow: auto;
+  color: token("color-text");
+  background-color: token("color-bg-subtle");
+  border: 1px solid token("color-border");
+  border-radius: token("radius-tag");
 }
