@@ -30,7 +30,7 @@ export interface DatasetFilter {
  */
 export type DatasetView = "series" | "datasets";
 
-/** A series of the block "Odpovídající řady" */
+/** A series of the block "Odpovídající soubory" */
 export interface SeriesItem {
   iri: string;
   title: string;
@@ -298,7 +298,7 @@ export class CatalogService {
 
   /**
    * Series (datasets with parts, at any depth) matching the search and filters, for the block
-   * "Odpovídající řady" of the view "datasets", which has no series. Up to limit, by title.
+   * "Odpovídající soubory" of the view "datasets", which has no series. Up to limit, by title.
    */
   async findSeries(filter: DatasetFilter, limit = 100): Promise<{ count: number, series: SeriesItem[] }> {
     const query = this.datasetQuery({ ...filter, view: undefined });
