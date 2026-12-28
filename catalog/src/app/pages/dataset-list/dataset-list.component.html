@@ -136,13 +136,18 @@
         <button type="button" class="pager__button" aria-label="Předchozí stránka" [disabled]="page === 1" (click)="goToPage(page - 1)">
           <app-icon class="pager__icon pager__icon--prev" name="chevron-right"></app-icon>
         </button>
-        @for (n of pages; track $index) {
-          @if (n === null) {
-            <span class="pager__gap" aria-hidden="true">…</span>
-          } @else {
-            <button type="button" class="pager__button" [class.pager__button--current]="n === page"
-              [attr.aria-current]="n === page ? 'page' : null" [attr.aria-label]="'Stránka ' + n" (click)="goToPage(n)">{{ n }}</button>
-          }
+        <!-- Page links: on a desktop two pages around the current one, on a phone one (CSS shows one set) -->
+        @for (set of [{ pages: pages, narrow: false }, { pages: pagesNarrow, narrow: true }]; track set.narrow) {
+          <div class="pager__pages" [class.pager__pages--narrow]="set.narrow" [class.pager__pages--wide]="!set.narrow">
+            @for (n of set.pages; track $index) {
+              @if (n === null) {
+                <span class="pager__gap" aria-hidden="true">…</span>
+              } @else {
+                <button type="button" class="pager__button" [class.pager__button--current]="n === page"
+                  [attr.aria-current]="n === page ? 'page' : null" [attr.aria-label]="'Stránka ' + n" (click)="goToPage(n)">{{ n }}</button>
+              }
+            }
+          </div>
         }
         <button type="button" class="pager__button" aria-label="Další stránka" [disabled]="page === pageCount" (click)="goToPage(page + 1)">
           <app-icon class="pager__icon" name="chevron-right"></app-icon>
