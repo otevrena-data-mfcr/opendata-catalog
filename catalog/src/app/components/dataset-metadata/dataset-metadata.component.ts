@@ -25,6 +25,18 @@ const DURATION_NAMES: { [unit: string]: [string, string, string] } = {
 const EMAIL = /[a-zA-Z0-9_\-.]+@[a-zA-Z0-9_\-.]*[a-zA-Z0-9]/;
 
 /**
+ * Name of a territory (dct:spatial) instead of its IRI. All datasets have the whole Czech Republic
+ * (RÚIAN "stát" 1, checked 28. 12. 2026); other territories keep their IRI, which leads to ČÚZK.
+ */
+const SPATIAL_NAMES: Record<string, string> = {
+  "https://linked.cuzk.cz/resource/ruian/stat/1": "Česká republika",
+};
+
+function spatialName(iri: string) {
+  return SPATIAL_NAMES[iri] ?? iri;
+}
+
+/**
  * "Metadata datové sady" in the right column (design: proposal/design/navrh/Detail.dc.html): all
  * 13 fields in the original order, empty ones in grey italics "neuvedeno", keywords as tags,
  * the IRI with a copy button.
@@ -63,7 +75,7 @@ export class DatasetMetadataComponent {
       { label: "Frekvence aktualizace", text: d.accrualPeriodicity },
       { label: "Časové pokrytí", text: temporal },
       { label: "Časové rozlišení", text: this.duration(d.temporalResolution) },
-      { label: "Související území", links: [], text: (d.spatial || []).join(" "), href: d.spatial?.[0] },
+      { label: "Související území", links: [], text: (d.spatial || []).map(spatialName).join(", "), href: d.spatial?.[0] },
       { label: "Specifikace", text: d.conformsTo, href: d.conformsTo },
       { label: "Klasifikace dle EuroVoc", text: d.koncept_eurovoc },
     ];

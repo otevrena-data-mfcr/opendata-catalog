@@ -1,5 +1,5 @@
 import { Component, effect, ElementRef, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { PageHeader, PageHeaderFact, PageHeaderService } from './services/page-header.service';
 import { CatalogService } from './services/catalog.service';
 import { Config, ConfigService } from './services/config.service';
@@ -106,6 +106,64 @@ export class AppComponent implements OnInit {
   ) {
     // Tell the page where the catalog is, on every change of the page header
     effect(() => this.emitPageHeader(this.pageHeaderService.header()));
+
+    this.scrollToTopOnNewPage();
+  }
+
+  /**
+   * Scrolling between the pages of the catalog, as between the pages of the portal:
+   * - opening another page (list → dataset, dataset → dataset, dataset → list by a link) starts
+   *   at the top; the router only swaps the content, so the scroll position would stay
+   * - back and forward return to where the page was left; the browser restores it too early,
+   *   while the list is still loading and the page is short, so it is restored once the page is
+   *   long enough (or the user scrolls)
+   * A new filter, sort or page of the list keeps its own scrolling (dataset-list scrollToResults).
+   */
+  private scrollToTopOnNewPage() {
+    let trigger: NavigationStart["navigationTrigger"];
+    let lastPage: string | null = null;
+    const positions = new Map<string, number>(); // URL → where it was left
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        trigger = event.navigationTrigger;
+        positions.set(this.router.url, window.scrollY);
+        return;
+      }
+      if (!(event instanceof NavigationEnd)) return;
+      if (trigger === "popstate") {
+        const saved = positions.get(event.urlAfterRedirects);
+        if (saved) this.restoreScroll(saved);
+      }
+      // The page without its parameters: /datasets, /datasets/<iri>, /not-found
+      const tree = this.router.parseUrl(event.urlAfterRedirects);
+      const segments = tree.root.children["primary"]?.segments ?? [];
+      const page = segments.map(segment => segment.path).join("/");
+      if (lastPage !== null && page !== lastPage && trigger !== "popstate") {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+      lastPage = page;
+    });
+  }
+
+  /** Scrolls to `top` as soon as the page is long enough, for at most 10 s; stops if the user scrolls */
+  private restoreScroll(top: number) {
+    const started = Date.now();
+    let cancelled = false;
+    const cancel = () => { cancelled = true; };
+    const events = ["wheel", "touchstart", "keydown"];
+    events.forEach(name => window.addEventListener(name, cancel, { once: true, passive: true }));
+    const done = () => events.forEach(name => window.removeEventListener(name, cancel));
+    const attempt = () => {
+      if (cancelled) return done();
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max >= top - 1) {
+        window.scrollTo({ top, left: 0, behavior: "instant" });
+        return done();
+      }
+      if (Date.now() - started > 10000) return done();
+      setTimeout(attempt, 100);
+    };
+    attempt();
   }
 
   /**

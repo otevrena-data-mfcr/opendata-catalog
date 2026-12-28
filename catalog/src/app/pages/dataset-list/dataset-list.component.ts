@@ -88,6 +88,8 @@ export class DatasetListComponent implements OnInit {
   facets: Facet[] = [];
   chips: { label: string, remove: () => void }[] = [];
   pages: (number | null)[] = [];
+  /** Page links on phones (up to 760 px): one page around the current one, so they fit one line */
+  pagesNarrow: (number | null)[] = [];
 
   @ViewChild("results") resultsEl?: ElementRef<HTMLElement>;
 
@@ -262,7 +264,8 @@ export class DatasetListComponent implements OnInit {
   private refresh() {
     this.facets = this.buildFacets();
     this.chips = this.buildChips();
-    this.pages = this.buildPages();
+    this.pages = this.buildPages(2);
+    this.pagesNarrow = this.buildPages(1);
   }
 
   // --- Filter panel ----------------------------------------------------------------------
@@ -355,14 +358,16 @@ export class DatasetListComponent implements OnInit {
   }
 
   /**
-   * Page links: the first and last page, the current one and two around it; null = "…".
-   * 59 pages, page 7: 1 … 5 6 7 8 9 … 59 (all pages when there are at most 9).
+   * Page links: the first and last page, the current one and `radius` pages around it; null = "…".
+   * Always the same number of links (2 × radius + 5), so the pager doesn't change width.
+   * 59 pages, page 7: radius 2 (desktop) 1 … 5 6 7 8 9 … 59, radius 1 (phone) 1 … 6 7 8 … 59.
+   * All pages when there are at most 2 × radius + 5 (9 on desktop, 7 on a phone).
    */
-  private buildPages(): (number | null)[] {
+  private buildPages(radius: number): (number | null)[] {
     const last = this.pageCount;
-    if (last <= 9) return Array.from({ length: last }, (_, i) => i + 1);
-    const from = Math.max(2, Math.min(this.page - 2, last - 5));
-    const to = Math.min(last - 1, Math.max(this.page + 2, 6));
+    if (last <= 2 * radius + 5) return Array.from({ length: last }, (_, i) => i + 1);
+    const from = Math.max(2, Math.min(this.page - radius, last - 2 * radius - 1));
+    const to = Math.min(last - 1, Math.max(this.page + radius, 2 * radius + 2));
     const pages: (number | null)[] = [1];
     if (from > 2) pages.push(null);
     for (let n = from; n <= to; n++) pages.push(n);

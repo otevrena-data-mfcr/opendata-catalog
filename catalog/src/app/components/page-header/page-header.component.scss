@@ -94,10 +94,6 @@
   &:hover {
     border-color: token("color-link");
     box-shadow: token("shadow-card-hover");
-
-    .guide-link__title {
-      text-decoration: underline;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -282,10 +282,29 @@
   }
 }
 
+// The browser's own arrow sat almost at the edge: it is hidden and the chevron icon is drawn
+// 16 px from the edge instead (as in the filter panel)
+.results-head__select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.results-head__select-icon {
+  position: absolute;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  color: token("color-link");
+  pointer-events: none;
+}
+
 .results-head__select {
   min-width: 220px;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 48px 0 12px;
+  -webkit-appearance: none;
+  appearance: none;
   @include type(body-medium);
   color: token("color-text");
   background: token("color-bg");
@@ -376,6 +395,40 @@
   min-width: 20px;
   color: token("color-text-subtle");
   text-align: center;
+}
+
+// Two sets of page links (dataset-list.component.ts, buildPages); the visible one is laid out
+// as if its links were directly in .pager
+.pager__pages {
+  display: contents;
+}
+
+.pager__pages--narrow {
+  display: none;
+}
+
+// Phones: one page around the current one and narrower links, so the pager fits one line
+// (‹ 1 … 6 7 8 … 59 › is 7 × 38 + 2 × 16 + 8 × 4 = 330 px); the height stays 44 px
+@media (max-width: 760px) {
+  .pager {
+    gap: 4px;
+  }
+
+  .pager__pages--wide {
+    display: none;
+  }
+
+  .pager__pages--narrow {
+    display: contents;
+  }
+
+  .pager__button {
+    min-width: 38px;
+  }
+
+  .pager__gap {
+    min-width: 16px;
+  }
 }
 
 // Updating: the old results stay, dimmed (design: KatalogStavy.dc.html, state 2)
