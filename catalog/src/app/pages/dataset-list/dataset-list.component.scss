@@ -282,10 +282,29 @@
   }
 }
 
+// The browser's own arrow sat almost at the edge: it is hidden and the chevron icon is drawn
+// 16 px from the edge instead (as in the filter panel)
+.results-head__select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.results-head__select-icon {
+  position: absolute;
+  right: 16px;
+  width: 16px;
+  height: 16px;
+  color: token("color-link");
+  pointer-events: none;
+}
+
 .results-head__select {
   min-width: 220px;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 48px 0 12px;
+  -webkit-appearance: none;
+  appearance: none;
   @include type(body-medium);
   color: token("color-text");
   background: token("color-bg");

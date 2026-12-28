@@ -63,10 +63,13 @@
       </div>
       <div class="results-head__sort">
         <label for="catalog-sort">Řadit podle</label>
-        <select id="catalog-sort" class="results-head__select" [value]="sort" (change)="sortBy($any($event.target).value)">
-          <option value="az">Název A–Z</option>
-          <option value="za">Název Z–A</option>
-        </select>
+        <span class="results-head__select-wrap">
+          <select id="catalog-sort" class="results-head__select" [value]="sort" (change)="sortBy($any($event.target).value)">
+            <option value="az">Název A–Z</option>
+            <option value="za">Název Z–A</option>
+          </select>
+          <app-icon class="results-head__select-icon" name="chevron-down"></app-icon>
+        </span>
       </div>
     </div>
 
